@@ -1,6 +1,6 @@
 {
   "task": {
-    "title": "Finance 101: product documentation",
+    "title": "Finance 101: multi-goal reframe of product docs",
     "slug": "finance-101",
     "branch": null,
     "base": null
@@ -68,7 +68,7 @@
   "agents": {
     "orchestrator": {
       "status": "done",
-      "current": "Product docs committed",
+      "current": "Multi-goal reframe committed",
       "note": null
     },
     "exp-market": {
@@ -108,31 +108,31 @@
     },
     "doc-product": {
       "status": "done",
-      "started": 1797799598.818936,
+      "started": 1797801258.873538,
       "current": null,
-      "ended": 1797799767.659319,
-      "round": "fix"
+      "ended": 1797801435.545194,
+      "round": "goals"
     },
     "doc-journeys": {
       "status": "done",
-      "started": 1797799598.818938,
+      "started": 1797801258.873539,
       "current": null,
-      "ended": 1797799734.800533,
-      "round": "fix"
+      "ended": 1797801435.545195,
+      "round": "goals"
     },
     "doc-arch": {
       "status": "done",
-      "started": 1797799598.818939,
+      "started": 1797801258.8735402,
       "current": null,
-      "ended": 1797799940.709313,
-      "round": "fix"
+      "ended": 1797801435.545196,
+      "round": "goals"
     },
     "doc-money": {
       "status": "done",
-      "started": 1797799598.81894,
+      "started": 1797801258.8735402,
       "current": null,
-      "ended": 1797799922.109687,
-      "round": "fix"
+      "ended": 1797801435.545196,
+      "round": "goals"
     }
   },
   "stages": {
@@ -353,7 +353,22 @@
       "t": 1797799952.3525739,
       "agent": "orchestrator",
       "msg": "Product docs committed (9 docs, 22 diagrams)"
+    },
+    {
+      "t": 1797801258.873541,
+      "agent": "orchestrator",
+      "msg": "Multi-goal decisions recorded in plan v3; 4 writers updating docs"
+    },
+    {
+      "t": 1797801353.5935109,
+      "agent": "doc-arch",
+      "msg": "04/05 multi-goal update done"
+    },
+    {
+      "t": 1797801435.545197,
+      "agent": "orchestrator",
+      "msg": "Multi-goal reframe committed (23 diagrams parse)"
     }
   ],
-  "updated": 1797799952.352576
+  "updated": 1797801353.5935118
 }

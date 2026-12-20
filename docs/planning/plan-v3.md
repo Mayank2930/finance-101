@@ -1,4 +1,14 @@
-# Plan v3: employer-sponsored emergency-fund coach (India)
+# Plan v3: employer-sponsored goal-based savings coach (India)
+
+**Amendment 2026-12-21 (multi-goal).** The founder clarified that the product builds savings for *each goal a user has*, not only an emergency fund. Decisions:
+1. **One nominated account, many goal jars.** Goals are labels in the app; the user allocates the account's balance across them. Allocation is user-declared and not verified. One statement a month still covers everything.
+2. **The match applies to all goals** through total growth of the account above H, with the same cap. The employer funds saving, not specific purchases.
+3. **The emergency jar is created by default,** and the coach suggests a 1-month buffer before other goals. It's a suggestion, not a requirement.
+4. **Spending a goal's money is celebrated** as a completed goal (user-declared). It never claws back a match.
+5. **H resets at each programme-year renewal** to the adjusted balance at the previous year's last accepted cutoff (§2b). The 3-cycle pilot is unaffected.
+6. **Goals are cash savings goals only,** named by the user (for example a phone, fees, travel, a festival or a wedding). No investment, insurance or loan goals (§2c matrix).
+
+The research outcome (§2f) is unchanged: it measures total adjusted-balance growth in the nominated account.
 
 **Basis.** This plan revises plan v2 (v2 §n) after Sol's second review (R2 #n), following the orchestrator's binding triage (`prompts/revise-v3-head.md`). The orchestrator wrote it in-session on 2026-12-21 because the Kiro Planner was throttled. No new web checks were made. The six sources verified on 2026-12-19 are carried forward in §2g. Every other outside claim is tagged **[assumption — verify]** or listed in §2g with an owner and a recheck trigger. All money figures are modelling assumptions. The arithmetic was checked by script.
 
@@ -269,7 +279,7 @@ For each cycle k:
 - Match_k = min(cap, 50% × max(0, G_k))
 - H_k = max(H_{k−1}, AB at T_k)
 
-The high-water mark only rises. Money that was withdrawn and put back can never earn twice. Withdrawals are never questioned, never reverse an earned award, and never lower H. Growth above the cap in one cycle is not carried forward to later cycles, which keeps the employer's cost predictable. Carry-forward is an option the founders can add later.
+The high-water mark only rises within a programme year. At each annual renewal, H resets to the adjusted balance at the last accepted cutoff of the previous programme year (multi-goal amendment). Growth from there to the new year's first cutoff therefore earns a match as normal, so someone who spent a goal's money can earn again on new saving. This re-rewards at most one year's growth once, and the per-cycle cap still bounds the cost. The 3-cycle pilot falls inside one programme year, so it is unaffected. Money that was withdrawn and put back can never earn twice. Withdrawals are never questioned, never reverse an earned award, and never lower H. Growth above the cap in one cycle is not carried forward to later cycles, which keeps the employer's cost predictable. Carry-forward is an option the founders can add later.
 
 **Worked examples** (arm B; cap ₹500 a cycle; baseline AB = ₹0, so H_0 = ₹0):
 
@@ -334,7 +344,7 @@ Each opinion must be written, dated and route-specific. Before G-P, each one mus
 
 | Gate | The opinion must settle | Contract | Product | Payroll |
 |---|---|---|---|---|
-| G-L1 Regulatory | Whether emergency-fund coaching that touches no securities falls outside SEBI's adviser rules **[assumption — verify]**; every amber item in the matrix below; the RBI position on UPI hand-off, account checks, payouts and the participant-funding mechanism; no issue under gaming law (S5), lottery, prize-chit or deposit laws; nudges against the 2023 dark-patterns guidelines; permitted marketing claims | No-advice warranty; schedule of permitted claims; funding-mechanism clause | Locked copy library | — |
+| G-L1 Regulatory | Whether goal-based savings coaching that touches no securities falls outside SEBI's adviser rules **[assumption — verify]**; every amber item in the matrix below; the RBI position on UPI hand-off, account checks, payouts and the participant-funding mechanism; no issue under gaming law (S5), lottery, prize-chit or deposit laws; nudges against the 2023 dark-patterns guidelines; permitted marketing claims | No-advice warranty; schedule of permitted claims; funding-mechanism clause | Locked copy library | — |
 | G-L2 Tax and employment | For each route: the tax character and TDS of match, starter and participation payments under the law in force for the pilot year **[assumption — verify]**; whether they count as wages for PF, gratuity or bonus, and the on-cost rate; whether an earned award is owed compensation, and so whether it may ever lapse; alternate-account and final-settlement treatment; whether tenure-based eligibility, randomisation and arm-specific payments are lawful; conditionality on saving; overpayment recovery; record keeping; GST on our fee and TDS on our invoices | On-cost inside the budget; gross promise; clauses for leavers, corrections, recovery and unpayable awards | Gross amount; expected net only from payroll | State-machine fields; narration; timing |
 | G-L3 Privacy | The applicable framework: the DPDP Act and Rules as in force, and the IT Act and SPDI Rules to the extent they still apply **[assumption — verify]**; the basis for processing employee data, including consent given in an employment setting; the role table below; third-party data in statements; consent and notice texts; the retention schedule (§2d); vendors processing outside India; research data and pseudonymous records treated as personal data; incident duties and timelines **[assumption — verify]**; 18+ gating; the tester protocol (by W4) | DPA roles for each purpose; incident information-sharing; payroll-file and beneficiary-record deletion | Consent screens; deletion jobs; masking | Minimal file contents; beneficiary deactivation |
 
@@ -343,6 +353,7 @@ Each opinion must be written, dated and route-specific. Before G-P, each one mus
 | Use case | Green | Amber | Red |
 |---|---|---|---|
 | Fund target | Arithmetic on costs the user picks; "guides often suggest 3–6 months" | A target based on the user's situation | Any product link |
+| Goal types | Any user-named cash savings goal (phone, fees, travel, festival, wedding); "many people build a 1-month buffer first" | Suggesting an order across the user's own goals from their inputs | Investment, insurance or loan goals; any product or scheme named for a goal |
 | Payday amount | The user's own amount, half of it, or skip | An amount the app proposes from salary | Splitting money across products |
 | Where to keep it | "A savings account in your name you can use any time" | A neutral explainer of account categories | Naming a bank, fund or scheme |
 | Lessons | Factual, reviewed and dated | Explaining the tax regimes | Tax-saving product picks or insurance |
@@ -684,7 +695,7 @@ Carried forward from v2 unchanged. The orchestrator verified these sources, acce
 
 **Employee app:**
 1. **Invite and sign-up:** an employer link and code; phone login with an auto-filled code; an 18+ check and a work-email check; the experience self-attestation; a layered notice; four separate consents (terms, sponsorship sharing, research, notifications). A "What your employer sees and never sees" screen comes before enrolment. Ineligible invitees get a polite decline and can join the consumer waiting list.
-2. **Emergency Fund jar:** the user can rename it; there is no photo. Essential costs come from presets. Targets for 1 and 3 months are worked out on the device. The payday (P_k) is the employer's payroll date, fixed at onboarding; the user can't change it. The user picks their plan amount from presets and may choose a reminder day and time (amended 2026-12-21).
+2. **Goal jars:** an Emergency jar is created by default; the user can add other cash savings goals, each with a name, target amount and optional date, and no photo. The user allocates the nominated account's balance across jars (user-declared; unallocated money is shown as such). For the Emergency jar, essential costs come from presets and targets for 1 and 3 months are worked out on the device. The coach suggests a 1-month buffer before other goals but never blocks them. Marking a goal as reached after spending its money is celebrated and never affects matches already earned. The payday (P_k) is the employer's payroll date, fixed at onboarding; the user can't change it. The user picks their plan amount from presets and may choose a reminder day and time (amended 2026-12-21).
 3. **Nominate an account:** a savings account in the user's own name that is not the salary account, checked by name match and bound as in §2b.
 4. **Baseline statement check,** then randomisation, then the plan screen for the user's arm, then the first save as the last onboarding step (ES §1).
 5. **Payday nudge:**
@@ -784,4 +795,7 @@ Carried forward from v2 unchanged. The orchestrator verified these sources, acce
 | Nominated account | Required for the research pilot, with the share of staff it excludes measured and disclosed | Accepted 2026-12-20 | — |
 | Funding | ₹2.61 crore unrestricted at G0, plus Phase 0 funded to ₹45 lakh (about ₹3.06 crore in total) | CHANGED, approved 2026-12-21 | Phase 0 can run to W40, and a full post-results sales cycle is now modelled (R2 #7) |
 | Participant-funding mechanism | New: G0 requires a counsel-approved mechanism securing every participant amount without the money passing through the company | New, approved 2026-12-21 | Commitments on paper weren't secured (R2 #3) |
+| Goals (multi-goal amendment) | One nominated account with many user-named goal jars; an Emergency jar by default with a 1-month-buffer suggestion; goal spending celebrated | New, approved 2026-12-21 | The product builds savings for every goal, not only an emergency fund |
+| Match scope | All goals, through total account growth above H, same ₹500 cap per cycle | New, approved 2026-12-21 | The employer funds saving, not purchases; allocation can't be verified per goal |
+| High-water reset | At each programme-year renewal, H resets to the adjusted balance at the previous year's last accepted cutoff | New, approved 2026-12-21 | Otherwise spending one goal blocks matches on the next |
 | Ineligible invitees | New: a polite decline and a consumer waiting list; no free app in the MVP | New, approved 2026-12-21 | The free app was unscoped and uncosted (R2 #11) |

@@ -10,7 +10,7 @@ Related: [01-product-overview.md](01-product-overview.md), [02-features.md](02-f
 
 ## Part 1. The pre-registered pilot
 
-The pilot is a randomised study at three employers on the P-Bank route. It answers one question: does a 50% match on growth above a high-water mark (arm B) make more people build an emergency fund than the app and reminders plus a fixed participation payment (arm A)? Its result drives the Phase 3 decision in [08-delivery-roadmap.md](08-delivery-roadmap.md).
+The pilot is a randomised study at three employers on the P-Bank route. It answers one question: does a 50% match on growth above a high-water mark (arm B) make more people build savings in their nominated account than the app and reminders plus a fixed participation payment (arm A)? Its result drives the Phase 3 decision in [08-delivery-roadmap.md](08-delivery-roadmap.md).
 
 Randomisation is mandatory for any pilot counted as efficacy evidence. Every efficacy employer uses P-Bank, because only P-Bank's identifiable credits let us exclude employer money from the balance ([06-money-flow-and-ledger.md](06-money-flow-and-ledger.md) §2).
 
@@ -97,6 +97,8 @@ flowchart TD
 
 The primary outcome is a balance measure and doesn't use the high-water mark H, so the payment rule can't distort it. In withdraw-and-rebuild cases the outcome and the award can differ; the analysis reports how often.
 
+**Unchanged by the multi-goal amendment.** The primary outcome still measures total adjusted-balance growth in the nominated account, across all goals together. Goal jars are user-declared labels and are never verified, so goal-level data is **exploratory only** and never enters the primary or secondary analysis. The annual H reset doesn't affect the pilot, which runs inside one programme year.
+
 ### 1.7 Controlling estimand and analysis
 
 | Element | Specification |
@@ -141,7 +143,8 @@ If B and A evidence-submission rates differ by **more than 10 points**, Go also 
 - drawdown and rebuild events;
 - how often the payment rule and the outcome measure diverge;
 - estimates for each employer;
-- survey items on borrowing in order to save and on feeling pressured.
+- survey items on borrowing in order to save and on feeling pressured;
+- goal behaviour, using user-declared data only (Proposed, to be added to the registration as exploratory): goals created by type (emergency or custom), goals reached, and whether people build an Emergency jar first when it is suggested but not required.
 
 ### 1.11 Power and invitations
 
@@ -213,7 +216,7 @@ Product analytics measures whether the product is working for users and employer
 
 > **Users with a verified contribution streak into their nominated account**, tracked as four separate stages: buffer created → time it lasted → drawdown → rebuilt.
 
-Only **verified** contributions would count, meaning growth shown on accepted bank-generated evidence.
+Only **verified** contributions would count, meaning growth shown on accepted bank-generated evidence. Since the multi-goal amendment the streak covers saving for every goal, because it is measured on the whole nominated account. The four stages still describe the emergency buffer, the suggested first goal; goals reached are tracked as their own KPI (§2.2).
 
 **Two different streaks (Proposed).** They must not be confused:
 - the **habit streak** is what the app shows. It is self-reported and updates when the user taps "Done" after a payday save;
@@ -235,6 +238,8 @@ Definitions below turn the exploration-summary metrics into measurable terms. Wh
 | % with 1 and 3 months covered | Share of active participants whose AB covers 1 month and 3 months of chosen essential costs | Exploration §5 |
 | Recurring saves active after 90 days | Share of participants with a reported or verified save in the third cycle | Exploration §5 |
 | Change in high-cost debt | Tracked separately, by survey only | Exploration §5 |
+| Goals reached per participant | Goals marked reached (user-declared, never verified or questioned) ÷ active participants, per period. Counts only, no amounts | Proposed (multi-goal amendment) |
+| Goal take-up | Share of participants with at least one goal beyond the default Emergency jar; share who reach a 1-month Emergency buffer before another goal | Proposed, exploratory |
 | Lesson → action within 7 days | Share of lesson completions followed by a save or plan change within 7 days | Exploration §5 |
 | Invite-to-randomised conversion | Randomised ÷ invited, per employer | Plan §2f |
 | Evidence submission rate | Cycles with accepted evidence ÷ cycles due, per arm | Plan §2f |
@@ -250,6 +255,7 @@ The exploration-era "early withdrawals that weren't emergencies" metric is **dro
 
 **PII rule (binding, from plan §2d and §4):**
 - No amounts, balances, names, phone numbers, emails, account numbers, IFSCs, VPAs or free text in any analytics event, log or metric.
+- **Goal names never leave the goal record.** They are user-written free text and personal data: never in analytics, never sent to the employer, never sent to any model. Goal events carry the goal type (emergency or custom) only. Goal targets and allocations are amounts, so they stay out too.
 - Actors are identified by pseudonymous IDs only. Employer ID is allowed.
 - No arm label in product analytics (Proposed): arm stays in the research store so dashboards can't unblind reviewers.
 - **Award-derived events** (anything carrying `award_type` or award state) reveal the arm, so they live only in the ledger and research store, visible to ledger and research roles, and never on reviewer dashboards (Proposed).
@@ -289,6 +295,10 @@ The exploration-era "early withdrawals that weren't emergencies" metric is **dro
 | `cycle_evidence_reviewed` | Reviewer decision | cycle, result, reason_code |
 | `award_state_changed` | Ledger state transition. **Ledger and research store only**, not product analytics | cycle, award_type, from_state, to_state |
 | `milestone_reached` | AB reaches 1 or 3 months of costs | milestone |
+| `goal_created` | User creates a goal jar (the default Emergency jar counts) | goal_type (emergency, custom). Never the name, target or date |
+| `goal_reached` | User marks a goal reached, for example after spending it on its purpose | goal_type |
+| `goal_archived` | User archives a goal without reaching it | goal_type |
+| `allocation_updated` | User changes how the balance is split across jars | jar_count. No amounts (Proposed) |
 | `habit_streak_updated` | Self-reported habit streak extended, flexed or reset | status |
 | `verified_contribution_recorded` | Evidence accepted showing ΔAB > 0 | cycle |
 | `drawdown_detected` | AB falls between cycles | cycle |
@@ -318,7 +328,7 @@ The exploration-era "early withdrawals that weren't emergencies" metric is **dro
 - Each employer gets a **monthly report of its own access** (from the audit log).
 - Reports are delivered as PDFs in Phase 2 (manual).
 
-**Proposed (not yet decided) report contents, all as counts:** invited, enrolled and active; evidence submissions; participants reaching 1 and 3 months of costs; award lines by state group (awarded, paid, outstanding); support and dispute volumes; and, after data lock, the registered B vs A result for the pooled study.
+**Proposed (not yet decided) report contents, all as counts:** invited, enrolled and active; evidence submissions; participants reaching 1 and 3 months of costs; goals reached (a programme-level count under the same suppression rules, never goal names, and never goal types per person); award lines by state group (awarded, paid, outstanding); support and dispute volumes; and, after data lock, the registered B vs A result for the pooled study.
 
 If HR ever needs an individual enrolment list, that is a new decision for G-L3 and the contract; it is not part of the current design.
 
@@ -334,3 +344,5 @@ If HR ever needs an individual enrolment list, that is a new decision for G-L3 a
 6. **Employer report schema and suppression controls** (§2.4): G-L3 requirement, to be fixed before build.
 7. **Primary-outcome threshold (₹1,500) and power inputs:** confirmed from discovery data and the statistician's simulation before registration.
 8. **Monotonicity assumption** for the Lee-bound rule: the statistician confirms.
+9. **Goal analytics** (`goal_*` events, goals-reached KPI, goal counts in employer reports): Proposed; G-L3 confirms that goal types and counts may be processed, and the statistician decides whether goal measures go into the registration as exploratory.
+10. **North-star stages under multi-goal:** whether "buffer created" should stay tied to the Emergency jar or become "first goal reached"; the founders decide.

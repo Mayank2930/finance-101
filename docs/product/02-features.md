@@ -2,7 +2,7 @@
 
 Purpose: define every MVP feature by surface, with its behaviour and testable acceptance criteria, plus the coaching limits, copy rules, scope boundaries and the deferred roadmap.
 
-Source: plan v3 §3 (MVP spec), §2a (money flow and states), §2b (verification and reward basis), §2c (SEBI coaching matrix), §2d (privacy, payroll files, recovery), §2f (eligibility, arms, allocation); exploration summary §1, §2, §4, §8.
+Source: plan v3 multi-goal amendment (2026-12-21), §3 (MVP spec), §2a (money flow and states), §2b (verification and reward basis), §2c (SEBI coaching matrix), §2d (privacy, payroll files, recovery), §2f (eligibility, arms, allocation); exploration summary §1, §2, §4, §8.
 
 ---
 
@@ -20,7 +20,7 @@ Source: plan v3 §3 (MVP spec), §2a (money flow and states), §2b (verification
 flowchart TB
   subgraph App["Employee app"]
     E1["E1 Invite and sign-up"]
-    E2["E2 Emergency Fund jar"]
+    E2["E2 Goal jars: create, allocate, reach, archive"]
     E3["E3 Nominate an account"]
     E4["E4 Baseline check and arm reveal"]
     E5["E5 Payday nudge"]
@@ -51,6 +51,8 @@ flowchart TB
   P3 --> O2
   E3 --> P2
   O2 --> E7
+  E2 --> E7
+  E2 -->|"Goals-reached counts, suppressed"| P4
   O2 --> P4
   O3 --> E1
   E9 --> O5
@@ -81,26 +83,76 @@ flowchart TB
 5. A user who fails eligibility sees the decline screen with a waiting-list option, and no enrolment record or award line is created.
 6. Every consent grant and change produces an audit-log event (plan v3 §2d).
 
-### E2. Emergency Fund jar
+### E2. Goal jars
 
-**Purpose.** One labelled goal with a clear target, set up by tapping.
+**Purpose.** Let the user save for every goal they have, in one nominated account, with the emergency buffer suggested first.
 
-**Behaviour** (plan v3 §3 item 2):
-- One jar, named "Emergency Fund" by default. The user can rename it. No photo.
-- Essential costs come from presets. Targets for 1 and 3 months are worked out on the device.
-- **Payday is the employer's payroll date (P_k)**, fixed per employer at onboarding from the programme's pay calendar (P_k, C_k). The user can't change it. It alone drives T_k, evidence deadlines, files and research windows (plan v3 §2a, §3 item 2 as amended 2026-12-21).
+**Model.** One nominated account, many goal jars. Jars are labels in the app; the user allocates the account's balance across them. The allocation is user-declared and never verified. There is still one bank statement a month per participant. The match is paid on total account growth above H, never per goal (plan v3 multi-goal amendment, §2b, §3 item 2).
+
+Proposed data model (not yet decided; settled in [04-architecture.md](04-architecture.md)):
+- `Goal`: participant, name, type (emergency or custom), target, optional date, status (active, reached or archived), timestamps;
+- `GoalAllocation`: user-declared amounts per goal;
+- the existing account-level AB and H, plus `programme_year` on H.
+
+Goal names are free text written by the user. They are personal data: kept out of analytics, never sent to the employer and never sent to any model.
+
+**Payday and plan amount** (plan v3 §3 item 2 as amended 2026-12-21):
+- **Payday is the employer's payroll date (P_k)**, fixed per employer at onboarding from the programme's pay calendar (P_k, C_k). The user can't change it. It alone drives T_k, evidence deadlines, files and research windows.
 - The user picks their plan amount from presets, and may set a **reminder preference** (day and time). That is only a reminder setting, never a payday.
 
+#### E2a. Create a goal
+
+**Behaviour.**
+- An **Emergency jar** is created by default. Its essential costs come from presets, and targets for 1 and 3 months are worked out on the device. The user can rename it.
+- The user can add any number of other **cash savings goals**, each with a name, a target amount and an optional date (for example a phone, fees, travel, a festival or a wedding). No photo.
+- The coach suggests a 1-month buffer before other goals ("many people build a 1-month buffer first"). It's a suggestion: users can create any goals in any order.
+- Investment, insurance and loan goals are not allowed (red in the matrix, §6).
+
 **Acceptance criteria:**
-1. The jar can be renamed; no image upload control exists anywhere in the flow.
-2. The 1-month and 3-month targets equal 1× and 3× the sum of the selected essential-cost presets, and the calculation runs on the device.
-3. The plan amount can be chosen without typing.
-4. The payday shown is read-only and comes from the employer's pay calendar. Changing the reminder preference never changes P_k, T_k or any deadline.
-5. The app never proposes an amount derived from salary (amber in the matrix, §6) unless counsel approves it at G-L1.
+1. A new participant has exactly one Emergency jar after onboarding, which they can rename but not convert into a non-cash goal.
+2. The Emergency jar's 1-month and 3-month targets equal 1× and 3× the sum of the selected essential-cost presets, calculated on the device.
+3. A custom goal can be created with a name and target, with or without a date, at any time, whether or not the Emergency jar has reached any target.
+4. No image upload control exists anywhere in the flow.
+5. Goal-type presets and copy offer only cash savings goals; no screen offers, names or links an investment, insurance or loan product for a goal.
+6. Goal names never appear in analytics events, push payloads, employer reports, support exports or any model input.
+
+#### E2b. Allocate the balance
+
+**Behaviour.**
+- The user splits the account's latest evidenced balance across jars by tapping presets or entering amounts. Money not given to a jar is shown as "unallocated".
+- Allocation is the user's own label. It is never checked against the statement and never changes the match.
+- The plan amount is chosen from presets; the user may say which jar each payday move is for.
+
+**Acceptance criteria:**
+1. The sum of allocations plus "unallocated" always equals the latest evidenced account balance shown in the app.
+2. If a new statement shows a lower balance than the current allocations, the app asks the user to re-allocate and shows the shortfall as negative unallocated; it never questions why. Proposed (not yet decided): the app pre-fills a suggestion that takes the shortfall from the most recently reached or least-funded jar.
+3. Changing an allocation never creates, changes or reverses an award line.
+4. The plan amount can be chosen without typing, and the app never proposes an amount derived from salary (amber in the matrix) unless counsel approves it at G-L1.
+5. The payday shown is read-only and comes from the employer's pay calendar. Changing the reminder preference never changes P_k, T_k or any deadline.
+
+#### E2c. Reach a goal
+
+**Behaviour.** When the user spends a goal's money on its purpose (buying the phone, paying the fees), they mark the goal as reached. The app celebrates it as a completed goal. This is user-declared and never questioned.
+
+**Acceptance criteria:**
+1. "Mark as reached" is available on any jar at any time, including before the target is met, and asks for no reason or proof.
+2. Reaching a goal shows a celebration and moves the jar to `reached`.
+3. Reaching a goal never claws back, reverses or holds a match already earned, and never changes H.
+4. The app explains plainly that new saving earns the match once the account passes its previous high, and that H resets at the next programme-year renewal (plan v3 §2b).
+
+#### E2d. Archive a goal
+
+**Behaviour.** The user can archive a goal they no longer want, reached or not. Any amount still allocated to it returns to "unallocated".
+
+**Acceptance criteria:**
+1. Archiving moves the jar to `archived`, returns its allocation to "unallocated", and keeps its history visible in an archived list.
+2. The Emergency jar can be archived only after the user confirms once; it is never deleted, and the coach doesn't nag to restore it. Proposed (not yet decided).
+3. Archiving never affects any award line, H or the research outcome.
+4. Deleting the account erases goal names with the rest of the account data (E9).
 
 ### E3. Nominate an account
 
-**Purpose.** Bind the fund to an account the user owns, so awards land correctly and evidence can be checked.
+**Purpose.** Bind the user's goal jars to one account the user owns, so awards land correctly and evidence can be checked.
 
 **Behaviour** (plan v3 §2a, §2b, §2d):
 - A savings account in the user's own name, not the salary account, checked by in-house name match against the statement. A penny-drop or verification vendor is used only if G-L3 approves it **[assumption — verify]**.
@@ -154,7 +206,7 @@ The recovery rule that payouts keep going to the verified account (E9) covers de
 - The app never pulls or holds money, or sees a bank or UPI PIN or OTP (plan v3 §2a).
 
 **Acceptance criteria:**
-1. No amount, employer name or balance appears in the notification payload or lock-screen text.
+1. No amount, employer name, balance or goal name appears in the notification payload or lock-screen text.
 2. Skip is always available and is never followed by a guilt message or a second prompt the same day.
 3. On Android, the UPI hand-off pre-fills the verified destination; the user cannot edit it into a different payee inside our app.
 4. Self-reported Done never creates an award line. Awards come only from accepted evidence (E6, O1).
@@ -178,12 +230,12 @@ The recovery rule that payouts keep going to the verified account (E9) covers de
 
 ### E7. Progress and streak
 
-**Purpose.** Reward consistency and treat a withdrawal as the fund doing its job.
+**Purpose.** Reward consistency and treat a withdrawal, whether an emergency or a goal reached, as savings doing their job.
 
 **Behaviour** (plan v3 §3 item 7):
-- Fund growth, with milestones at 1 and 3 months of essential costs.
+- Total account growth, each jar's progress towards its target and date (from the user's allocation), Emergency jar milestones at 1 and 3 months of essential costs, and a list of goals reached.
 - A **monthly payday streak** with one flex month every six months and no loss alerts. Proposed (not yet decided; product founder decides before build): this is a self-reported *habit streak*, updated on the "Done" tap. It is separate from the *verified contribution* metric (analytics only, updated on accepted evidence showing positive ΔAB; see [01-product-overview.md](01-product-overview.md)).
-- A withdrawal gets "This is what it's for". The app explains plainly that money put back after a withdrawal isn't matched again until the fund passes its previous high.
+- A withdrawal gets "This is what it's for". The app explains plainly that money put back after a withdrawal isn't matched again until the account passes its previous high, and that H resets at each programme-year renewal.
 
 **Acceptance criteria:**
 1. Balances shown come from accepted evidence, not self-reports, and are labelled with the statement date.
@@ -200,6 +252,7 @@ The recovery rule that payouts keep going to the verified account (E9) covers de
 - 8–12 reviewed 2-minute lessons, in English and Hinglish. Each is factual, reviewed and dated.
 - The coach is scripted flows with fixed buttons. No free text reaches any model.
 - At most 3 nudges a week, respecting quiet hours.
+- A scripted goal flow helps the user name goals and set targets. It suggests a 1-month emergency buffer first (green: "many people build a 1-month buffer first"), but never blocks other goals. Suggesting an order across the user's own goals from their inputs is amber and needs G-L1 approval.
 - Off-script questions get the fixed reply: "We don't advise on investments, loans or insurance. A SEBI-registered adviser can. We don't refer you or earn fees".
 
 **Acceptance criteria:**
@@ -278,6 +331,7 @@ Proposed (not yet decided; G-L3 and the contract decide): account details appear
 **Behaviour.** A fixed report schema, defined before build (plan v3 §2d, §2f; final controls are a G-L3 requirement):
 - fixed cohorts (enrolment wave) and monthly time buckets;
 - counts only; no rupee totals per employer below programme level, and the programme-level award total shown only to the payroll approver;
+- goals reached may be shown as a suppressed count only; never goal names, and never goal types per person;
 - a minimum cell of 25 plus complementary suppression;
 - no ad-hoc filters and no overlapping cuts;
 - month-on-month differencing protection: a change smaller than 25 between periods is suppressed, or the series is reported with a lag;
@@ -335,11 +389,12 @@ All ops actions are access-logged (plan v3 §3).
 
 ## 6. SEBI coaching matrix
 
-All coach scripts, lessons and support replies follow this draft matrix, which G-L1 must settle (plan v3 §2c). Whether emergency-fund coaching that touches no securities falls outside SEBI's adviser rules is itself **[assumption — verify]**. In the MVP only **green** items ship; amber items need counsel approval first; red items are never built.
+All coach scripts, lessons and support replies follow this draft matrix, which G-L1 must settle (plan v3 §2c). Whether goal-based savings coaching that touches no securities falls outside SEBI's adviser rules is itself **[assumption — verify]**. In the MVP only **green** items ship; amber items need counsel approval first; red items are never built.
 
 | Use case | Green | Amber | Red |
 |---|---|---|---|
 | Fund target | Arithmetic on costs the user picks; "guides often suggest 3–6 months" | A target based on the user's situation | Any product link |
+| Goal types | Any user-named cash savings goal (phone, fees, travel, festival, wedding); "many people build a 1-month buffer first" | Suggesting an order across the user's own goals from their inputs | Investment, insurance or loan goals; any product or scheme named for a goal |
 | Payday amount | The user's own amount, half of it, or skip | An amount the app proposes from salary | Splitting money across products |
 | Where to keep it | "A savings account in your name you can use any time" | A neutral explainer of account categories | Naming a bank, fund or scheme |
 | Lessons | Factual, reviewed and dated | Explaining the tax regimes | Tax-saving product picks or insurance |
@@ -351,11 +406,19 @@ If a red item is found live, it is removed within 24 hours (plan v3 §5, risk 8)
 
 **Notifications:** push and lock-screen text is generic, with no amounts, names or employer; SMS only for login codes; at most 3 proactive nudges a week; quiet hours (times to be decided); no WhatsApp (plan v3 §2d, §3).
 
+**Goal notifications** (multi-goal brief; specifics Proposed, not yet decided):
+- Never put a goal name, goal type, target or amount on the lock screen or in a push payload. "You reached a goal" is fine; "Phone fund: ₹12,000 reached" is not.
+- Goal events (a target met, a date approaching) count towards the 3-a-week limit and respect quiet hours.
+- No deadline pressure: no countdowns, no "only N days left", no alert when a goal falls behind its date.
+- A goal reached is celebrated in the app only; there is no reminder to refill a reached or archived goal.
+- The buffer-first suggestion appears at most once at goal creation and once in the coach flow, never as a repeated nudge.
+- Analytics events for goals are `goal_created` (type only, never the name), `goal_reached` and `goal_archived`, with no amounts.
+
 **Copy:**
 - Promise the gross amount only (E6).
 - No guilt, shame, urgency or loss framing; nudges are reviewed against the 2023 dark-patterns guidelines at G-L1 (plan v3 §2c).
 - Withdrawals: "This is what it's for". Never ask why.
-- Never use "verified" claims if G-V fails (plan v3 §1). Proposed (not yet decided): never describe the fund as "locked".
+- Never use "verified" claims if G-V fails (plan v3 §1). Proposed (not yet decided): never describe savings or a jar as "locked".
 - Anti-phishing, word for word everywhere: "Finance 101 asks for its own login code only inside the app. Our support never asks for it, and we never ask for a bank or UPI OTP, PIN or password." We never call.
 - Only claims on counsel's schedule of permitted claims may appear in marketing or the app (plan v3 §2c).
 - Languages: English and Hinglish. A Hindi interface is out of scope.
@@ -407,6 +470,11 @@ Each item stays deferred until its gate or evidence exists. None of these is sch
 - **Research withdrawal and when the participation payment is due** (E9): Proposed default; ethics committee and G-L3 decide; uncertain.
 - **Habit streak rules** (E7): Proposed; product founder decides before build.
 - **Quiet-hour times** (E8): to be decided.
+- **Goal data model** (`Goal`, `GoalAllocation`, `programme_year` on H) and goal analytics events (E2, §7): Proposed; settled with the architecture before build.
+- **Shortfall re-allocation suggestion** (E2b) and **Emergency-jar archiving** (E2d): Proposed; product founder decides.
+- **Goal-order suggestions from user inputs** (E8): amber; needs G-L1 approval before it ships.
+- **Goals-reached counts in employer reports** (P4): suppressed totals only; G-L3 confirms.
+- **Goal notification specifics** (§7): Proposed; counsel reviews them against the dark-patterns guidelines at G-L1.
 - **Baseline review time and resumable onboarding** (E1): Proposed, up to 1 business day.
 - **Final employer-report controls** (P4): G-L3 requirement; schema fixed before build.
 - **Any HR need to see an enrolment list** (P1): not allowed today; would need G-L3 and the contract.

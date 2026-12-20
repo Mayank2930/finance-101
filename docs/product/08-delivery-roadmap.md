@@ -174,7 +174,7 @@ The build is planned at 14 weeks: **10 build weeks, then 2 weeks of final VAPT, 
 | \*Randomisation service with concealed allocation | 5–7 | G-S | S | code | Low |
 | \*Match and status files; portal with two roles and MFA | 6–9 | Ledger | M | code | Scope |
 | Lessons and scripts; counsel copy review | 1–10 | G-L1 | M | process, vendor | Review delay |
-| Monthly payday streak and progress screens | 7–9 | Ledger | S | code | Low |
+| Monthly payday streak and progress screens (goal jars and allocation not separately estimated; see Open decisions) | 7–9 | Ledger | S | code | Low |
 | Hosting, KMS, backups, restore test | 1–3, 10 | — | S | infra | Low |
 | \*Code freeze, then final VAPT | 11–12 | Build | M | vendor | Late findings |
 | \*Remediation and retest; no new features | 13–14 | VAPT | M | code, vendor | A redesign needs a second retest |
@@ -320,16 +320,20 @@ The practical target is to automate review before about 25 employers, for a dura
 | 8 | Breach of the advice boundary or dark-pattern rules | M | H | SEBI coaching matrix; locked copy | A red item found live: remove it within 24 hours |
 | 9 | Runway runs out | H | H | Phase 0 funded to W40; G0 cash test of ₹2.61 crore; monthly refresh | Under 6 months of runway without meeting Go: stop or restructure |
 | 10 | An employer defaults on participant payments | L–M | H | Secured funding mechanism at G0; final-settlement clause | Any missed payment: escalate under the contract and tell participants who owes what |
-| 11 | The match discourages emergency withdrawals | L–M | M | Copy; survey item | A survey signal goes to ethics review |
+| 11 | The match discourages emergency withdrawals or spending a goal on its purpose | L–M | M | Copy; goal spending celebrated, never clawed back; survey item | A survey signal goes to ethics review |
 | 12 | A VAPT finding needs a redesign | M | M | Code freeze; 2 weeks of reserved remediation; second retest | Enrolment waits; pilot fees refundable only for a launch failure on our side |
 | 13 | Ethics rejects the design late | L | H | Pre-review before G0 | Fix and re-review before enrolment |
 | 14 | Fixed cost ramps faster than employers arrive | M | H | Employer-count P&L; automate review before about 25 employers | Contribution below F(n) for 3 months after the first crossing |
+| 15 | Participants split money across goal jars, then are confused or feel cheated when the match follows total account growth (for example no match after spending one goal while H is still high) | M | M | Plain copy that the match is on the whole account, for all goals, with one cap; annual H reset; worked example in counsel-reviewed help text | Disputes or tickets about goal matching above an agreed level (Proposed) |
+| 16 | Goal-based framing draws coaching towards product advice (investment, insurance or loan goals) | L–M | H | Cash savings goals only; "Goal types" row in the SEBI coaching matrix; locked copy | A red goal type or product suggestion found live: remove it within 24 hours |
+
+Risks 15 and 16 are added for the multi-goal amendment (2026-12-21) and are not in plan v3 §5; they are **Proposed**.
 
 ---
 
 ## 10. Decision log
 
-The founder accepted the 12 v2 defaults on 2026-12-20. On **2026-12-21** the founder approved every changed and new decision below and reconfirmed the ₹15 lakh minimum ACV. All 14 rows are decided; conditional items still depend on the gates named in them.
+The founder accepted the 12 v2 defaults on 2026-12-20. On **2026-12-21** the founder approved every changed and new decision below and reconfirmed the ₹15 lakh minimum ACV. The same day, the founder also approved the multi-goal amendment (last three rows). All 17 rows are decided; conditional items still depend on the gates named in them.
 
 | Decision | v3 default | Status |
 |---|---|---|
@@ -347,6 +351,9 @@ The founder accepted the 12 v2 defaults on 2026-12-20. On **2026-12-21** the fou
 | Funding | ₹2.61 crore unrestricted at G0, plus Phase 0 funded to ₹45 lakh (about ₹3.06 crore in total) | CHANGED, approved 2026-12-21 |
 | Participant-funding mechanism | G0 requires a counsel-approved mechanism securing every participant amount without the money passing through the company | New, approved 2026-12-21 |
 | Ineligible invitees | A polite decline and a consumer waiting list; no free app in the MVP | New, approved 2026-12-21 |
+| Goals (multi-goal amendment) | One nominated account with many user-named goal jars; an Emergency jar by default with a 1-month-buffer suggestion; goal spending celebrated | New, approved 2026-12-21 |
+| Match scope | All goals, through total account growth above H, same ₹500 cap per cycle | New, approved 2026-12-21 |
+| High-water reset | At each programme-year renewal, H resets to the adjusted balance at the previous year's last accepted cutoff | New, approved 2026-12-21 |
 
 ---
 
@@ -380,3 +387,5 @@ Plan v3 requires support, recovery and incident runbooks to be **rehearsed befor
 3. **Phase 1 vendor timing:** payroll dry runs (weeks 12–14) and final ethics approval (weeks 12–15) run alongside the VAPT and retest, as plan v3's table and corrected text now agree. Store review time is vendor-dependent; the named team's person-loaded schedule (G0 condition 5) replaces these estimates.
 4. **Runbooks marked Proposed:** to be confirmed before Phase 1 exit; the account-change and research-withdrawal runbooks also wait on G-L2, G-L3 and the ethics committee.
 5. **Calendar dates:** the plan fixes weeks only; real dates follow the Phase 0 start.
+6. **Goal jars in the Phase 1 estimate:** plan v3's work breakdown has no separate package for goal jars, user allocation, goal states and the annual H reset. The named team's person-loaded estimate (G0 condition 5) must include them, or the founders re-plan scope.
+7. **Risks 15 and 16** (multi-goal) and their triggers: Proposed; the founders confirm.

@@ -1,8 +1,8 @@
 # 05. Security and privacy
 
-Purpose: set out how Finance 101 (working name) protects participants, their money routes and their data, and how each control maps to the legal questions that the opinion gates must settle.
+Purpose: set out how Finance 101 (working name), a goal-based savings builder, protects participants, their money routes and their data, and how each control maps to the legal questions that the opinion gates must settle.
 
-Source: plan v3 §2d (pre-build procurement pack: tester protocol, data-flow map, threat model, recovery, incident plan, audit log, backup erasure, payroll files), §4 (security baseline, monitoring), §2c (opinion gates G-L1, G-L2, G-L3; SEBI coaching matrix; role hypothesis), §2b (controls), §2f (stopping rules, ethics), §3 (MVP spec); exploration summary §6 and §8.
+Source: plan v3 multi-goal amendment (2026-12-21), §2d (pre-build procurement pack: tester protocol, data-flow map, threat model, recovery, incident plan, audit log, backup erasure, payroll files), §4 (security baseline, monitoring), §2c (opinion gates G-L1, G-L2, G-L3; SEBI coaching matrix; role hypothesis), §2b (controls), §2f (stopping rules, ethics), §3 (MVP spec); exploration summary §6 and §8.
 
 Related documents: [01-product-overview.md](01-product-overview.md), [02-features.md](02-features.md), [03-user-journeys.md](03-user-journeys.md), [04-architecture.md](04-architecture.md), [06-money-flow-and-ledger.md](06-money-flow-and-ledger.md), [07-pilot-and-analytics.md](07-pilot-and-analytics.md), [08-delivery-roadmap.md](08-delivery-roadmap.md).
 
@@ -56,7 +56,7 @@ Plan v3 names the portal's two roles and the console's functions. The matrix bel
 
 | Capability | Employee | Programme owner (HR) | Payroll approver | Ops reviewer | Support |
 |---|---|---|---|---|---|
-| Own profile, jar, progress, awards | Yes | — | — | — | — |
+| Own profile, goal jars and allocations, progress, awards | Yes | — | — | — | — |
 | Fixed suppressed report (counts only, min cell 25, §11.1) | — | Yes | Yes | — | — |
 | Programme-level award total (rupees) | — | — | Yes | — | — |
 | Who enrolled (any individual) | — | Never | Only as file lines: name, employee ID, award type, gross amount, beneficiary reference | — | — |
@@ -92,6 +92,7 @@ The disclosure to payroll happens only with the participant's recorded sponsorsh
 | C2 Financial evidence | Statements (with third-party counterparties), extracted balances, employer credits | Object store with per-object encryption; no-download viewer, watermarks, counterparty masking; retention per plan v3 §2b |
 | C3 Money records | Award liabilities, payout attempts, ledger events, payroll files, status uploads | Append-only signed events; idempotency keys; near-zero RPO; file controls; access-logged |
 | C4 Identity and contact | Name, phone, work email, employee ID, device keys | Field encryption where feasible; minimum use in vendors |
+| C4a Goal data (Proposed) | Goal names (free text written by the user), targets, dates, declared allocations, reached and archived status | Personal data: goal names can reveal health, family, religion or debt. Field-encrypted names; kept out of analytics (events carry goal type only); never sent to the employer, any vendor notification or any model; never on the lock screen; deleted with the account; never read by the award engine |
 | C5 Research and pseudonymous | Research data, audit logs, backups, pseudonymous metrics | Treated as personal data (plan v3 §2d); key separation; no row-level download |
 | C6 Aggregates | Reports with cells of 25 or more | Suppression in code |
 | C7 Public content | Lessons, scripted flows | Counsel review; locked copy library |
@@ -107,6 +108,7 @@ Reproduced from plan v3 §2d. Each vendor's processing location must be confirme
 | Flow | Data | Destination and location | Protection | Retention |
 |---|---|---|---|---|
 | App to API | Account data | Our backend, India | TLS, device binding, field encryption | Life of the account; erased within 30 days of deletion |
+| Goals (Proposed) | Goal names (free text), type (emergency or custom), targets, optional dates, user-declared allocations, status | Our backend, India, only. Never to analytics (type only), the employer (at most suppressed counts of goals reached), push, email, SMS, support exports or any model | Field-encrypted names; generic notifications; no free text to any model | Life of the account; erased with the account within 30 days of deletion |
 | Login codes | Phone number and code | SMS gateway, India (DLT registration **[assumption — verify]**) | Code only | Vendor minimum |
 | Push | Device token and generic text, with no amounts or names | Google and Apple push services, outside India **[assumption — verify]** | Pseudonymous tokens | Set by the vendor |
 | Email | Address and text without amounts | Email vendor, India preferred | DPA | Vendor minimum |
@@ -185,7 +187,7 @@ flowchart LR
     BANKS["Employee banks"]
     STAT["Statistician"]
 
-    APP -->|"account data over TLS, device-signed"| API
+    APP -->|"account and goal data over TLS, device-signed"| API
     APP -->|"statements, metadata stripped"| OBJ
     APP -->|"scrubbed crash traces"| CRASH
     APP -->|"hand-off, no PIN seen by us"| UPIAPP
@@ -251,6 +253,8 @@ From plan v3 §2d, with the module that carries each control (see [04-architectu
 | Duplicate or wrong payment instruction (Proposed controls) | A file regenerated or a status file replayed, or a restore loses payment state, so a liability is paid twice | Immutable liabilities; separate payout attempts; idempotency keys (employer + run + version, liability + attempt, status-file hash, bank reference); one active file version per employer and run; near-zero RPO for payment state; post-restore reconciliation | Replay and restore tests in CI and staging | Ledger; Payroll files |
 | Beneficiary disclosure leak (Proposed controls) | Account details exposed through a forwarded link or browser cache | Shown only in an MFA session with step-up; once; 48-hour expiry; nothing in the URL; no-store; every view audit-logged | VAPT | Nomination |
 | Ineligible or impersonated enrolment (Proposed controls) | Someone enrols with another person's invite or a self-entered name | Signed single-use eligibility token or minimal employer file; legal name from the employer record; statement name match | VAPT; acceptance tests | Identity |
+| Goal-name exposure (Proposed controls) | A sensitive goal name (a medical cost, a wedding, a debt) leaks through a lock-screen notification, analytics, an employer report, a support screen or a model | Field-encrypted names; notifications never carry goal names or amounts; analytics carry type only; employer sees at most suppressed counts of goals reached; no free text to any model; support lookup shows no goal names (Proposed) | Copy review; derivability tests; VAPT | Goals; Notifications; Reporting |
+| Allocation gaming (Proposed controls) | A user shifts declared allocations between goals, or marks goals reached, hoping to earn more | Allocation is never read by the award engine; the match uses account-level AB above H only; marking a goal reached never claws back or adds a match | Unit tests on the high-water engine | Goals; Ledger |
 | Support impersonation | A scammer poses as us | Support only in the app; we never call. Copy: "Finance 101 asks for its own login code only inside the app. Our support never asks for it, and we never ask for a bank or UPI OTP, PIN or password." | Copy review | Notifications |
 | Vendor incident | Push service, helpdesk or verification vendor breached | Minimal content; DPAs | Vendor review | All |
 | Re-identification | Research data or logs linked back to people | Key separation; no free text; fixed report schema with complementary suppression and differencing protection; controlled research workspace; treated as personal data | Ethics review; derivability tests | Reporting; Research store |
@@ -442,11 +446,11 @@ What erasure does not remove, by design:
 | Fixed employer report | Counts only, minimum cell 25, complementary suppression, differencing protection (§11.1) | §2d, §2f; G-L3 |
 | Pseudonymous IDs treated as personal data | Audit logs, research data, backups | §2d |
 | Research key separation | Linking key held by a data steward; controlled workspace; only reviewed aggregate outputs leave; no row-level download | §2d |
-| Analytics minimisation | First-party, India, pseudonymous; no amounts, names or arm; eligibility events carry no reason; award-derived data only in ledger and research roles | Proposed |
+| Analytics minimisation | First-party, India, pseudonymous; no amounts, names, goal names or arm; goal events (`goal_created`, `goal_reached`, `goal_archived`) carry type only; eligibility events carry no reason; award-derived data only in ledger and research roles | Proposed |
 | Quiet hours | At most 3 nudges a week and quiet hours, with times to be decided | §3 |
 | No free text to models | No free-form AI; scripted coach | §2c, §3 |
 | Counterparties never extracted | Viewer masks counterparty names where the format allows | §2b, §2d |
-| Generic notifications | Lock-screen nudge with no amount; push and email with no amounts or names; SMS only for login codes | §2d, §3 |
+| Generic notifications | Lock-screen nudge with no amount and no goal name; push and email with no amounts or names; SMS only for login codes | §2d, §3 |
 | No ad SDKs | No third-party trackers in the app | §4 |
 | Minimal payroll files | Beneficiary references, not account numbers | §2d |
 | 18+ gating | Age check at sign-up | §3; exploration summary §6 |
@@ -493,7 +497,7 @@ Every row is a question for counsel, not a conclusion. No signed opinion exists 
 | Cross-border processing | Vendors processing outside India (push services) need review **[assumption — verify]** | Generic content only; India-required vendors elsewhere | Open | G-L3 |
 | IT Act and SPDI Rules | Apply to the extent they still apply alongside DPDP **[assumption — verify]** | Field encryption, access control, security baseline | Open | G-L3 |
 | CERT-In directions | Reportable incidents within a window believed to be 6 hours; log retention minimum believed to be 180 days **[assumption — verify]** | Incident plan; audit logs kept at least 1 year | Open | G-L3 |
-| SEBI adviser boundary | Emergency-fund coaching that touches no securities falls outside SEBI's adviser rules **[assumption — verify]** | SEBI coaching matrix; scripted coach; no product names; locked copy library; no-advice warranty | Open | G-L1 |
+| SEBI adviser boundary | Goal-based savings coaching that touches no securities falls outside SEBI's adviser rules **[assumption — verify]** | SEBI coaching matrix, including the "Goal types" row: cash savings goals only; investment, insurance and loan goals, or any product or scheme named for a goal, are red; scripted coach; no product names; locked copy library; no-advice warranty | Open | G-L1 |
 | RBI | Whether any route, the UPI hand-off, account checks, payouts or the participant-funding mechanism needs RBI authorisation **[assumption — verify]** | We never hold or pool money; no wallet; P-Bank pays from the employer's bank; we never see a bank or UPI PIN or OTP | Open | G-L1 |
 | Online Gaming Act 2025 | Bans online money games of chance or skill and payment processing for them (source S5, verified); how it applies is for counsel **[assumption — verify]** | No chance-based mechanics; no coins, vouchers or lotteries; streaks without loss alerts | Scope verified; application open | G-L1 |
 | Lottery, prize-chit and deposit laws | No issue expected **[assumption — verify]** | No chance, no pooling, no deposits taken | Open | G-L1 |
@@ -524,3 +528,5 @@ Note on the last four rows: plan v3 §2g assigns bank-side retention, DLT, app-s
 - **Audit retention maximum:** plan v3 sets at least 1 year (CERT-In minimum believed to be 180 days **[assumption — verify]**) but no maximum.
 - **Backups versus 30-day erasure:** G-L3 to confirm the 35-day backup tail is acceptable.
 - **Console role split** (§2.3) and **quiet-hour times:** not decided.
+- **Goal data (Proposed):** whether G-L3 treats goal names as potentially sensitive data needing extra notice; whether support may ever see goal names to resolve a ticket (the default is no); whether a user's data download includes goal history.
+- **Employer goal counts:** whether "goals reached" counts can be shown at all under the fixed report schema without derivability risk; G-L3 decides.

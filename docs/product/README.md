@@ -1,6 +1,6 @@
 # Finance 101: product documentation
 
-Finance 101 (working name) is an India-first savings coach. Employers sponsor it so that early-career staff can build an emergency fund in a savings account they already own. When an employee grows that fund, their employer adds a capped match. Finance 101 never holds anyone's money, and the coach follows fixed scripts with no free-form AI.
+Finance 101 (working name) is an India-first, goal-based savings coach. Employers sponsor it for early-career staff. Each person saves for the goals they choose, such as an emergency buffer, a phone, fees, travel or a wedding. All of it is kept in one savings account they already own, with the goals tracked as jars in the app. When their total savings grow, their employer adds a capped match. The app creates an emergency jar by default and suggests building a 1-month buffer first. Finance 101 never holds anyone's money, and the coach follows fixed scripts with no free-form AI.
 
 This folder describes the product as it would be built under the **approved plan v3** ([../planning/plan-v3.md](../planning/plan-v3.md), approved 2026-12-21). Where these docs and the plan disagree, the plan wins. Anything marked **Proposed (not yet decided)** is a design suggestion that no gate has approved yet. Anything marked **[assumption — verify]** is an outside fact, usually legal, regulatory or platform-related, that a named Phase 0 gate must confirm.
 
@@ -26,10 +26,11 @@ This folder describes the product as it would be built under the **approved plan
 | **P-Bank** | The employer pays the match by bank transfer into the employee's nominated account, with a fixed narration. This is the default route, and the only one whose pilots count as evidence that the match works |
 | **P-Slip** | The match is paid as a line on the payslip. Used for operational pilots only |
 | **P-Provider** | An authorised payout provider pays the match. Not in the MVP |
-| **Nominated account** | A savings account in the employee's own name that is not their salary account. The emergency fund lives here |
+| **Nominated account** | A savings account in the employee's own name that is not their salary account. All of the user's goal jars live here |
+| **Goal jar** | A goal the user names, with a target and an optional date. The user divides the account balance between jars themselves, and we don't verify that split. An Emergency jar is created by default |
 | **Cycle and T_k** | One payday-to-payday period. T_k is cycle k's balance cutoff, 7 days after payday |
 | **AB (adjusted balance)** | The nominated account's balance minus the employer credits identified since the baseline |
-| **H (high-water mark)** | The highest adjusted balance observed at an accepted cutoff, including growth above the cap. The match applies only to growth above H, so the same money can't earn twice |
+| **H (high-water mark)** | The highest adjusted balance observed at an accepted cutoff, including growth above the cap. The match applies only to growth above H, so the same money can't earn twice within a programme year. H resets at each annual renewal |
 | **Arms A, B and C** | Pilot groups. A gets reminders plus a fixed ₹1,000 participation payment. Paying arm A only is the default until the statistician and ethics review (G-S) decide whether every arm gets it. B gets a 50% match capped at ₹500 a cycle. C gets B plus a ₹500 starter |
 | **G0** | The go/no-go gate at the end of Phase 0: three signed and secured pilots, all opinions in, and the cash in the bank |
 | **Programme owner** | The HR person who runs the programme at an employer. Sees aggregate reports only |

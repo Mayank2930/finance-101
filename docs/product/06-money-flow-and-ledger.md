@@ -152,7 +152,7 @@ The app shows the gross amount, "₹X from your employer, before tax". An expect
 - **Credits_t**: cumulative employer credits identified on statements since the baseline, net of any reversals. For P-Bank these are the *actual* amounts credited with the programme narration, whatever the gross award was. Transfers in from a former nominated account also count here.
 - **AB_t (adjusted balance)**: the balance at time t minus Credits_t.
 - **H_0**: AB at the baseline.
-- **H (high-water mark)**: the highest adjusted balance observed at an accepted cutoff. It includes growth above the cap that earned no extra payment. In the lump-sum example below only ₹500 is paid at T_1, but H becomes ₹5,000.
+- **H (high-water mark)**: the highest adjusted balance observed at an accepted cutoff **within the current programme year**. It resets at each programme-year renewal (below). It includes growth above the cap that earned no extra payment. In the lump-sum example below only ₹500 is paid at T_1, but H becomes ₹5,000.
 - **G_k** is reserved for AB(T_k) − H_{k−1}. The simple change since the previous cycle, used in analytics, is called **ΔAB** ([07-pilot-and-analytics.md](07-pilot-and-analytics.md)).
 
 ### Formulas
@@ -163,7 +163,15 @@ For each cycle k:
 G_k     = AB(T_k) − H_{k−1}
 Match_k = min(cap, 50% × max(0, G_k))
 H_k     = max(H_{k−1}, AB(T_k))
+
+At each programme-year renewal, before the new year's first cutoff:
+H       = AB(T_last)       # AB at the previous year's last accepted cutoff
+                           # (annual reset, multi-goal amendment)
 ```
+
+The new year's first cutoff is then scored as normal against that reset H, so growth from the previous year's last accepted cutoff earns a match (plan §2b, clarified 2026-12-21).
+
+**One account, all goals.** The participant keeps one nominated account and splits its balance across goal jars in the app (an Emergency jar by default, plus any cash savings goals they name). The split is declared by the user and never verified. **The match is paid on total account growth above H, for all goals together, with the same ₹500 cap per cycle. It is never split by goal.** The employer funds saving, not specific purchases. Everything in this document (AB, H, evidence, files) works at account level; goals never appear in payroll files, status files or the ledger. See [02-features.md](02-features.md) for goal jars.
 
 **Award types.** The commercial package is match-only. The pilot has three award types, each its own liability:
 - **match**: arms B and C, cap ₹500 a cycle;
@@ -174,8 +182,9 @@ Arm A gets no match. See §11 for both budget cases and [07-pilot-and-analytics.
 
 ### Properties
 
-- **H only rises.** Money that was withdrawn and put back can never earn twice.
-- **Withdrawals are never questioned**, never reverse an earned award, and never lower H.
+- **H only rises within a programme year.** Money that was withdrawn and put back can never earn twice in that year.
+- **H resets once a year.** At each annual renewal, H resets to the adjusted balance at the previous programme year's last accepted cutoff (plan §2b, multi-goal amendment). Growth from there to the new year's first cutoff earns a match as normal, so someone who spent a goal's money can earn again on new saving. This re-rewards at most one year's growth once, and the per-cycle cap still bounds the cost. The 3-cycle pilot falls inside one programme year, so it is unaffected, and all the plan's worked examples stay valid.
+- **Withdrawals are never questioned**, never reverse an earned award, and never lower H. Spending a goal's money and marking the goal reached is celebrated as a completed goal (user-declared) and never claws back a match.
 - **No carry-forward.** Growth above the cap in one cycle doesn't carry into later cycles, which keeps the employer's cost predictable. Carry-forward is an option the founders can add later.
 - **The research outcome is separate.** The primary outcome is AB at T_3 minus AB at baseline, at least ₹1,500. It doesn't use H, so the payment rule can't distort it. The two can diverge in withdraw-and-rebuild cases, and the analysis reports how often.
 
@@ -197,6 +206,18 @@ Reading the steady saver: at T_1, G = 1,000 − 0 = 1,000, so the match is min(5
 
 Reading the lump sum: at T_1, G = 5,000, so 50% is ₹2,500, capped to ₹500. H becomes ₹5,000. At T_2 and T_3, G = 0.
 
+**New example: a goal is spent, then saving resumes in the next programme year.** The first three rows follow the clarified plan v3 §2b example; the last row is illustrative. Arm B rules, cap ₹500 a cycle.
+
+| Point | What happens | AB | H after | Match |
+|---|---|---|---|---|
+| During year 1 | User saves towards a goal | up to ₹10,000 | ₹10,000 | (as earned) |
+| Last accepted cutoff of year 1 | User spends the goal's money and marks the goal reached. Celebrated, never questioned | ₹0 | ₹10,000 (H never falls within a year) | 0 |
+| Renewal | H resets to AB at year 1's last accepted cutoff | — | **₹0 (reset)** | — |
+| First cutoff of year 2 | User has saved ₹1,000 | ₹1,000 | ₹1,000 | G = 1,000 − 0 = ₹1,000, so 50% = ₹500 → **₹500** |
+| Next cutoff, year 2 | User saves ₹800 more | ₹1,800 | ₹1,800 | G = ₹800 → **₹400** |
+
+Without the reset, G at the first cutoff of year 2 would be 1,000 − 10,000 < 0, and nothing would be matched until the account passed ₹10,000 again. Earned matches from year 1 are never clawed back.
+
 **Account-change rule.** It needs the old account's statement up to the change date, and the transfer from the old account must be identifiable on the new statement. If either is missing, the new account starts fresh: H_new equals AB_new at verification, and the frozen balance is dropped from later cycles. Any change to the account or VPA restarts verification and starts a 7-day hold. How open award lines are paid during a change is in §6.2.
 
 ### Award engine pseudocode
@@ -215,6 +236,9 @@ RATE = 0.5
 #   OwnAccountTransferIn(id, to_segment, from_segment, date, amount)
 #   AwardLiability(id, participant, cycle, award_type, gross, rule_version)
 #       unique (participant, cycle, award_type) among non-superseded
+#   HighWaterReset(participant, H, programme_year, reason)
+#   Goal and GoalAllocation records exist in the app (Proposed) but are
+#   never read here: the award engine is account-level only.
 
 function credits(seg, until):
     # actual credited amounts with programme narration, net of reversals
@@ -235,10 +259,13 @@ function adjusted_balance(participant, t):
     # First segment: baseline_balance = 0, so H_0 = AB at baseline.
 
 function high_water(participant, before_cycle):
-    # Projection: highest AB observed at an accepted cutoff, never lower
-    return max(H_0(participant),
-               AB at each accepted cutoff T_j for j < before_cycle,
-               reset point if a fresh start happened)
+    # Projection over append-only events, scoped to the programme year.
+    # Start point = the latest of: H_0, the last HighWaterReset
+    # (annual renewal or account-change fresh start).
+    start = latest_reset_or_baseline(participant, before_cycle)
+    return max(start.H,
+               AB at each accepted cutoff T_j after start, j < before_cycle)
+    # Goals play no part: H is account-level, for all goals together.
 
 function on_account_change_verified(participant, old_seg, new_seg):
     append HoldStarted(participant, days=7, reason="account_change_hold")
@@ -261,10 +288,16 @@ function compute_match(participant, k):
     if ev is none:
         if now() < T[k+1]: return wait_for_late_evidence
         return none            # cycle earns nothing; H unchanged (zero line: open)
+    if is_first_cutoff_after_renewal(participant.programme, k):  # year 2 onwards
+        # Annual reset: H = AB at the previous year's last accepted cutoff,
+        # applied before this cutoff is scored, so growth since then earns.
+        last = last_accepted_cutoff(participant, programme_year=year_of(k) - 1)
+        append HighWaterReset(participant, H=last.ab,
+                              programme_year=year_of(k), reason="annual_renewal")
     ab = adjusted_balance(participant, T[k])
-    H  = high_water(participant, before_cycle=k)
+    H  = high_water(participant, before_cycle=k)       # sees the reset above
     G  = ab - H
-    m  = min(CAP, RATE * max(0, G))
+    m  = min(CAP, RATE * max(0, G))                    # all goals, one cap
     append CutoffAccepted(participant, k, ab)          # feeds the H projection
     L  = append AwardLiability(participant, k, "match", m, rule_version)
     append StateEvent(L, "computed")
@@ -578,3 +611,5 @@ All amounts are secured under the mechanism.
 6. **Beneficiary disclosure controls** (§9): Proposed; G-L3 and the contract decide.
 7. **Zero-amount line** for a cycle with no evidence: open.
 8. **Whether any route needs RBI authorisation, and the funding mechanism**: G-L1 **[assumption — verify]**.
+9. **Annual reset when year 1's last cutoff has no accepted evidence:** the rule uses the last *accepted* cutoff, which may be earlier in the year. Whether that is intended, or a fresh baseline statement is required at renewal, is open; the founders decide.
+10. **What "programme year" means per employer** (renewal date versus each participant's enrolment anniversary): to be fixed in the order form.

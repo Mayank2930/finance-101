@@ -2,24 +2,28 @@
 
 Purpose: explain what Finance 101 (working name) is, who it serves, how it makes money, how rewards work, and what it will never do.
 
-Source: plan v3 §0.1, §1 (Phase 0–3), §2a, §2b, §2c, §2e, §2f, §3, §6; exploration summary §1, §3, §4, §5, §7, §8 (§8 overrides earlier sections; plan v3 wins on any conflict).
+Source: plan v3 multi-goal amendment (2026-12-21), §0.1, §1 (Phase 0–3), §2a, §2b, §2c, §2e, §2f, §3, §6; exploration summary §1, §3, §4, §5, §7, §8 (§8 overrides earlier sections; plan v3 wins on any conflict).
 
 ---
 
 ## 1. Vision and problem
 
-**Vision.** Every young salaried worker in India has a first emergency fund of their own, in their own bank account, built one payday at a time.
+**Vision.** "Save for every goal, with your employer adding to it." Every young salaried worker in India saves for the things that matter to them (a safety buffer, a phone, fees, travel, a festival, a wedding) in their own bank account, one payday at a time. The emergency buffer is the sensible first goal, not the only one (plan v3, multi-goal amendment 2026-12-21).
 
-**The problem.** People in their first job are paid once a month, and the money is gone before the month ends. UPI makes small spending effortless. Many also send money home. When a surprise cost lands (a phone repair, a medical bill, a gap between jobs), they have no buffer. The usual answers are an instant-loan app, a credit card balance or a family loan.
+**The problem.** People in their first job are paid once a month, and the money is gone before the month ends. UPI makes small spending effortless. Many also send money home. So two things go wrong:
+- **Planned costs become debt.** A new phone, a course fee, a trip home for a festival or a family wedding gets paid with a credit card, a buy-now-pay-later plan or an instant loan, because nothing was put aside.
+- **Surprise costs have no buffer.** When a phone repair, a medical bill or a gap between jobs lands, the usual answers are an instant-loan app, a card balance or a family loan.
+
+Employers care about the second one most: an emergency buffer is the wellbeing reason a benefits budget pays for the programme. Users care about both, and a goal they chose themselves is what gets them saving.
 
 The tools on offer do not fix this well:
-- **Retirement savings** like EPF and NPS aren't designed for on-demand emergency use **[assumption — verify]**, so Finance 101 is framed as *liquid emergency money*, never retirement (exploration summary §3).
+- **Retirement savings** like EPF and NPS aren't designed for on-demand use **[assumption — verify]**, so Finance 101 is framed as *liquid savings for your own goals*, never retirement (exploration summary §3).
 - **Consumer saving apps** that grew fast mostly earn money from something else: gold spreads, lending, or referrals. That pulls them away from plain saving (exploration summary §1).
 - **New-account neobanks** ask people to move their money to a new place. Fi's wind-down in 2026 showed the risk of that model (plan v3 §2g, S1).
 
-**What Finance 101 does.** It is a scripted savings coach. On payday it asks the user to move an amount they chose into a savings account in their own name. Their employer adds a match on real growth in that account. The money never leaves the user's own bank account, and the company never holds it (plan v3 §2a).
+**What Finance 101 does.** It is a scripted, goal-based savings coach. The user nominates one savings account in their own name and splits it, in the app, into goal jars: an Emergency jar by default, plus any cash savings goals they name. On payday it asks them to move an amount they chose into that account. Their employer adds a match on real growth of the whole account, whichever goals it is for. The money never leaves the user's own bank account, and the company never holds it (plan v3 §2a, multi-goal amendment).
 
-**The research question.** The first product is also a pre-registered study. It asks whether an employer match on top of reminders makes more people build a first buffer of at least ₹1,500 over three paydays (plan v3 §2f). The commercial case depends on the answer. See [07-pilot-and-analytics.md](07-pilot-and-analytics.md).
+**The research question.** The first product is also a pre-registered study. It asks whether an employer match on top of reminders makes more people grow their nominated account's adjusted balance by at least ₹1,500 over three paydays (plan v3 §2f). The outcome is total account growth; goal-level data is exploratory only. The commercial case depends on the answer. See [07-pilot-and-analytics.md](07-pilot-and-analytics.md).
 
 ## 2. Who it is for
 
@@ -50,13 +54,13 @@ The second-account rule is a research rule only. The pilot reports the share of 
 These personas are illustrative. The employee persona is adapted from the exploration (exploration-product §1). The two employer personas follow the roles in plan v3 §2a and §3.
 
 **Riya, 23, Employee.** Eight months into her first job at a 1,500-person IT services firm. Take-home of about ₹35,000, of which she sends ₹8,000 home. She hits zero by the 25th most months. She has a second savings account from college that she barely uses.
-- *Job to be done:* stop running out before payday, and have something put aside for a surprise.
-- *Fears:* that HR will see her finances; that the app will push loans or investments; that saving money means she can't touch it.
+- *Jobs to be done:* stop running out before payday; have something put aside for a surprise; save for a new phone by Diwali and for her sister's wedding next year without a card or loan.
+- *Fears:* that HR will see her finances or her goals; that the app will push loans or investments; that saving money means she can't touch it.
 - *Moment of truth:* the 48 hours after salary lands.
-- *What Finance 101 gives her:* a payday nudge with three buttons, a fund she can name, a match from her employer on real growth, and a clear screen saying what her employer sees and never sees.
+- *What Finance 101 gives her:* a payday nudge with three buttons; an Emergency jar with a suggested 1-month buffer, plus "Phone" and "Didi's wedding" jars she named herself; a match from her employer on real growth of the whole account; a celebration when she buys the phone; and a clear screen saying what her employer sees and never sees.
 
 **Priya, 34, Programme owner (HR).** Benefits lead at the same firm. Owns the wellness budget and the employee-experience survey. Attrition among first-year staff is a known problem.
-- *Job to be done:* offer a benefit that new joiners notice and value, with a clean privacy story and no admin burden on her team.
+- *Job to be done:* offer a benefit that new joiners notice and value, that builds financial resilience (an emergency buffer first), with a clean privacy story and no admin burden on her team.
 - *Fears:* being blamed for a data leak; a programme that managers misuse; a benefit that looks like a loan product.
 - *What Finance 101 gives her:* an employer portal with suppressed aggregate reports only (fixed schema, minimum cell size 25), a generic invite to send, and a report at the end of the pilot. She never sees who enrolled.
 
@@ -69,18 +73,19 @@ Two internal roles also appear across the docs: the **Ops reviewer**, who checks
 
 ## 3. The offer and USP
 
-**One line:** "Build your first emergency fund; your company adds a fixed match; the money never leaves your account." (exploration summary §3)
+**One line:** "Save for every goal, with your employer adding to it. The money never leaves your account." (adapted from exploration summary §3 for the multi-goal amendment)
 
 What makes it different:
 
 1. **The employer pays, the user keeps.** The employer funds the match and pays our service fee. The user's money stays in a savings account in their own name. The company never holds user money (plan v3 §2a).
-2. **Nothing to sell.** No lending, investment, insurance, adviser-referral or spending-linked commission (the covenant, §4 below). There is no product we are trying to move the user towards.
-3. **Rewards only for real growth.** The match is paid only on growth above a high-water mark, checked against bank-generated statements. The same rupee can't earn twice (plan v3 §2b).
-4. **A privacy wall with one access statement** (plan v3 §2d, §2f; exploration summary §7):
+2. **Your goals, not ours.** Users name their own cash savings goals and split one account across them. The app suggests an emergency buffer first but never forces it. Spending a goal's money on its purpose is celebrated as a goal reached, never questioned (plan v3 multi-goal amendment).
+3. **Nothing to sell.** No lending, investment, insurance, adviser-referral or spending-linked commission (the covenant, §4 below). There is no product we are trying to move the user towards.
+4. **Rewards only for real growth.** The match is paid only on total account growth above a high-water mark, checked against bank-generated statements, for all goals together. The same rupee can't earn twice within a programme year (plan v3 §2b).
+5. **A privacy wall with one access statement** (plan v3 §2d, §2f; exploration summary §7):
    - **Programme owner (HR) and managers:** suppressed aggregate reports only. They never see who enrolled.
    - **Payroll approver (authorised payroll roles only):** each participant's name, employee ID, award type, gross amount and beneficiary reference in files, plus a one-time account number and IFSC at beneficiary set-up.
-   - **No employer role, ever:** balances, transactions, withdrawals, statements, debts, or individual app usage or engagement.
-5. **A coach that can't overstep.** The MVP coach is scripted flows with fixed buttons. No free text reaches any model, so it cannot drift into investment advice (plan v3 §2c).
+   - **No employer role, ever:** balances, transactions, withdrawals, statements, debts, goal names or types per person, or individual app usage or engagement.
+6. **A coach that can't overstep.** The MVP coach is scripted flows with fixed buttons. No free text reaches any model, so it cannot drift into investment advice (plan v3 §2c).
 
 ### 3.1 Positioning
 
@@ -94,8 +99,10 @@ mindmap
       Pay["Payroll approver"]
     Value["What users get"]
       Nudge["Payday nudge with three buttons"]
-      Jar["Named emergency fund"]
-      Match["Employer match on growth"]
+      Jars["Goal jars in one account"]
+      Buffer["Emergency jar first, suggested"]
+      Reached["Goals reached are celebrated"]
+      Match["Employer match on total growth"]
       Lessons["Short reviewed lessons"]
     Trust["Why they trust it"]
       Own["Money stays in their own account"]
@@ -121,11 +128,11 @@ The lessons below come from the exploration's review of Indian and global apps. 
 | **Fi** (India) | Smart saving rules inside a neobank | Wound down banking on its platform in 2026; accounts moved to another bank (S1, S2) | Work on top of the account the user already has. Never ask them to move their money |
 | **Walnut, Money View, Mint** (India) | Expense tracking from SMS | Pivoted to lending or shut down **[assumption — verify]** | Revenue from credit referrals pulls a savings app away from saving |
 | **Cleo** (US/UK) | Chat coach with personality | Settlement with the FTC over cash advances and subscriptions **[assumption — verify]** | Personality helps. Fees that are hard to escape destroy trust |
-| **Monzo Pots, Qapital** (UK/US) | Labelled pots; automatic rules | Not available in India; not employer-funded | Labelled money works. Let the user name the fund |
+| **Monzo Pots, Qapital** (UK/US) | Labelled pots; automatic rules | Not available in India; not employer-funded | Labelled money works. Let the user name each goal jar |
 | **YNAB** (US) | Detailed budgeting | Categorising every transaction keeps only committed users | Don't make the user log spending |
 | **Digit** (US) | Automatic saving | Automatic pulls caused bounced payments **[assumption — verify]** | The user confirms every move. Nothing is pulled automatically |
 
-**Our position.** Jar owns the consumer habit loop, so a pure consumer coach is weak (exploration summary §3). Finance 101 competes on a different axis: employer money as the reward, the user's own account as the vault, and no conflict of interest in how we earn.
+**Our position.** Jar owns the consumer habit loop, so a pure consumer coach is weak (exploration summary §3). Finance 101 competes on a different axis: employer money as the reward for saving towards any goal, the user's own account as the vault, and no conflict of interest in how we earn. Unlike Jar, goals are saved as cash in a bank account, not in a product we sell.
 
 ## 4. Business model
 
@@ -165,7 +172,8 @@ Detail, sensitivity tables and the cash model sit with the delivery plan: see [0
 
 - **Reward real growth, not activity.** Cash is paid only on balance growth checked against bank-generated evidence. Nothing gets cash value until the saving can be verified externally (exploration summary §4).
 - **No chance.** No entry fee, stake, pooled money, random winner, spin or variable prize. The Online Gaming Act 2025 bans online money games (plan v3 §2g, S5); lottery and prize-chit laws are for counsel at G-L1 (plan v3 §2c).
-- **Withdrawals are fine.** Using the fund in an emergency is success, not failure. Withdrawals are never questioned and never reverse an earned award (plan v3 §2b).
+- **Withdrawals are fine.** Using the Emergency jar in an emergency, or spending a goal's money on its purpose, is success, not failure. Withdrawals are never questioned and never reverse an earned award (plan v3 §2b, multi-goal amendment).
+- **Saving, not purchases.** The employer funds saving towards any goal, not specific purchases. The match is never split or tied to a goal (plan v3 §6).
 - **No guilt.** No loss alerts, no shaming copy, no late-night streak warnings. Nudges are checked against the 2023 dark-patterns guidelines at G-L1 (plan v3 §2c).
 - **No rewards for spending.** No coins, vouchers or merchant offers (plan v3 §3 out of scope).
 
@@ -173,7 +181,7 @@ Detail, sensitivity tables and the cash model sit with the delivery plan: see [0
 
 The commercial package is match-only. The pilot has three award types: the match (arms B and C), the starter (arm C) and the participation payment (arm A by default, see §5.3).
 
-The match is computed on the **adjusted balance (AB)**: the nominated account's balance minus employer credits identified on statements. The **high-water mark (H)** is the highest adjusted balance observed at an accepted cutoff, including growth above the cap that earned nothing extra. It starts at AB at the baseline and only rises (plan v3 §2b).
+The match applies to **all goals together**. It is computed on the **adjusted balance (AB)** of the whole nominated account: its balance minus employer credits identified on statements. How the user splits that balance across goal jars is user-declared, never verified, and has no effect on the match. The **high-water mark (H)** is the highest adjusted balance observed at an accepted cutoff, including growth above the cap that earned nothing extra. It starts at AB at the baseline and only rises within a programme year. At each annual programme-year renewal, H resets to the adjusted balance at the previous programme year's last accepted cutoff (plan v3 §2b, multi-goal amendment).
 
 For each cycle k, at cutoff T_k:
 - growth G_k = AB at T_k − H_{k−1}
@@ -182,9 +190,19 @@ For each cycle k, at cutoff T_k:
 
 What this means for the user:
 - **Save steadily, earn steadily.** Saving ₹1,000 each cycle earns ₹500 each cycle at a ₹500 cap.
-- **The same money can't earn twice.** If they withdraw ₹500 and later put it back, the put-back money earns nothing until the fund passes its previous high. The app explains this plainly.
+- **The same money can't earn twice within a year.** If they withdraw ₹500 and later put it back, the put-back money earns nothing until the account passes its previous high. The app explains this plainly.
+- **Spending a goal doesn't block next year.** Once a programme year renews, H resets, so new saving after a goal spend can earn again. The 3-cycle pilot sits inside one programme year, so it is unaffected, and all plan v3 §2b worked examples stay valid.
 - **Growth above the cap is not carried forward.** This keeps the employer's cost predictable. Carry-forward is an option the founders can add later.
 - **The promise is gross.** The app shows "₹X from your employer, before tax". It shows an expected net figure only when payroll supplies an authoritative calculation (plan v3 §2a, §6).
+
+**Example: a goal spend, then a new programme year** (arm B terms, cap ₹500 a cycle; plan v3 §2b). At renewal, H resets to AB at the previous programme year's last accepted cutoff, so the new year's first cutoff earns a match as normal on growth since then.
+
+| Point | AB | H | Match |
+|---|---|---|---|
+| During year 1 | ₹10,000 | ₹10,000 | Earned as normal |
+| The user spends a goal's money and marks the jar reached; year 1's last accepted cutoff | ₹0 | ₹10,000 (no reset mid-year) | 0. No clawback of earlier matches |
+| Programme-year renewal | — | Resets to ₹0, the AB at year 1's last accepted cutoff | — |
+| Year 2, first cutoff | ₹1,000 | ₹1,000 | G = ₹1,000, match ₹500 |
 
 ### 5.3 Pilot arms
 
@@ -206,7 +224,8 @@ Arm C tests the regressive-match concern raised in round 2: lower earners may be
 
 ### 5.4 Non-cash progress
 
-- **Milestones** at 1 month and 3 months of the user's essential costs.
+- **Emergency jar milestones** at 1 month and 3 months of the user's essential costs. The coach suggests a 1-month buffer before other goals, but never blocks them.
+- **Goal progress and "goal reached".** Each jar shows progress towards its target and optional date, from the user's own allocation. When a user marks a goal as reached after spending its money, the app celebrates it as a completed goal. This is user-declared, never questioned, and never claws back a match.
 - **A monthly payday streak** with one flex month every six months and no loss alerts (plan v3 §3). Plan v3 changes the exploration's weekly streak to monthly, to match monthly payroll. Proposed (not yet decided; product founder decides before build): this is a self-reported *habit streak* in the app, updated on the "Done" tap. It is separate from the *verified contribution* metric in §6, which uses accepted evidence only.
 - A withdrawal gets "This is what it's for".
 
@@ -216,32 +235,33 @@ Tiers, coins, vouchers and referrals are out of the MVP (plan v3 §3). See the d
 
 ### 6.1 North star
 
-**Proposed (not yet decided).** Plan v3 does not set a north star; the product founder decides before build. The candidate, from exploration summary §5 and §8, is **participants with a verified contribution streak into their nominated account**, tracked as four stages:
+**Proposed (not yet decided).** Plan v3 does not set a north star; the product founder decides before build. The candidate, from exploration summary §5 and §8, is **participants with a verified contribution streak into their nominated account**, tracked as four stages of the whole account (not per goal):
 
 ```mermaid
 flowchart LR
-  Create["Buffer created"] --> Last["Buffer lasts"]
-  Last --> Draw["Drawdown, an emergency use"]
-  Draw --> Rebuild["Rebuilt above the previous high"]
+  Create["Savings created"] --> Last["Savings last"]
+  Last --> Draw["Drawdown, an emergency or a goal reached"]
+  Draw --> Rebuild["Rebuilt by new saving"]
   Rebuild --> Last
 ```
 
-Only contributions shown on bank-generated evidence count. A drawdown is not a failure. Net financial improvement stays a research outcome until it can be verified.
+Only contributions shown on bank-generated evidence count. A drawdown is not a failure, whether it is an emergency or a goal reached. Net financial improvement stays a research outcome until it can be verified.
 
 Under this proposal, a "verified contribution" in a cycle means the cycle's accepted evidence shows a positive ΔAB (AB at T_k minus AB at T_{k−1}). It uses ΔAB, not G_k (which is reserved for AB at T_k minus H_{k−1}), so it measures behaviour rather than award eligibility. It never updates on the self-reported "Done" tap.
 
 ### 6.2 The research outcome
 
-The registered primary outcome is separate from the north star (plan v3 §2f): **AB at T_3 minus AB at baseline is at least ₹1,500**, comparing arm B with arm A as an intention-to-treat risk difference. The threshold is to be confirmed from discovery data before registration. The efficacy rule (Go, Inconclusive, Effect ruled out) is in [07-pilot-and-analytics.md](07-pilot-and-analytics.md). The Phase 3 business decision applies plan v3 §1 top to bottom, first match wins: Safety hold (checked first), Go, Inconclusive, Margin hold (Proposed default; founder to confirm), Stop. See [08-delivery-roadmap.md](08-delivery-roadmap.md).
+The registered primary outcome is separate from the north star and unchanged by the multi-goal amendment (plan v3 §2f): **AB at T_3 minus AB at baseline is at least ₹1,500**, measured on the whole nominated account, comparing arm B with arm A as an intention-to-treat risk difference. The threshold is to be confirmed from discovery data before registration. The efficacy rule (Go, Inconclusive, Effect ruled out) is in [07-pilot-and-analytics.md](07-pilot-and-analytics.md). The Phase 3 business decision applies plan v3 §1 top to bottom, first match wins: Safety hold (checked first), Go, Inconclusive, Margin hold (Proposed default; founder to confirm), Stop. See [08-delivery-roadmap.md](08-delivery-roadmap.md).
 
 ### 6.3 Supporting metrics
 
 | Metric | Why |
 |---|---|
 | Share of participants with any positive growth at T_1 | Early sign of habit (a registered secondary outcome) |
-| Share reaching 1 month and 3 months of essential costs | Milestone progress |
+| Share reaching 1 month and 3 months of essential costs | Emergency-buffer progress, the employer's wellbeing reason |
+| Goals reached per participant (Proposed; counts only, no amounts or names) | Whether people save for and complete their own goals. Exploratory only, never a research outcome |
 | Payday nudge response: Move, Half, Skip, Done, It failed | Habit loop health |
-| Drawdown and rebuild events | The fund being used as intended |
+| Drawdown and rebuild events | Savings being used as intended |
 | Take-up and growth by pay band | Regressivity check |
 | Evidence submission rate per cycle | Data quality and fairness of the comparison |
 
@@ -259,11 +279,11 @@ These are product commitments, drawn from plan v3 and the exploration summary. S
 
 1. **Never hold user money.** Employer money never enters our accounts. We never see a bank or UPI PIN or OTP (plan v3 §2a).
 2. **Never earn from what users buy or borrow.** No lending, investment, insurance, adviser-referral or spending-linked commission. Never sell user data or attention (the covenant, plan v3 step 0.1).
-3. **Never give investment advice.** No product picks, no naming a bank, fund or scheme, no risk profiling. Off-script questions get a fixed reply pointing to a SEBI-registered adviser, with no referral (plan v3 §2c).
+3. **Never give investment advice.** No product picks, no naming a bank, fund or scheme, no risk profiling, and no investment, insurance or loan goals: goals are cash savings goals only (plan v3 §2c Goal types row). Off-script questions get a fixed reply pointing to a SEBI-registered adviser, with no referral (plan v3 §2c).
 4. **Never run free-form AI in the MVP.** No free text reaches any model (plan v3 §2c).
 5. **Never use chance.** No lotteries, spins, prize draws or variable prizes (exploration summary §4; plan v3 §2c).
 6. **Never use vouchers, referrals or coins** (plan v3 §3).
-7. **Never widen employer access beyond the access statement in §3.** HR and managers get suppressed aggregate reports only; authorised payroll gets only what it needs to pay; no employer role ever sees balances, transactions, withdrawals, statements, debts or individual app usage. Sponsorship stays out of performance and management processes (plan v3 §2d, §2f; exploration summary §7).
+7. **Never widen employer access beyond the access statement in §3.** HR and managers get suppressed aggregate reports only; authorised payroll gets only what it needs to pay; no employer role ever sees balances, transactions, withdrawals, statements, debts, goal names or types per person, or individual app usage. Goal names never go to the employer, to analytics or to any model. Sponsorship stays out of performance and management processes (plan v3 §2d, §2f; exploration summary §7).
 8. **Never question a withdrawal,** or reverse an earned award because of one (plan v3 §2b).
 9. **Never guilt or trick.** No loss alerts, no dark patterns, no nagging (plan v3 §3; exploration summary §1).
 10. **Never ask for bank credentials.** "Finance 101 asks for its own login code only inside the app. Our support never asks for it, and we never ask for a bank or UPI OTP, PIN or password." We never call users; support lives only in the app (plan v3 §2d).
@@ -288,4 +308,6 @@ These are product commitments, drawn from plan v3 and the exploration summary. S
 - **Margin hold in Phase 3:** Proposed default; founder to confirm (§6.2).
 - **Post-pilot sales segment (200–2,000 staff):** Proposed; founders decide after Phase 3 (§2.2).
 - **Any HR need to see an enrolment list:** not allowed today; would need G-L3 and the contract (§3).
+- **Goals-reached KPI and goal events:** Proposed; product founder decides before build (§6.3).
+- **Whether employer reports show goals-reached counts at all:** allowed only as suppressed totals; G-L3 confirms (§3).
 - **Unverified market and regulatory claims** tagged **[assumption — verify]** must be checked before use in a pitch (§1, §3.2).

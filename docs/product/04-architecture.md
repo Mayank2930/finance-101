@@ -1,12 +1,14 @@
 # 04. Architecture
 
-Purpose: describe how Finance 101 (working name) is built: its structure, modules, data, interfaces, jobs, environments and the decisions behind them.
+Purpose: describe how Finance 101 (working name), a goal-based savings builder that helps employees save for every goal with their employer adding to it, is built: its structure, modules, data, interfaces, jobs, environments and the decisions behind them.
 
-Source: plan v3 §4 (architecture outline), §2a (money flow, routes and states), §2b (verification and reward basis), §2d (procurement pack: data-flow map, audit log, backups), §3 (MVP spec), §1 (Phase 1 work breakdown); exploration summary §6 and §8.
+Source: plan v3 multi-goal amendment (2026-12-21), §4 (architecture outline), §2a (money flow, routes and states), §2b (verification and reward basis), §2d (procurement pack: data-flow map, audit log, backups), §3 (MVP spec), §1 (Phase 1 work breakdown); exploration summary §6 and §8.
 
 Related documents: [01-product-overview.md](01-product-overview.md), [02-features.md](02-features.md), [03-user-journeys.md](03-user-journeys.md), [05-security-privacy.md](05-security-privacy.md), [06-money-flow-and-ledger.md](06-money-flow-and-ledger.md), [07-pilot-and-analytics.md](07-pilot-and-analytics.md), [08-delivery-roadmap.md](08-delivery-roadmap.md).
 
 **How to read this document.** Plan v3 §4 is an outline. It fixes the shape (a cross-platform app, a modular monolith, managed PostgreSQL, encrypted object storage, a separate research schema, write-once audit storage, a server-rendered employer portal, managed containers in an Indian cloud region) and the security baseline. Everything more detailed than that, such as entity fields, endpoint paths, job schedules and service names, is marked **Proposed (not yet decided)**. The named Phase 1 team will confirm or replace those proposals in its person-loaded estimate (plan v3 §1, G0 condition 5). No vendor or cloud provider has been chosen.
+
+**Product shape in one paragraph.** Each participant nominates one savings account and keeps many goal jars in the app: an Emergency jar created by default, plus any cash savings goals they name (a phone, fees, travel, a festival, a wedding). Goals are labels; the user declares how the account balance is split across them, and that split is never verified. The match is paid on total account growth above H, with the same ₹500 cap per cycle, across all goals; it is never split by goal. One bank statement a month still covers everything (plan v3 multi-goal amendment).
 
 ---
 
@@ -159,7 +161,7 @@ flowchart TB
 
 | Container | Responsibility | Plan v3 basis |
 |---|---|---|
-| Mobile app | All employee flows in §3: sign-up, consents, jar, nomination, statement upload, payday nudge, UPI hand-off, progress, lessons, settings. Local notifications for payday. On-device target arithmetic | §3, §4 |
+| Mobile app | All employee flows in §3: sign-up, consents, goal jars and declared allocation, nomination, statement upload, payday nudge, UPI hand-off, progress, lessons, settings. Local notifications for payday. On-device target arithmetic | §3, §4 |
 | Employer portal | Two roles (payroll approver, programme owner), MFA, fixed suppressed report, beneficiary tasks with step-up disclosure, file generation and status upload | §3, §2d |
 | Ops console | Verification queue, ledger and state view, eligibility, support lookup, recovery checklist; no-download evidence viewer | §3, §2d |
 | Backend | Modular monolith in whichever language the team knows best | §4 |
@@ -168,7 +170,7 @@ flowchart TB
 | Tester bucket | G-V statements and harness logs, deleted 30 days after the G-V report | §2d |
 | Research store | Separate schema, pseudonymised, no row-level download; linking key held by the data steward | §2d, §4 |
 | Research workspace | Proposed (not yet decided): controlled environment where approved analysis code runs on row-level pseudonymous data; only reviewed aggregate outputs leave | Triage of §2f analysis needs |
-| Product analytics | Proposed (not yet decided): first-party events in India, pseudonymous IDs, no amounts, names or arm; 13 months; deleted with the account; no third-party analytics vendor in the MVP | §2d principle |
+| Product analytics | Proposed (not yet decided): first-party events in India, pseudonymous IDs, no amounts, names, goal names or arm; goal events carry the goal type only; 13 months; deleted with the account; no third-party analytics vendor in the MVP | §2d principle |
 | Waiting list | Proposed (not yet decided): email or phone plus consent timestamp, India; deleted on request or 24 months after last contact | §3 item 1 |
 | Audit store | Write-once, India, separate keys, at least 1 year | §2d |
 | KMS | Field-encryption keys, keyed-hash keys for dedupe, signing keys | §2d, §4 |
@@ -180,7 +182,7 @@ Research data sits in a separate schema with its own credentials and no row-leve
 
 ## 4. Backend modules
 
-The backend is split into nine modules. Each owns its tables; other modules call it through an internal interface, never by reading its tables directly. This keeps a later split possible and makes the privacy wall checkable.
+The backend is split into ten modules. Each owns its tables; other modules call it through an internal interface, never by reading its tables directly. This keeps a later split possible and makes the privacy wall checkable.
 
 ```mermaid
 flowchart TB
@@ -193,6 +195,7 @@ flowchart TB
         PRF["Payroll files"]
         RPT["Reporting with suppression"]
         NTF["Notifications and coach content"]
+        GOL["Goals (user-declared, outside the award engine)"]
         AUDM["Audit"]
     end
 
@@ -200,6 +203,8 @@ flowchart TB
     APIG --> NOM
     APIG --> EVD
     APIG --> NTF
+    APIG --> GOL
+    GOL -->|"goal reached counts only"| RPT
     WEBG["Portal and console"] --> EVD
     WEBG --> LED
     WEBG --> PRF
@@ -255,7 +260,7 @@ flowchart TB
 ### 4.4 Ledger and high-water engine
 
 - Computes AB (adjusted balance) and the high-water mark H per participant and cycle, then G_k, Match_k = min(cap, 50% × max(0, G_k)), and H_k = max(H_{k−1}, AB at T_k) (plan v3 §2b).
-- H is the highest adjusted balance observed at an accepted cutoff, including growth above the cap. G_k is reserved for AB(T_k) − H_{k−1}; analytics uses ΔAB for change since the previous cycle.
+- H is the highest adjusted balance observed at an accepted cutoff within the current programme year, including growth above the cap. At each programme-year renewal, H resets to the adjusted balance at the previous programme year's last accepted cutoff (plan v3 §2b, multi-goal amendment), so someone who spent a goal's money can earn again on new saving. The new year's first cutoff then earns a match as normal on growth since that last accepted cutoff. The 3-cycle pilot sits inside one programme year and is unaffected. The engine works on the whole account; goal allocations never enter it. G_k is reserved for AB(T_k) − H_{k−1}; analytics uses ΔAB for change since the previous cycle.
 - Handles late evidence, employer-credit reversals, tax withholding and account change exactly as in the plan's worked examples, using explicit records: `EmployerCredit` (amount, narration, reversal link), `OwnAccountTransferIn` and `AccountSegment`.
 - **Award liability.** Each award (match, starter, participation payment) is one immutable `AwardLiability` per participant, cycle and award type. Participation-payment eligibility is configurable per arm: arm A only is the default pending G-S and final registration; all arms is the alternative.
 - **Payout attempts.** Each attempt to pay a liability is a separate `PayoutAttempt`, linked to a `PayrollFileLine`. A retry after `failed_retry_due` is a new attempt in a new file, not a new liability.
@@ -283,6 +288,7 @@ flowchart TB
 - A **fixed report schema**, defined before build; there are no ad-hoc queries. Final controls are a G-L3 requirement, not optional:
   - fixed cohorts (enrolment wave) and monthly time buckets;
   - counts only; no rupee totals per employer below programme level, and the programme-level award total is shown only to the Payroll approver;
+  - goals: at most a suppressed count of goals reached; never goal names, and never goal types per person;
   - a minimum cell of 25 plus complementary suppression;
   - no ad-hoc filters and no overlapping cuts;
   - month-on-month differencing protection: a change smaller than 25 between periods is suppressed, or the series is reported with lag;
@@ -295,10 +301,20 @@ flowchart TB
 
 - Payday nudge as a local notification with no amount on the lock screen; at most 3 nudges a week; quiet hours, with times to be decided (plan v3 §3).
 - Payday P_k comes only from the employer's pay calendar; the user cannot change it. The user's reminder preference (day and time) only schedules the reminder (plan v3 §3 item 2, as amended).
-- Push and email with generic text only; SMS only for login codes (plan v3 §2d).
+- Push and email with generic text only; SMS only for login codes (plan v3 §2d). No goal name or amount ever appears on the lock screen or in push, email or SMS.
 - A locked copy library of scripted flows and 8–12 lessons in English and Hinglish, each reviewed and dated, signed off by counsel (plan v3 §1, §3).
 
-### 4.9 Audit
+### 4.9 Goals
+
+All of this module is **Proposed (not yet decided)** in its detail; the rules come from the plan v3 multi-goal amendment and §3 item 2.
+- **Goal jars.** An Emergency jar is created by default. The user can add any cash savings goal they name, with a target amount and an optional date. Goal types are `emergency` or `custom`. Investment, insurance and loan goals are not offered (red in the plan v3 §2c matrix, "Goal types" row).
+- **Allocation.** The user declares how the nominated account's balance is split across goals; anything not allocated is shown as "unallocated". The allocation is never verified and **never feeds the award engine**. The ledger reads account-level AB and H only; the Goals module has no interface into it, and the match is never split by goal.
+- **Coach suggestion.** The coach suggests a 1-month emergency buffer before other goals. It's a suggestion and never blocks a goal.
+- **Goal reached.** When the user marks a goal as reached (for example after buying the phone), the app celebrates it. This is user-declared, never questioned, and never claws back a match. The balance drop is a withdrawal like any other: it never lowers H within the programme year.
+- **Privacy.** Goal names are free text written by the user and are personal data. They are kept out of analytics, never sent to the employer, never sent to any model, never shown on the lock screen, and deleted with the account. Analytics events carry the goal type only (`goal_created`, `goal_reached`, `goal_archived`), with no names and no amounts. Employer reports may show counts of goals reached only as suppressed totals under the fixed schema (§4.7).
+- **Research.** The primary outcome stays total AB growth in the nominated account (plan v3 §2f). Goal-level data is exploratory only.
+
+### 4.10 Audit
 
 - Receives events from every module; writes them to write-once storage with the fields in plan v3 §2d, including the hash of the previous event so the chain can be checked.
 - No direct identifiers in events. The audit-log specification is in [05-security-privacy.md](05-security-privacy.md).
@@ -331,6 +347,8 @@ erDiagram
     EMPLOYERCREDIT |o--o| EMPLOYERCREDIT : "reverses"
     EVIDENCE ||--o{ OWNACCOUNTTRANSFERIN : "identifies"
     EMPLOYEE ||--o{ HIGHWATERSTATE : "tracks"
+    EMPLOYEE ||--o{ GOAL : "names"
+    GOAL ||--o{ GOALALLOCATION : "declared share"
     CYCLE ||--o{ HIGHWATERSTATE : "at"
     EMPLOYEE ||--o{ AWARDLIABILITY : "earns"
     CYCLE ||--o{ AWARDLIABILITY : "dated to"
@@ -492,9 +510,30 @@ erDiagram
         uuid hw_id PK
         uuid employee_pid FK
         uuid cycle_id FK
+        int programme_year
         decimal adjusted_balance
         decimal high_water_mark
         decimal growth
+        bool is_year_reset
+    }
+    GOAL {
+        uuid goal_id PK
+        uuid employee_pid FK
+        string name_enc
+        string goal_type
+        decimal target_amount
+        timestamp target_date
+        string status
+        timestamp created_at
+        timestamp reached_at
+        timestamp archived_at
+    }
+    GOALALLOCATION {
+        uuid allocation_entry_id PK
+        uuid goal_id FK
+        uuid employee_pid FK
+        decimal declared_amount
+        timestamp declared_at
     }
     AWARDLIABILITY {
         uuid liability_id PK
@@ -574,6 +613,8 @@ erDiagram
 - **Payout attempts.** A liability can have several PAYOUTATTEMPT rows (first attempt, retry after `failed_retry_due`, payment to an alternate account), each carried in exactly one PAYROLLFILELINE. The per-file invariant counts attempts in that file; the per-participant invariant counts liabilities, so a retried liability is counted once.
 - **Idempotency keys.** `generation_key` = employer + run + version, with only one `active` file version per employer and run; `line_key` = liability + attempt; `status_file_hash` on STATUSUPLOAD; `bank_ref` on PAYOUTATTEMPT; `source_key` on LEDGEREVENT ties each event to the upload or action that caused it, so replaying a status file is a no-op.
 - **Supporting records.** ACCOUNTSEGMENT records which nominated account was active when, with its baseline and frozen AB. EMPLOYERCREDIT records each programme-narration credit and its reversal link. OWNACCOUNTTRANSFERIN records transfers from a former nominated account. Together they let the engine compute AB for the plan's account-change and reversal examples.
+- **Goals (Proposed).** GOAL holds a user-named cash savings goal: type `emergency` or `custom`, target, optional date, status (active, reached or archived) and timestamps. The name is field-encrypted free text. GOALALLOCATION records user-declared amounts per goal; unallocated money is the account balance minus the latest declared amounts. There is deliberately no relationship from GOAL or GOALALLOCATION to HIGHWATERSTATE or AWARDLIABILITY: allocation never feeds the award engine.
+- **Programme year on H (Proposed field, plan rule).** HIGHWATERSTATE.programme_year scopes H. At renewal, a reset row opens the new programme year with H set to the AB at the previous year's last accepted cutoff; that row is marked `is_year_reset`. The new year's first cutoff is computed normally against it, so G_1 = AB at that cutoff minus the reset H (plan v3 §2b).
 - **Pay calendar versus reminder.** PROGRAMME.pay_calendar (P_k, C_k) alone defines payday, cutoffs, files and research windows. EMPLOYEE.reminder_pref (day and time) only schedules reminders (plan v3 §3 item 2, as amended).
 - **Participation arms.** RULEVERSION.participation_arms is configurable: arm A only (default pending G-S and final registration) or all arms.
 - **Account hash (plan).** NOMINATEDACCOUNT.account_hash is a keyed hash of account number and IFSC with its key in the KMS, unique across all employers.
@@ -594,7 +635,8 @@ All endpoints below are **Proposed (not yet decided)**. They show resource group
 | Enrolment | `POST /invites/redeem` (signed eligibility token in the body), `POST /enrolment` (18+, work email, attestation), `GET /enrolment/eligibility` | App | Eligible or ineligible only, no reason detail; ineligible invitees get a decline and waiting-list option |
 | Waiting list | `POST /waitlist` (email or phone, consent), `DELETE /waitlist/me` | App | Deleted on request or 24 months after last contact |
 | Consents | `GET /consents`, `POST /consents/{type}`, `DELETE /consents/{type}` | App | Four separate types; each version stored; research withdrawal follows §4.1 |
-| Jar and plan | `GET/PUT /jar`, `PUT /plan` (amount preset), `PUT /reminder-pref` (day and time), `GET /pay-calendar` (read-only P_k) | App | Targets computed on the device; the user can't change payday |
+| Plan | `PUT /plan` (amount preset), `PUT /reminder-pref` (day and time), `GET /pay-calendar` (read-only P_k) | App | The user can't change payday |
+| Goals | `GET /goals`, `POST /goals` (name, type, target, optional date), `PATCH /goals/{id}` (rename, target, date), `POST /goals/{id}/reached`, `POST /goals/{id}/archive`, `PUT /goals/allocations` (declared amounts per goal) | App | Emergency jar created by default; cash goals only; Emergency targets for 1 and 3 months computed on the device; allocation is never read by the ledger; goal names never go to analytics, the employer or any model |
 | Nomination | `POST /accounts`, `POST /accounts/{id}/binding`, `POST /accounts/{id}/change` | App | Change starts a 7-day hold |
 | Evidence | `POST /evidence/uploads` (signed upload), `GET /evidence/status` | App | Metadata stripped before upload |
 | Progress | `GET /progress`, `GET /awards` (gross amounts, pay dates, expected net only if payroll supplied it) | App | Arms B and C see awards; arm A sees participation-payment status |
@@ -692,12 +734,13 @@ All schedules are **Proposed (not yet decided)** unless the plan fixes the deadl
 | Award computation | By T_k + 10, after review | Runs the high-water engine for each participant with accepted evidence | §2a, §2b |
 | Reconciliation | After every status upload, nightly, and after any restore | Checks per-line, per-file (by payout attempt, including `in_file`) and per-participant (by liability) invariants; any gap blocks the next file and raises an alert. After a restore, file generation stays blocked until reconciliation against the employer's status records and bank references passes | §2a |
 | Retry handling | After status upload | Appends `failed_retry_due` for returned attempts (including a bank return after `credited`); the next run creates a new PayoutAttempt for the same liability; a second failure appends `alt_account_required` | §2a |
+| Annual H reset | At each programme-year renewal | Sets H for the new programme year to the AB at the last accepted cutoff of the year just ended, writing a reset row with the new `programme_year` and `is_year_reset`; the new year's first cutoff then earns as normal on growth since then; never runs inside the 3-cycle pilot | §2b (multi-goal amendment) |
 | Hold release | Hourly | Ends 7-day account-change holds and 72-hour read-only windows when due; held liabilities are then paid to the new verified account (Proposed account-change policy, 05 §7.1) | §2d |
 | Beneficiary deactivation tracker | Daily | Chases employer confirmation within 30 days of exit or account change | §2d |
 | Leaver processing | On leaver update by employee ID | Stops new awards for cycles after the last working day; routes earned amounts and any participation payment due to final settlement; removes employer link at 90 days; does not change research status | §2a |
 | Evidence and recovery-form retention | Daily | Deletes evidence images after 90 days from payment or research lock, whichever is later; recovery forms 30 days after recovery closes | §2b, §2d |
 | Tester-data retention | Once, after the G-V report | Deletes raw tester statements within 30 days | §2d |
-| Account erasure | On deletion request | Erases account data within 30 days; records the deletion in the deletion log replayed on restore | §2d |
+| Account erasure | On deletion request | Erases account data, including goals, goal names and allocations, within 30 days; records the deletion in the deletion log replayed on restore | §2d |
 | Employer access report | Monthly | Produces each employer's own access report from audit events | §2d |
 | Research export | At defined points | Writes pseudonymised outcome data to the research store; skips participants who withdrew from research | §2d, §2f |
 | Research withdrawal | On withdrawal of research consent | Stops future collection; deletes prior data and has the steward destroy the link unless consent and ethics approval allow retention (Proposed default, uncertain) | Triage #11 |
@@ -872,6 +915,7 @@ Short ADRs. "Status: Accepted" means plan v3 decides it; "Proposed" means this d
 | ADR-14 | Monthly files carry beneficiary references, never account numbers | Accepted (plan v3 §2d) | Account details leave us once, at beneficiary set-up, inside a step-up authenticated session |
 | ADR-15 | The employer pay calendar alone defines P_k, T_k, files and research windows | Accepted (plan v3 §3 item 2, as amended) | The user sets only a reminder preference |
 | ADR-16 | Eligibility by signed per-person token or minimal employer file; legal name from that record | Proposed; G-L3 and contract decide | No full staff list; a self-entered name never passes the name match |
+| ADR-17 | Goals are user-declared labels over one nominated account; the award engine reads account-level AB and H only, with H reset each programme year | Accepted rule (plan v3 multi-goal amendment, §2b); model Proposed | One statement a month still covers everything; allocation can't be gamed for money because it never affects awards |
 
 ---
 
@@ -886,4 +930,6 @@ Short ADRs. "Status: Accepted" means plan v3 decides it; "Proposed" means this d
 - **Research store physical separation:** G-L3.
 - **Whether HR may ever see an enrolment list:** not allowed in this design; any such need is an open decision for G-L3 and the contract.
 - **Quiet-hour times, NFR targets, job scheduler choice, cloud provider:** not decided.
+- **Goals (Proposed):** the Goal and GoalAllocation fields, whether allocations may exceed the balance (shown as over-allocated) or are capped at it, whether an Emergency jar can be deleted or only archived, and the limit on the number of goals.
+- **Programme-year boundary:** how "the last accepted cutoff of the previous year" is determined when a renewal is late or the payroll calendar changes, and what happens if the participant had no accepted cutoff late in that year.
 - **Expected net figure:** how payroll supplies an authoritative calculation (plan v3 §2a) is not defined.
