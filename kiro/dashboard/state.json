@@ -1,6 +1,6 @@
 {
   "task": {
-    "title": "Finance 101: plan v3",
+    "title": "Finance 101: product documentation",
     "slug": "finance-101",
     "branch": null,
     "base": null
@@ -13,7 +13,10 @@
     "Plan review",
     "Revise",
     "Plan v2 review",
-    "Plan v3"
+    "Plan v3",
+    "Docs write",
+    "Docs review",
+    "Docs commit"
   ],
   "agent_defs": [
     {
@@ -40,12 +43,32 @@
       "id": "planner",
       "name": "Planner",
       "who": "kiro \u00b7 claude-opus-5.5 \u00b7 max \u00b7 read-only"
+    },
+    {
+      "id": "doc-product",
+      "name": "Writer \u00b7 Product & features",
+      "who": "Claude subagent \u00b7 Opus 5.5"
+    },
+    {
+      "id": "doc-journeys",
+      "name": "Writer \u00b7 User journeys",
+      "who": "Claude subagent \u00b7 Opus 5.5"
+    },
+    {
+      "id": "doc-arch",
+      "name": "Writer \u00b7 Architecture & security",
+      "who": "Claude subagent \u00b7 Opus 5.5"
+    },
+    {
+      "id": "doc-money",
+      "name": "Writer \u00b7 Money flow, pilot & delivery",
+      "who": "Claude subagent \u00b7 Opus 5.5"
     }
   ],
   "agents": {
     "orchestrator": {
       "status": "done",
-      "current": "Plan v3 approved; next is Phase 0",
+      "current": "Product docs committed",
       "note": null
     },
     "exp-market": {
@@ -66,11 +89,11 @@
     },
     "reviewer": {
       "status": "done",
-      "started": 1797703690.1796238,
-      "ended": 1797704259.822633,
-      "round": "plan v2",
+      "started": 1797799199.314806,
+      "ended": 1797799534.904475,
+      "round": "docs",
       "log": "/Users/mayank/finance-101/kiro/logs/reviewer.stderr.log",
-      "report": "/Users/mayank/finance-101/docs/planning/plan-review-2.md",
+      "report": "/Users/mayank/finance-101/docs/product/reviews/sol-review-1.md",
       "current": null,
       "verdict": "CHANGES_REQUESTED"
     },
@@ -82,6 +105,34 @@
       "report": "/Users/mayank/finance-101/docs/planning/plan-v3.md",
       "current": null,
       "round": "v3"
+    },
+    "doc-product": {
+      "status": "done",
+      "started": 1797799598.818936,
+      "current": null,
+      "ended": 1797799767.659319,
+      "round": "fix"
+    },
+    "doc-journeys": {
+      "status": "done",
+      "started": 1797799598.818938,
+      "current": null,
+      "ended": 1797799734.800533,
+      "round": "fix"
+    },
+    "doc-arch": {
+      "status": "done",
+      "started": 1797799598.818939,
+      "current": null,
+      "ended": 1797799940.709313,
+      "round": "fix"
+    },
+    "doc-money": {
+      "status": "done",
+      "started": 1797799598.81894,
+      "current": null,
+      "ended": 1797799922.109687,
+      "round": "fix"
     }
   },
   "stages": {
@@ -92,7 +143,10 @@
     "Plan review": "done",
     "Revise": "done",
     "Plan v2 review": "done",
-    "Plan v3": "done"
+    "Plan v3": "done",
+    "Docs write": "done",
+    "Docs review": "done",
+    "Docs commit": "done"
   },
   "events": [
     {
@@ -244,7 +298,62 @@
       "t": 1797798431.359005,
       "agent": "orchestrator",
       "msg": "Founder approved all plan v3 decisions (2026-12-21)"
+    },
+    {
+      "t": 1797798759.5753338,
+      "agent": "orchestrator",
+      "msg": "Started 4 doc writers in parallel"
+    },
+    {
+      "t": 1797799037.955307,
+      "agent": "doc-journeys",
+      "msg": "03-user-journeys.md done (4 diagrams, 8 gaps flagged)"
+    },
+    {
+      "t": 1797799069.12307,
+      "agent": "doc-product",
+      "msg": "01 overview + 02 features done (3 diagrams)"
+    },
+    {
+      "t": 1797799138.230491,
+      "agent": "doc-arch",
+      "msg": "04 architecture + 05 security done (9 diagrams)"
+    },
+    {
+      "t": 1797799199.34078,
+      "agent": "reviewer",
+      "msg": "Sol reviewing 9 product docs"
+    },
+    {
+      "t": 1797799534.9361322,
+      "agent": "reviewer",
+      "msg": "Docs review: CHANGES_REQUESTED (1 blocker, 14 major, 4 minor)"
+    },
+    {
+      "t": 1797799598.8189409,
+      "agent": "orchestrator",
+      "msg": "Plan v3 amended (#1,#4,#5); 4 fixers started"
+    },
+    {
+      "t": 1797799734.838939,
+      "agent": "doc-journeys",
+      "msg": "03 fixes applied"
+    },
+    {
+      "t": 1797799767.691712,
+      "agent": "doc-product",
+      "msg": "01/02 fixes applied"
+    },
+    {
+      "t": 1797799922.140556,
+      "agent": "doc-money",
+      "msg": "06/07/08 fixes applied"
+    },
+    {
+      "t": 1797799952.3525739,
+      "agent": "orchestrator",
+      "msg": "Product docs committed (9 docs, 22 diagrams)"
     }
   ],
-  "updated": 1797798431.359006
+  "updated": 1797799952.352576
 }

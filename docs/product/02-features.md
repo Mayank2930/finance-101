@@ -1,0 +1,412 @@
+# Finance 101: MVP feature specification
+
+Purpose: define every MVP feature by surface, with its behaviour and testable acceptance criteria, plus the coaching limits, copy rules, scope boundaries and the deferred roadmap.
+
+Source: plan v3 §3 (MVP spec), §2a (money flow and states), §2b (verification and reward basis), §2c (SEBI coaching matrix), §2d (privacy, payroll files, recovery), §2f (eligibility, arms, allocation); exploration summary §1, §2, §4, §8.
+
+---
+
+## 1. How to read this spec
+
+- Features are numbered by surface: **E** for the employee app, **P** for the employer portal, **O** for the ops console.
+- Each feature has a **purpose**, its **behaviour**, and **acceptance criteria (AC)**. Phase 1 exits only when the plan v3 §3 flows pass acceptance testing with fake data (plan v3 §1).
+- Detail plan v3 does not decide is labelled **Proposed (not yet decided)**.
+- All copy is subject to counsel sign-off and the G-L1 locked copy library (plan v3 §2c).
+- Journeys: [03-user-journeys.md](03-user-journeys.md). Components: [04-architecture.md](04-architecture.md).
+
+## 2. Feature map
+
+```mermaid
+flowchart TB
+  subgraph App["Employee app"]
+    E1["E1 Invite and sign-up"]
+    E2["E2 Emergency Fund jar"]
+    E3["E3 Nominate an account"]
+    E4["E4 Baseline check and arm reveal"]
+    E5["E5 Payday nudge"]
+    E6["E6 Cycle statement check"]
+    E7["E7 Progress and streak"]
+    E8["E8 Lessons and scripted coach"]
+    E9["E9 Settings, privacy and recovery"]
+  end
+  subgraph Portal["Employer portal"]
+    P1["P1 Access, MFA and two roles"]
+    P2["P2 Beneficiary set-up and deactivation"]
+    P3["P3 Payroll file and status upload"]
+    P4["P4 Suppressed totals report"]
+  end
+  subgraph Ops["Ops console"]
+    O1["O1 Verification queue"]
+    O2["O2 Ledger and state view"]
+    O3["O3 Eligibility"]
+    O4["O4 Support lookup and disputes"]
+    O5["O5 Recovery checklist"]
+    O6["O6 Access logging"]
+  end
+  E1 --> E2 --> E3 --> E4 --> E5
+  E5 --> E6
+  E6 --> O1
+  O1 --> O2
+  O2 --> P3
+  P3 --> O2
+  E3 --> P2
+  O2 --> E7
+  O2 --> P4
+  O3 --> E1
+  E9 --> O5
+```
+
+## 3. Employee app
+
+### E1. Invite and sign-up
+
+**Purpose.** Let an invited employee join, prove eligibility and give separate consents before anything is shared.
+
+**Behaviour** (plan v3 §3 item 1, §2f):
+- Entry by an employer link and code from a generic HR invite.
+- Phone login with an auto-filled login code.
+- An 18+ check and a work-email check.
+- Self-attested total experience of 3 years or less; tenure is HR-verified.
+- **Eligibility source.** Proposed (not yet decided; G-L3 and the contract decide): the employer issues a per-person signed eligibility token (a single-use invite code) from its HR system, or uploads a minimal file of employee ID, work-email hash, legal name and a tenure-eligible flag. Either way the record carries provenance, an expiry, a leaver update and a retention rule. No full staff list ever reaches us. Leavers are notified by employee ID.
+- Onboarding is resumable. Proposed (not yet decided): baseline review may take up to 1 business day, and the user is told so.
+- A layered notice, then **four separate consents**: terms, sponsorship sharing, research, notifications.
+- A "What your employer sees and never sees" screen before enrolment.
+- Ineligible invitees get a polite decline and can join the consumer waiting list. No free app in the MVP.
+
+**Acceptance criteria:**
+1. A user without a valid, unexpired employer link and code (or eligibility token) cannot create an account, and each token works once.
+2. A user who declares an age under 18 cannot proceed.
+3. Each of the four consents is a separate, unticked control. Declining the research or sponsorship-sharing consent blocks enrolment in the pilot but not reading the notice.
+4. The "What your employer sees and never sees" screen is shown, and acknowledged, before the enrol action is enabled.
+5. A user who fails eligibility sees the decline screen with a waiting-list option, and no enrolment record or award line is created.
+6. Every consent grant and change produces an audit-log event (plan v3 §2d).
+
+### E2. Emergency Fund jar
+
+**Purpose.** One labelled goal with a clear target, set up by tapping.
+
+**Behaviour** (plan v3 §3 item 2):
+- One jar, named "Emergency Fund" by default. The user can rename it. No photo.
+- Essential costs come from presets. Targets for 1 and 3 months are worked out on the device.
+- **Payday is the employer's payroll date (P_k)**, fixed per employer at onboarding from the programme's pay calendar (P_k, C_k). The user can't change it. It alone drives T_k, evidence deadlines, files and research windows (plan v3 §2a, §3 item 2 as amended 2026-12-21).
+- The user picks their plan amount from presets, and may set a **reminder preference** (day and time). That is only a reminder setting, never a payday.
+
+**Acceptance criteria:**
+1. The jar can be renamed; no image upload control exists anywhere in the flow.
+2. The 1-month and 3-month targets equal 1× and 3× the sum of the selected essential-cost presets, and the calculation runs on the device.
+3. The plan amount can be chosen without typing.
+4. The payday shown is read-only and comes from the employer's pay calendar. Changing the reminder preference never changes P_k, T_k or any deadline.
+5. The app never proposes an amount derived from salary (amber in the matrix, §6) unless counsel approves it at G-L1.
+
+### E3. Nominate an account
+
+**Purpose.** Bind the fund to an account the user owns, so awards land correctly and evidence can be checked.
+
+**Behaviour** (plan v3 §2a, §2b, §2d):
+- A savings account in the user's own name, not the salary account, checked by in-house name match against the statement. A penny-drop or verification vendor is used only if G-L3 approves it **[assumption — verify]**.
+- **Name source.** Proposed (not yet decided; G-L3 and the contract decide): the legal name comes from the employer's minimal eligibility record. The holder name on the bank-generated statement must match it after normalisation (case, initials, spacing, salutations). A mismatch goes to manual review with a documented reason. A self-entered name is never enough.
+- **Destination binding.** Where the user's UPI app supports paying to account number and IFSC **[assumption — verify]**, the UPI destination is built from the verified account details. A VPA the user enters is accepted only if the G-V harness has shown a binding method that proves payments *to* the VPA land in the nominated account.
+- One participant per account (keyed hash of account number and IFSC). A change restarts verification with a 7-day hold and notice to the old device and email.
+- **Account-change payment policy.** Proposed (not yet decided; G-L2 and G-L3 decide):
+
+| Line state at the change | Handling |
+|---|---|
+| Not yet in a file (`computed`, `held`, `awarded`) | Held until the new account is verified, then paid to the new account |
+| `in_file` or `approved`, not yet initiated | Payroll is asked to pull them; pulled lines are `superseded` and re-issued to the new account. If payroll can't pull them, they go to the old verified account, unless the change is flagged as possible takeover (raised through recovery or reported by the user), in which case payroll must pull them |
+| `transfer_initiated` or `pending` | Complete to the old account; they can't be recalled |
+| Returned transfers | Move to `failed_retry_due` and are retried to the new account once it is verified |
+
+The recovery rule that payouts keep going to the verified account (E9) covers device or number recovery only, never account changes.
+
+**Acceptance criteria:**
+1. A second participant nominating an account whose keyed hash already exists is rejected, across all employers.
+2. A name mismatch against the employer's legal-name record blocks automatic acceptance and routes to manual review with a recorded reason; the user can't override it.
+3. A test credit *from* a VPA is never accepted as binding proof.
+4. After an account or VPA change, the app shows the 7-day hold, notices go to the old device and email, and each open line is handled per the policy table above.
+5. Under P-Bank, the account details reach the employer only once per account, at beneficiary set-up (P2).
+
+### E4. Baseline check, randomisation and arm reveal
+
+**Purpose.** Capture the starting balance on evidence, then assign the arm without anyone predicting or choosing it.
+
+**Behaviour** (plan v3 §3 item 4, §2f):
+- The user uploads a bank-generated statement covering the onboarding date (evidence standard as in E6).
+- After acceptance, the app reveals the arm from the statistician's pre-generated blocks, stratified by employer and 4 pay bands, at A:B:C = 2:2:1.
+- The app then shows the plan screen for the user's arm, and the first save is the last onboarding step.
+
+**Acceptance criteria:**
+1. No arm is revealed, and no allocation is consumed, before baseline evidence is in an accepted state.
+2. Every reveal writes an audit-log event (plan v3 §2d "allocation reveals").
+3. The allocation sequence is not readable by staff, reviewers or the app before reveal (concealed allocation, plan v3 Phase 1 work package).
+4. Enrolment opens only within the 14-day window starting the day after a payday.
+5. The plan screen copy differs by arm and states the arm's terms exactly as in the registered consent, including the research-withdrawal condition and that leavers are paid in final settlement.
+6. Participation-payment eligibility is a per-arm configuration, not hard-coded. The default is arm A only, pending G-S and final registration; the alternative is all arms (employer budget at 250 enrolled: ₹3.5 lakh or ₹5.0 lakh, plus on-cost).
+
+### E5. Payday nudge
+
+**Purpose.** Turn payday into a few-second habit: one prompt, one tap, the move made in the user's own UPI app.
+
+**Behaviour** (plan v3 §3 item 5):
+- A local notification on the employer payday (P_k), at the user's reminder preference time if set. The lock-screen text says "It's payday" and shows no amount.
+- Choices: **[Move ₹X]**, **[Half]**, **[Skip]**.
+- On Android the app opens the UPI app with the bound destination. On iOS it shows details to copy.
+- On return: **[Done]**, **[It failed]**, **[Later]**.
+- The app never pulls or holds money, or sees a bank or UPI PIN or OTP (plan v3 §2a).
+
+**Acceptance criteria:**
+1. No amount, employer name or balance appears in the notification payload or lock-screen text.
+2. Skip is always available and is never followed by a guilt message or a second prompt the same day.
+3. On Android, the UPI hand-off pre-fills the verified destination; the user cannot edit it into a different payee inside our app.
+4. Self-reported Done never creates an award line. Awards come only from accepted evidence (E6, O1).
+
+### E6. Cycle statement check
+
+**Purpose.** Collect the evidence for the award and the research outcome.
+
+**Behaviour** (plan v3 §3 item 6, §2a, §2b):
+- After each cutoff T_k (payday + 7 days), the app asks for a guided statement upload. Evidence is due by T_k + 5. Late evidence is accepted until T_{k+1}; its award is paid a cycle later and flagged.
+- **Evidence standard:** a bank-generated statement, preferably a downloaded PDF, showing a masked account number matching the nominated account, the holder's name, a date range covering the cutoff, the closing balance and the transactions. Single-line crops are rejected.
+- Metadata is stripped on upload.
+- At T_3, the app requests one statement running from baseline to T_3. T_3 evidence is accepted until T_3 + 14.
+- Arms B and C then see the gross award and its pay date. Expected net is shown only when payroll supplies it; otherwise: "Tax is deducted as your payroll applies it".
+
+**Acceptance criteria:**
+1. Uploaded files are stored with per-object encryption in India and are never downloadable by reviewers (plan v3 §2d).
+2. The award screen shows "₹X from your employer, before tax" and never a computed net figure unless payroll supplied it.
+3. Late submissions after T_k + 5 and before T_{k+1} are accepted and flagged; after T_{k+1} the cycle earns nothing and growth is measured at the next cutoff against the last H.
+4. Participants not eligible for the match (arm A) see no match figure. Participants eligible for the participation payment under the per-arm configuration (default arm A only) see its terms: ₹1,000 in the first P-Bank run after T_3, conditional on not having withdrawn from the research, and paid in final settlement if they leave.
+
+### E7. Progress and streak
+
+**Purpose.** Reward consistency and treat a withdrawal as the fund doing its job.
+
+**Behaviour** (plan v3 §3 item 7):
+- Fund growth, with milestones at 1 and 3 months of essential costs.
+- A **monthly payday streak** with one flex month every six months and no loss alerts. Proposed (not yet decided; product founder decides before build): this is a self-reported *habit streak*, updated on the "Done" tap. It is separate from the *verified contribution* metric (analytics only, updated on accepted evidence showing positive ΔAB; see [01-product-overview.md](01-product-overview.md)).
+- A withdrawal gets "This is what it's for". The app explains plainly that money put back after a withdrawal isn't matched again until the fund passes its previous high.
+
+**Acceptance criteria:**
+1. Balances shown come from accepted evidence, not self-reports, and are labelled with the statement date.
+2. No notification or screen warns of losing a streak.
+3. A missed month consumes the flex month automatically if one is available. The habit streak is never labelled "verified" and never feeds the award or the verified-contribution metric.
+4. The withdrawal message appears whenever accepted evidence shows AB below H, with the high-water explanation.
+5. Earned awards are never shown as reversed because of a withdrawal.
+
+### E8. Lessons and scripted coach
+
+**Purpose.** Teach the basics at the right moment, and coach without ever giving advice.
+
+**Behaviour** (plan v3 §3 item 8, §2c):
+- 8–12 reviewed 2-minute lessons, in English and Hinglish. Each is factual, reviewed and dated.
+- The coach is scripted flows with fixed buttons. No free text reaches any model.
+- At most 3 nudges a week, respecting quiet hours.
+- Off-script questions get the fixed reply: "We don't advise on investments, loans or insurance. A SEBI-registered adviser can. We don't refer you or earn fees".
+
+**Acceptance criteria:**
+1. No free-text input in the coach is sent to any language model or third party.
+2. A rate limiter blocks a fourth proactive nudge in any rolling 7-day window, and no nudge is sent in quiet hours (quiet hours: times to be decided).
+3. Every lesson displays its review date, and only lessons with counsel sign-off are published.
+4. No lesson, button or reply names a bank, fund, scheme or insurer.
+
+### E9. Settings, privacy and recovery
+
+**Purpose.** Give the user control over their data and a safe way back in.
+
+**Behaviour** (plan v3 §3 item 9, §2d):
+- Notifications, language, consent withdrawal, data download, deletion, support and recovery.
+- A permanent note: "Finance 101 asks for its own login code only inside the app. Our support never asks for it, and we never ask for a bank or UPI OTP, PIN or password."
+- The account continues free after the user leaves the employer.
+- Recovery follows plan v3 §2d: a lost device on the same number gets 72 hours read-only and a 7-day freeze on account and VPA changes; a new number needs the old device, or a web form with an email code and a fresh statement. During device or number recovery, payouts keep going to the verified account. This rule does not govern account changes (E3).
+- **Research withdrawal.** Proposed default (not yet decided; the ethics committee and G-L3 decide, and it remains uncertain):
+  - withdrawal stops all future research collection and use;
+  - data already collected stays in the pseudonymised research set only if the consent said so and the ethics committee approves; otherwise it is deleted and the linking key destroyed;
+  - the participation payment becomes due at T_3 to eligible participants still randomised and not withdrawn on that date; someone who withdraws before T_3 is not paid it;
+  - leaving the employer is not withdrawal: a leaver who hasn't withdrawn is paid any participation payment due, and all earned awards, in final settlement.
+  The consent copy, the award state model, support scripts and retention jobs all use this same rule.
+
+**Acceptance criteria:**
+1. Withdrawing research consent stops future research collection and use, keeps every earned award, and applies the participation-payment rule above.
+2. A deletion request erases account data within 30 days; audit and research records follow the retention rules in [05-security-privacy.md](05-security-privacy.md).
+3. The anti-phishing note is visible on the settings and support screens at all times.
+4. During the 72-hour read-only period, no setting, account or VPA change is possible.
+
+## 4. Employer portal
+
+The portal is server-rendered, with MFA and two roles (plan v3 §3, §4).
+
+### P1. Access, MFA and two roles
+
+**Behaviour.** One access statement, used across all docs:
+- **Programme owner (HR) and managers:** suppressed aggregate reports only. They never see who enrolled.
+- **Payroll approver (authorised payroll roles only):** each participant's name, employee ID, award type, gross amount and beneficiary reference in files, plus a one-time account number and IFSC at beneficiary set-up.
+- **No employer role, ever:** balances, transactions, withdrawals, statements, debts, or individual app usage or engagement.
+
+**Acceptance criteria:**
+1. Login requires MFA for every user.
+2. The Programme owner cannot see any individual record, name list, enrolment list or award line.
+3. The Payroll approver sees only what payroll needs: employee ID, name, cycle, award type, gross amount and beneficiary reference, plus account details during beneficiary set-up only.
+4. Each employer receives a monthly report of its own portal access (plan v3 §2d).
+
+### P2. Beneficiary set-up and deactivation tasks
+
+**Purpose.** Let employer finance add each participant's account once, safely, and remove it when no longer needed.
+
+**Behaviour** (plan v3 §2d): the portal shows the name, account number, IFSC and employee ID once, never by email. The employer adds the beneficiary in its bank portal and confirms. It deactivates the beneficiary within 30 days of programme exit or an account change, and confirms.
+
+Proposed (not yet decided; G-L3 and the contract decide): account details appear only inside an MFA-authenticated payroll session, after step-up authentication. They are shown once, expire after 48 hours, never appear in URL parameters, are never cached (no-store), and every view is audit-logged.
+
+**Acceptance criteria:**
+1. Account details are shown once per participant per set-up, only after step-up authentication in a payroll session, and never included in monthly files or URLs.
+2. Each task has a confirm action; unconfirmed tasks surface as overdue.
+3. Deactivation tasks are raised automatically on exit or account change.
+
+### P3. Payroll file and status upload
+
+**Purpose.** Hand payroll an approvable file each cycle and take back what happened.
+
+**Behaviour** (plan v3 §2a, §2d): an on-demand, watermarked file, never emailed. Under P-Bank, lines carry beneficiary references and a fixed narration of programme code and cycle. The approver uploads the status file, which we parse, reconcile and delete.
+
+**Acceptance criteria:**
+1. A file link fails after 48 hours or after one use per approver.
+2. No account number appears in any monthly file.
+3. A reconciliation gap blocks generation of the next file (plan v3 §2a invariants). Success means all states reconciled and the next file unblocked, not that every line is credited: `pending`, `failed_retry_due` and `alt_account_required` lines can reconcile correctly.
+4. The uploaded status file is deleted after parsing.
+5. The deletion confirmation is required before the next approval.
+
+### P4. Suppressed totals report
+
+**Behaviour.** A fixed report schema, defined before build (plan v3 §2d, §2f; final controls are a G-L3 requirement):
+- fixed cohorts (enrolment wave) and monthly time buckets;
+- counts only; no rupee totals per employer below programme level, and the programme-level award total shown only to the payroll approver;
+- a minimum cell of 25 plus complementary suppression;
+- no ad-hoc filters and no overlapping cuts;
+- month-on-month differencing protection: a change smaller than 25 between periods is suppressed, or the series is reported with a lag;
+- pay-band results pooled across employers.
+
+**Acceptance criteria:**
+1. Automated derivability tests in CI show that no cell under 25 can be derived by subtraction, within a report or across consecutive months.
+2. The portal offers no filter, cut or export beyond the fixed schema.
+3. The Programme owner never sees rupee totals; reports never show balances, transactions, withdrawals or app usage.
+4. In Phase 2, reports are produced manually as PDFs from the same schema and suppression rules (plan v3 §3).
+
+## 5. Ops console
+
+All ops actions are access-logged (plan v3 §3).
+
+### O1. Verification queue
+
+**Purpose.** Review evidence accurately, blind to arm, with fraud controls.
+
+**Behaviour** (plan v3 §2b): no-download viewer with watermarks; counterparty masking where the format allows; counterparty names never extracted. Reviewers don't see arm labels. Global duplicate detection by file hash, image fingerprint and keyed hashes of transaction references. A second reviewer checks flagged items. Seeded submissions with known ground truth enter monthly in Phase 2.
+
+**Acceptance criteria:**
+1. The arm label is not visible anywhere in the reviewer's view.
+2. A duplicate file or transaction reference across any user or employer is flagged before acceptance.
+3. Flagged items cannot be accepted without a second reviewer.
+4. Review minutes are recorded per item.
+
+### O2. Ledger and state view
+
+**Purpose.** Compute awards and track every line to a terminal state.
+
+**Behaviour.** The high-water engine (plan v3 §2b) and the current-state model with exactly the award states in plan v3 §2a, from `computed` to the terminal states such as `credited`. Entries are append-only and signed; the current state shown is a projection derived from them, not an edited field. Detail: [06-money-flow-and-ledger.md](06-money-flow-and-ledger.md).
+
+**Acceptance criteria:**
+1. The engine reproduces every plan v3 §2b worked example exactly.
+2. At most one line per employee, cycle and award type.
+3. Corrections post a negative entry and a new referencing line; no line is ever edited.
+4. `lapsed` is unreachable unless G-L2 permits it for that award type.
+
+### O3. Eligibility
+
+**Purpose.** Apply HR-verified tenure and the self-attestation consistently. **AC:** eligibility decisions record their basis; leavers stop earning for cycles closing after their last working day.
+
+### O4. Support lookup and disputes
+
+**Purpose.** Answer questions and disputes in-app. **AC:** disputes are answered within 5 business days; support never requests the login code or any bank or UPI OTP, PIN or password; support scripts apply the research-withdrawal rule in E9; support tickets never contain evidence images (plan v3 §2a, §2d).
+
+### O5. Recovery checklist
+
+**Purpose.** Restore access safely. **AC:** recovery is run from a scripted checklist, never by phone, and each step is logged (plan v3 §2d).
+
+### O6. Access logging
+
+**Purpose.** Make every sensitive action traceable. **AC:** every event in the plan v3 §2d audit-log list is written with no direct identifiers to write-once storage in India.
+
+## 6. SEBI coaching matrix
+
+All coach scripts, lessons and support replies follow this draft matrix, which G-L1 must settle (plan v3 §2c). Whether emergency-fund coaching that touches no securities falls outside SEBI's adviser rules is itself **[assumption — verify]**. In the MVP only **green** items ship; amber items need counsel approval first; red items are never built.
+
+| Use case | Green | Amber | Red |
+|---|---|---|---|
+| Fund target | Arithmetic on costs the user picks; "guides often suggest 3–6 months" | A target based on the user's situation | Any product link |
+| Payday amount | The user's own amount, half of it, or skip | An amount the app proposes from salary | Splitting money across products |
+| Where to keep it | "A savings account in your name you can use any time" | A neutral explainer of account categories | Naming a bank, fund or scheme |
+| Lessons | Factual, reviewed and dated | Explaining the tax regimes | Tax-saving product picks or insurance |
+| Off-script questions | "We don't advise on investments, loans or insurance. A SEBI-registered adviser can. We don't refer you or earn fees" | Human support applying this matrix | Free-form AI or risk profiling |
+
+If a red item is found live, it is removed within 24 hours (plan v3 §5, risk 8).
+
+## 7. Notification and copy rules
+
+**Notifications:** push and lock-screen text is generic, with no amounts, names or employer; SMS only for login codes; at most 3 proactive nudges a week; quiet hours (times to be decided); no WhatsApp (plan v3 §2d, §3).
+
+**Copy:**
+- Promise the gross amount only (E6).
+- No guilt, shame, urgency or loss framing; nudges are reviewed against the 2023 dark-patterns guidelines at G-L1 (plan v3 §2c).
+- Withdrawals: "This is what it's for". Never ask why.
+- Never use "verified" claims if G-V fails (plan v3 §1). Proposed (not yet decided): never describe the fund as "locked".
+- Anti-phishing, word for word everywhere: "Finance 101 asks for its own login code only inside the app. Our support never asks for it, and we never ask for a bank or UPI OTP, PIN or password." We never call.
+- Only claims on counsel's schedule of permitted claims may appear in marketing or the app (plan v3 §2c).
+- Languages: English and Hinglish. A Hindi interface is out of scope.
+
+## 8. Out of scope for the MVP
+
+From plan v3 §3, unchanged:
+- SMS reading, Account Aggregator, statement parsing and OCR.
+- Goal photos and a safe-to-spend figure.
+- Free-form AI and WhatsApp.
+- Tiers, coins, vouchers and referrals.
+- The "Ask my employer" button, public consumer sign-up, and a free app for ineligible invitees.
+- HR system or payroll integrations; P-Slip and P-Provider in the efficacy build.
+- Debt, gig-worker and family flows.
+- A Hindi interface, voice and other markets.
+- The unsponsored cohort.
+
+## 9. Later roadmap (deferred features)
+
+Each item stays deferred until its gate or evidence exists. None of these is scheduled. The overall sequencing is in [08-delivery-roadmap.md](08-delivery-roadmap.md).
+
+| Feature | Why deferred | Gate or evidence that would unlock it |
+|---|---|---|
+| Statement PDF parsing, then bank digital-signature checks | Manual review is cheaper to build first | Phase 3 Go; the plan's automation path, targeted before about 25 employers (plan v3 §2b, §2e). Signature checks only where banks provide them **[assumption — verify]** |
+| Account Aggregator data | Data goes only to regulated entities **[assumption — verify]** | A regulated partner contract and counsel sign-off (plan v3 §2g) |
+| P-Provider payouts | Out of MVP | A Go result, an authorised provider, and G-L1 and G-L2 opinions on that route |
+| P-Slip operational pilots | Cannot separate employer money from the employee's | Only if G-R fails for P-Bank, priced as operational, with no efficacy claims (plan v3 §2a) |
+| Match carry-forward | Keeps employer cost predictable | Founder decision (plan v3 §2b) |
+| Public consumer sign-up and free tier | Cost and focus | Employer revenue, retention and cost to serve known (exploration summary §8) |
+| Paid consumer tier | Fallback | Match model stopped and retention supports it (plan v3 Phase 3) |
+| "Ask my employer" button | Needs a consumer base | Public consumer launch |
+| Status tiers (Shuru → Pakka → Surakshit → Azaad) | Out of MVP scope | Proposed (not yet decided): retention data from the pilot shows progress feedback matters |
+| Save More Tomorrow pledge, optional goal locks | Not in MVP; locks must never block emergency access | Proposed (not yet decided): counsel review and evidence from pilot behaviour |
+| Free-form AI coach | Advice boundary and cost | Proven advice controls and costs (exploration summary §8); counsel sign-off |
+| WhatsApp reminders (opt-in only, no AI bot) | Platform bars general AI assistants (plan v3 §2g, S6) | Recheck WhatsApp terms before any use |
+| Hindi interface and voice | Scope | Proposed (not yet decided): demand from pilot users |
+| Gig-worker payout autopilot | Needs a gig platform and bank partner | A platform sponsor signed the same way as an employer (exploration summary §7) |
+| Debt-to-buffer coaching | Sensitive data and advice risk | Counsel opinion on the advice boundary |
+| HR and payroll integrations; other markets | Manual is fine at pilot scale; India first | Repeatable demand after Go (exploration summary §7) |
+
+**Permanently off the roadmap:** brand vouchers, adviser referrals, coins with cash value, prize-linked or chance-based rewards, and any commission revenue. Bringing any back would need an explicit founder decision and must fit the covenant (exploration summary §4, §8; plan v3 step 0.1).
+
+## Open decisions
+
+- **Eligibility mechanism and legal-name source** (E1, E3): Proposed; G-L3 and the contract decide.
+- **Account-change payment policy** (E3): Proposed; G-L2 and G-L3 decide.
+- **Beneficiary disclosure controls** (P2): Proposed; G-L3 and the contract decide.
+- **Participation payment, arm A only or all arms** (E4, E6): default arm A only, pending G-S and final registration.
+- **Research withdrawal and when the participation payment is due** (E9): Proposed default; ethics committee and G-L3 decide; uncertain.
+- **Habit streak rules** (E7): Proposed; product founder decides before build.
+- **Quiet-hour times** (E8): to be decided.
+- **Baseline review time and resumable onboarding** (E1): Proposed, up to 1 business day.
+- **Final employer-report controls** (P4): G-L3 requirement; schema fixed before build.
+- **Any HR need to see an enrolment list** (P1): not allowed today; would need G-L3 and the contract.

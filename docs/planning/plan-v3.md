@@ -103,7 +103,7 @@ The critical path runs:
 13. Payroll dry runs.
 14. Enrolment.
 
-Phase 1 is planned at 14 weeks: 10 build weeks, then 2 weeks of final VAPT, then 2 weeks of remediation and retest. It assumes 3 engineers and a half-time designer. The 14 weeks are an estimate, to be replaced by the named team's person-loaded schedule (G0 condition 5). Critical items are marked \*.
+The build is planned at 14 weeks: 10 build weeks, then 2 weeks of final VAPT, then 2 weeks of remediation and retest. Final ethics approval and the payroll dry runs depend on vendors and run alongside the VAPT and retest (weeks 12–15). Store submission comes only after the retest passes (weeks 15–16). Enrolment waits for the full Phase 1 exit below, however long that takes. It assumes 3 engineers and a half-time designer. The 14 weeks are an estimate, to be replaced by the named team's person-loaded schedule (G0 condition 5). Critical items are marked \*.
 
 | Package | Wks | Depends on | Effort | Owner | Risk |
 |---|---|---|---|---|---|
@@ -118,7 +118,7 @@ Phase 1 is planned at 14 weeks: 10 build weeks, then 2 weeks of final VAPT, then
 | Hosting, KMS, backups, restore test | 1–3, 10 | — | S | infra | Low |
 | \*Code freeze, then final VAPT | 11–12 | Build | M | vendor | Late findings |
 | \*Remediation and retest; no new features | 13–14 | VAPT | M | code, vendor | A redesign needs a second retest |
-| \*Store submission of the retested release candidate; incident tabletop | 14–15 | Retest | S | process, vendor | Store review delay |
+| \*Store submission of the retested release candidate; incident tabletop | 15–16 | Retest | S | process, vendor | Store review delay |
 | \*Payroll dry run per employer using fake data | 12–14 | Files | S | process, vendor | Cut-off mismatch |
 | \*Final ethics approval and public pre-registration | 12–15 | Final materials | S | vendor | Committee changes the design |
 
@@ -157,13 +157,15 @@ The goal photo, OCR, the unsponsored cohort and the free app for ineligible invi
 
 ### Phase 3: decide
 
-The decision rule is in §2f. Its outcomes are mutually exclusive.
+The efficacy rule is in §2f. The table below is applied top to bottom, and the first row that matches decides; every combination of results matches exactly one row (amended 2026-12-21 after the product-docs review).
 
 | Outcome | Decision |
 |---|---|
+| **Safety hold** (checked first): any stop event (§2f) is unresolved | No Go and no extension while it is open. Resolve it within 8 weeks, then apply the rest of this table. If it can't be resolved, stop the match model |
 | **Go**: the efficacy rule is "Go" (§2f); at least 2 of 3 employers sign renewals or expansions at or above the minimum ACV (§2e); measured gross margin is at least 60% at the renewal price, counting only automation already built; no stop event is unresolved | Raise the next round; run the post-results sales cycle (§2e); automate review triage and match files |
 | **Inconclusive**: the efficacy rule is "Inconclusive", and at least 2 renewals are at the minimum ACV | One extension only. A second registered cohort runs at the renewing employers under the same rule, with the sample size fixed in advance by the statistician. No efficacy claims are made meanwhile. If it is still inconclusive, treat the effect as not shown: sell the operational product without efficacy claims or stop, and the founders decide |
-| **Effect ruled out**; or fewer than 2 renewals at the minimum ACV; or G0 failed | Stop the match model. Test the paid consumer tier (ES §8) only if retention supports it; otherwise stop |
+| **Margin hold** (Proposed default; founder to confirm): the efficacy rule is "Go" and at least 2 renewals are at the minimum ACV, but measured gross margin is below 60% | Don't raise on these results yet. Spend up to 2 quarters cutting cost to serve (review automation first), then re-measure. At 60% or more, Go. Below 60% after 2 quarters, the founders choose between a price rise and stopping |
+| **Effect ruled out**; or fewer than 2 renewals at the minimum ACV, whatever the efficacy result; or G0 failed | Stop the match model. Test the paid consumer tier (ES §8) only if retention supports it; otherwise stop |
 
 **Timing.** The post-results sales cycle is modelled in full (§2e): up to 6 months to signature plus up to 8 weeks of security review. Pitching during the pilot is upside, not a planning assumption. Ten paying employers is a financing milestone, not break-even (§2e).
 
@@ -232,9 +234,14 @@ Employer money never enters our accounts, and we never see a PIN or OTP. G-L1 mu
 | Terminal | `lapsed` | Only if G-L2 explicitly permits it for that award type, and only after the alternate-account and final-settlement routes are exhausted |
 | Terminal | `recovered` | An overpayment was recovered as G-L2 allows |
 
+**Exits from terminal states.** Terminal means no further *planned* step. Two bank-driven events can still move a line, and each is logged with the bank reference:
+- a bank return after credit: `credited` → `failed_retry_due`;
+- an overpayment recovered under G-L2: `credited` → `recovered`.
+No other terminal state ever changes. Corrections use superseding lines instead (amended 2026-12-21 after the product-docs review).
+
 **Reconciliation invariants (P-Bank).**
 - **Per line:** the signed sum of a line's entries equals its current amount, and a superseded line's current amount is zero. So a voided original and its replacement are never double-counted.
-- **Per file:** the file total equals the sum of current amounts across all lines in the file, grouped by state as (`credited` + `paid_in_final_settlement` + `recovered`) + (`approved` + `payslip_recorded` + `transfer_initiated` + `pending` + `failed_retry_due` + `alt_account_required`) + `rejected` + `lapsed`.
+- **Per file:** the file total equals the sum of current amounts across all lines in the file, grouped by state as (`credited` + `paid_in_final_settlement` + `recovered`) + (`in_file` + `approved` + `payslip_recorded` + `transfer_initiated` + `pending` + `failed_retry_due` + `alt_account_required`) + `rejected` + `lapsed`.
 - **Per participant:** the total awarded equals the total paid plus outstanding plus lapsed.
 - Any gap blocks the next file.
 
@@ -677,7 +684,7 @@ Carried forward from v2 unchanged. The orchestrator verified these sources, acce
 
 **Employee app:**
 1. **Invite and sign-up:** an employer link and code; phone login with an auto-filled code; an 18+ check and a work-email check; the experience self-attestation; a layered notice; four separate consents (terms, sponsorship sharing, research, notifications). A "What your employer sees and never sees" screen comes before enrolment. Ineligible invitees get a polite decline and can join the consumer waiting list.
-2. **Emergency Fund jar:** the user can rename it; there is no photo. Essential costs come from presets. Targets for 1 and 3 months are worked out on the device. The user picks their payday and plan amount from presets.
+2. **Emergency Fund jar:** the user can rename it; there is no photo. Essential costs come from presets. Targets for 1 and 3 months are worked out on the device. The payday (P_k) is the employer's payroll date, fixed at onboarding; the user can't change it. The user picks their plan amount from presets and may choose a reminder day and time (amended 2026-12-21).
 3. **Nominate an account:** a savings account in the user's own name that is not the salary account, checked by name match and bound as in §2b.
 4. **Baseline statement check,** then randomisation, then the plan screen for the user's arm, then the first save as the last onboarding step (ES §1).
 5. **Payday nudge:**
