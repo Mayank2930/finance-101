@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "finance-101-dashboard",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-I", "/Users/mayank/finance-101/kiro/dashboard/server.py"],
+      "port": 8766
+    }
+  ]
+}

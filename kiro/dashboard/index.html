@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Pipeline</title>
+<style>
+:root{
+  --bg:#f6f5f2; --panel:#ffffff; --ink:#1c1b19; --muted:#6b6862; --line:#e4e1da;
+  --accent:#c2552d; --run:#2f6fde; --ok:#2e8b57; --fail:#c0392b; --idle:#a9a59c;
+  --chip:#f0eee9; --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#151413; --panel:#1e1d1b; --ink:#ecebe7; --muted:#9c988f; --line:#2f2d2a;
+    --accent:#e07a50; --run:#6aa0ff; --ok:#56c08a; --fail:#ef6b5b; --idle:#5d5a54; --chip:#282624;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#151413; --panel:#1e1d1b; --ink:#ecebe7; --muted:#9c988f; --line:#2f2d2a;
+  --accent:#e07a50; --run:#6aa0ff; --ok:#56c08a; --fail:#ef6b5b; --idle:#5d5a54; --chip:#282624;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:14px}
+h1{font-size:20px;margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:13px}
+.sub code{font-family:var(--mono);font-size:12px;background:var(--chip);padding:1px 6px;border-radius:5px}
+.livedot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:middle}
+.livedot.stale{background:var(--fail)}
+
+/* pipeline bar */
+.pipeline{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:16px}
+.stage{position:relative;padding:8px 10px 10px;border-radius:8px;font-size:12px;font-weight:600;color:var(--muted);overflow:hidden}
+.stage .bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--line)}
+.stage.done{color:var(--ink)} .stage.done .bar{background:var(--ok)}
+.stage.active{color:var(--run);background:color-mix(in srgb,var(--run) 9%,transparent)}
+.stage.active .bar{background:linear-gradient(90deg,var(--run) 0 40%,transparent 40% 100%);background-size:250% 100%;animation:slide 1.4s linear infinite}
+.stage.failed{color:var(--fail)} .stage.failed .bar{background:var(--fail)}
+@keyframes slide{from{background-position:100% 0}to{background-position:-150% 0}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h2{font-size:15px;margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.meta{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.pill{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--chip);color:var(--idle)}
+.pill.running{color:var(--run);background:color-mix(in srgb,var(--run) 14%,transparent)}
+.pill.done{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.pill.failed,.pill.blocked{color:var(--fail);background:color-mix(in srgb,var(--fail) 14%,transparent)}
+.prog{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--run);border-radius:99px;transition:width .4s}
+.prog.ind i{width:35%;animation:ind 1.6s ease-in-out infinite}
+.prog.done i{background:var(--ok)} .prog.failed i{background:var(--fail)}
+@keyframes ind{0%{margin-left:-35%}100%{margin-left:100%}}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:12.5px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.summary{font-size:13px;color:var(--ink);border-top:1px dashed var(--line);padding-top:8px;white-space:pre-wrap}
+.summary.empty{color:var(--muted);font-style:italic}
+
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+@media (max-width:820px){.two{grid-template-columns:1fr}.pipeline{grid-template-columns:repeat(3,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.panel h3{margin:0 0 8px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+td{padding:4px 6px;border-top:1px solid var(--line);vertical-align:top}
+td.path{font-family:var(--mono);font-size:11.5px;word-break:break-all}
+td.n{text-align:right;font-family:var(--mono);white-space:nowrap}
+.add{color:var(--ok)} .del{color:var(--fail)}
+.tag{font-size:10px;font-weight:700;color:var(--accent);margin-left:4px}
+.events{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto}
+.events li{display:grid;grid-template-columns:64px 88px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:12.5px}
+.events .t{color:var(--muted);font-family:var(--mono);font-size:11.5px}
+.events .a{font-weight:600}
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 id="title">Agent pipeline</h1>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="sub"><span class="livedot" id="dot"></span><span id="upd">connecting…</span></div>
+  </header>
+
+  <div class="pipeline" id="pipeline"></div>
+  <div class="grid" id="agents"></div>
+
+  <div class="two">
+    <div class="panel">
+      <h3>Coder worktree changes <span class="muted" id="wtmeta"></span></h3>
+      <table id="files"><tbody><tr><td class="muted">No changes yet.</td></tr></tbody></table>
+    </div>
+    <div class="panel">
+      <h3>Timeline</h3>
+      <ul class="events" id="events"></ul>
+    </div>
+  </div>
+</div>
+
+<script>
+const STAGES = ["Explore","Spec","Code","Verify","Review","Report"];
+const AGENTS = [
+  {id:"orchestrator", name:"Orchestrator", who:"Claude Code · Opus 5.5"},
+  {id:"explorer", name:"Explorer", who:"Claude Explore subagent"},
+  {id:"coder", name:"Coder", who:"kiro · claude-opus-5.5 · max"},
+  {id:"reviewer", name:"Reviewer", who:"kiro · gpt-5.6-sol · max"},
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num = v => v == null ? null : Number(v);
+function dur(sec){ if(sec==null||isNaN(sec)) return "—"; sec=Math.max(0,Math.round(sec));
+  const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s=sec%60;
+  return h? `${h}h ${m}m` : m? `${m}m ${String(s).padStart(2,"0")}s` : `${s}s`; }
+function ago(t, now){ return t ? dur(now - t) + " ago" : "—"; }
+function clock(t){ return new Date(t*1000).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"}); }
+function bytes(b){ return b==null?"—": b<1024? b+" B" : (b/1024).toFixed(1)+" KB"; }
+
+function renderPipeline(st){
+  $("pipeline").innerHTML = (st.stage_order||STAGES).map(k => {
+    const v = (st.stages||{})[k] || "pending";
+    return `<div class="stage ${v}">${k}<div class="bar"></div></div>`;
+  }).join("");
+}
+
+function agentCard(def, a, st){
+  const now = st.now;
+  let status = a.status || "idle";
+  if (a.live && status !== "running") status = "running";
+  const started = num(a.started), ended = num(a.ended);
+  const elapsed = started ? ((ended || now) - started) : null;
+  let progCls = "", progW = 0;
+  const step = num(a.step), steps = num(a.steps);
+  if (status === "done") { progCls = "done"; progW = 100; }
+  else if (status === "failed" || status === "blocked") { progCls = "failed"; progW = 100; }
+  else if (status === "running") {
+    if (step && steps) progW = Math.min(100, step/steps*100); else progCls = "ind";
+  }
+  const rows = [];
+  if (a.current) rows.push(["Doing", esc(a.current)]);
+  if (a.round) rows.push(["Round", esc(a.round)]);
+  rows.push(["Elapsed", dur(elapsed)]);
+  if (a.live) rows.push(["Process", `pid ${esc(a.live.pid)} · up ${esc(a.live.etime)}`]);
+  if (def.id === "coder" && st.worktree) {
+    const f = st.worktree.files || [];
+    const add = f.reduce((s,x)=>s+(+x.add||0),0), del = f.reduce((s,x)=>s+(+x.del||0),0);
+    rows.push(["Files", `${f.length} changed · <span class="add">+${add}</span> <span class="del">−${del}</span>`]);
+    rows.push(["Last write", ago(st.worktree.lastWrite, now)]);
+  }
+  if (a.logActivity) rows.push(["kiro log", `${bytes(a.logActivity.bytes)} · ${ago(a.logActivity.mtime, now)}`]);
+  if (a.reportActivity && a.reportActivity.bytes) rows.push(["Report", bytes(a.reportActivity.bytes)]);
+  if (a.verdict) rows.push(["Verdict", esc(a.verdict)]);
+  const summary = a.summary ? `<div class="summary">${esc(a.summary)}</div>`
+                            : `<div class="summary empty">No summary yet.</div>`;
+  return `<div class="card">
+    <h2>${def.name}<span class="pill ${status}">${esc(status)}</span></h2>
+    <div class="meta">${def.who}</div>
+    <div class="prog ${progCls}"><i style="width:${progCls==='ind'?'':progW+'%'}"></i></div>
+    <dl class="kv">${rows.map(([k,v])=>`<dt>${k}</dt><dd title="${esc(String(v).replace(/<[^>]+>/g,''))}">${v}</dd>`).join("")}</dl>
+    ${summary}
+  </div>`;
+}
+
+function renderFiles(st){
+  const wt = st.worktree;
+  if (!wt) { $("wtmeta").textContent = ""; return; }
+  $("wtmeta").textContent = `· ${wt.branch}`;
+  const f = wt.files || [];
+  $("files").innerHTML = f.length ? "<tbody>" + f.map(x =>
+    `<tr><td class="path">${esc(x.path)}${x.new?'<span class="tag">NEW</span>':''}</td>
+     <td class="n add">+${esc(x.add)}</td><td class="n del">−${esc(x.del)}</td></tr>`).join("") + "</tbody>"
+    : `<tbody><tr><td class="muted">No changes yet.</td></tr></tbody>`;
+}
+
+function renderEvents(st){
+  const ev = (st.events||[]).slice().reverse();
+  $("events").innerHTML = ev.length ? ev.map(e =>
+    `<li><span class="t">${clock(e.t)}</span><span class="a">${esc(e.agent)}</span><span>${esc(e.msg)}</span></li>`).join("")
+    : `<li><span></span><span></span><span class="muted">No events yet.</span></li>`;
+}
+
+async function tick(){
+  try {
+    const r = await fetch("/api/status", {cache:"no-store"});
+    const st = await r.json();
+    const t = st.task || {};
+    $("title").textContent = t.title || "Agent pipeline";
+    $("sub").innerHTML = [t.branch && `branch <code>${esc(t.branch)}</code>`, t.base && `base <code>${esc(t.base)}</code>`]
+      .filter(Boolean).join(" · ");
+    renderPipeline(st);
+    $("agents").innerHTML = (st.agent_defs||AGENTS).map(d => agentCard(d, (st.agents||{})[d.id]||{}, st)).join("");
+    renderFiles(st); renderEvents(st);
+    $("dot").className = "livedot"; $("upd").textContent = "live · updated " + clock(st.now);
+  } catch (e) {
+    $("dot").className = "livedot stale"; $("upd").textContent = "server not reachable";
+  }
+}
+tick(); setInterval(tick, 2000);
+</script>
+</body>
+</html>
