@@ -16,6 +16,9 @@ Related: [01-product-overview.md](01-product-overview.md), [02-features.md](02-f
 | **1. Build** | Build planned at 14 weeks (10 build + 2 VAPT + 2 remediation and retest), after staffing, plus about 1 build week for the growth features (growing-money amendment). Store submission only after the retest passes (weeks 15–16). Store review, final ethics approval and payroll dry runs depend on vendors (about weeks 14–16) | Build the MVP, freeze, test, fix, submit | Phase 1 exit (the pre-enrolment gate), however long that takes |
 | **2. Pilot run** | About 18 weeks | Enrol, run three cycles, measure, pay, report | Phase 2 exit |
 | **3. Decide** | — | Apply the Phase 3 table top to bottom | Safety hold, Go, Inconclusive, Margin hold, or Stop |
+| **4. All-in-one platform** (all-in-one vision amendment) | No fixed scope or budget yet | Only after a Phase 3 Go: aggregated bank balances, expense tracking, a read-only investment view, a transparent 0–100 wellness score and cross-account goal timelines, through a regulated AA partner. Details are Proposed; see [09-vision-and-platform.md](09-vision-and-platform.md) | Phase 4 gates: an AA partner contract and regulatory opinion; a DPIA for aggregated data; a security uplift (re-run the VAPT and review encryption scope); pricing for the consumer tier; G-L1 sign-off on the investment display and the wellness score |
+
+Phases 0–3 are unchanged by the vision: savings is the wedge. **Goal timelines and the on-track view are already in the MVP** (a small addition to the goal jars): each goal may have a target date and shows "on track", "behind" or "ahead" from the user's own recent saving, in the app only and never as an alert.
 
 **Owner types:** *process* (founders, ops, sales), *code* (our engineering), *infra* (cloud setup we configure), *vendor* (advisers, employer payroll and finance, banks, UPI apps, app stores, VAPT firm, statistician, ethics committee). For vendor steps, which we don't control, the plan sets deadlines and fallback branches. No fixed price is shown and no contract is signed before the Phase 0 gates close, and no participant is enrolled before the Phase 1 pre-enrolment gate.
 
@@ -144,6 +147,9 @@ flowchart TD
     HOLD -.->|"Resolved"| GOQ
     SH -->|"No"| GOQ{"Row 2 check: efficacy Go, at least 2 renewals at minimum ACV, margin at least 60%?"}
     GOQ -->|"Yes"| GO["Go: raise next round, post-results sales cycle, automate"]
+    GO --> P4G{"Phase 4 gates met? AA partner contract and regulatory opinion, DPIA, security uplift, consumer-tier pricing, G-L1 sign-off on investment display and wellness score"}
+    P4G -->|"Yes"| P4["Phase 4 all-in-one platform (Proposed scope)"]
+    P4G -->|"No"| WEDGE["Stay on the wedge savings product"]
     GOQ -->|"No"| INCQ{"Row 3 check: efficacy Inconclusive and at least 2 renewals at minimum ACV?"}
     INCQ -->|"Yes"| INC["Inconclusive: one registered extension cohort"]
     INCQ -->|"No"| MHQ{"Row 4 check: efficacy Go and at least 2 renewals, margin below 60%?"}
@@ -175,7 +181,7 @@ The build is planned at 14 weeks: **10 build weeks, then 2 weeks of final VAPT, 
 | \*Match and status files; portal with two roles and MFA | 6–9 | Ledger | M | code | Scope |
 | Lessons and scripts; counsel copy review | 1–10 | G-L1 | M | process, vendor | Review delay |
 | Growth lessons, three on-device calculators, ready-to-grow checklist and unlock (Proposed rule: the latest verified AB covers 1 month of the Emergency jar's essential costs), pilot hold-back until after T_3; counsel review of growth lessons | About 1 extra build week; placement within the build is Proposed | G-L1 | S | code, process, vendor | Copy read as advice (risk 15) |
-| Monthly payday streak and progress screens (goal jars and allocation not separately estimated; see Open decisions) | 7–9 | Ledger | S | code | Low |
+| Monthly payday streak and progress screens, plus goal timelines and the on-track view (small; goal jars and allocation not separately estimated; see Open decisions) | 7–9 | Ledger | S | code | Low |
 | Hosting, KMS, backups, restore test | 1–3, 10 | — | S | infra | Low |
 | \*Code freeze, then final VAPT | 11–12 | Build | M | vendor | Late findings |
 | \*Remediation and retest; no new features | 13–14 | VAPT | M | code, vendor | A redesign needs a second retest |
@@ -326,16 +332,17 @@ The practical target is to automate review before about 25 employers, for a dura
 | 13 | Ethics rejects the design late | L | H | Pre-review before G0 | Fix and re-review before enrolment |
 | 14 | Fixed cost ramps faster than employers arrive | M | H | Employer-count P&L; automate review before about 25 employers | Contribution below F(n) for 3 months after the first crossing |
 | 15 | Growth content read as advice, or users move their buffer into risky investments and blame us for losses | M | H | §2c Growing money row; buffer-first unlock; G-L1 review; neutral copy | Any red item found live: remove within 24 hours; review the copy |
-| 16 | Participants split money across goal jars, then are confused or feel cheated when the match follows total account growth (for example no match after spending one goal while H is still high) | M | M | Plain copy that the match is on the whole account, for all goals, with one cap; annual H reset; worked example in counsel-reviewed help text | Disputes or tickets about goal matching above an agreed level (Proposed) |
-| 17 | Goal-based framing draws coaching towards product advice (investment, insurance or loan goals) | L–M | H | Cash savings goals only; "Goal types" row in the SEBI coaching matrix; locked copy | A red goal type or product suggestion found live: remove it within 24 hours |
+| 16 | Phase 4 aggregation multiplies privacy and breach impact, or the AA partner terms change | M | Critical | DPIA; security uplift; AA via a regulated partner only; covenant | Phase 4 gate fails: stay on the wedge product |
+| 17 | Participants split money across goal jars, then are confused or feel cheated when the match follows total account growth (for example no match after spending one goal while H is still high) | M | M | Plain copy that the match is on the whole account, for all goals, with one cap; annual H reset; worked example in counsel-reviewed help text | Disputes or tickets about goal matching above an agreed level (Proposed) |
+| 18 | Goal-based framing draws coaching towards product advice (investment, insurance or loan goals) | L–M | H | Cash savings goals only; "Goal types" row in the SEBI coaching matrix; locked copy | A red goal type or product suggestion found live: remove it within 24 hours |
 
-Risk 15 is plan v3's (growing-money amendment). Risks 16 and 17 are added for the multi-goal amendment and are not in plan v3 §5; they are **Proposed**.
+Risks 15 (growing-money amendment) and 16 (all-in-one vision amendment) are plan v3's. Risks 17 and 18 are added for the multi-goal amendment and are not in plan v3 §5; they are **Proposed**.
 
 ---
 
 ## 10. Decision log
 
-The founder accepted the 12 v2 defaults on 2026-12-20. On **2026-12-21** the founder approved every changed and new decision below and reconfirmed the ₹15 lakh minimum ACV. The same day, the founder also approved the multi-goal amendment (three rows) and the growing-money amendment (last row). All 18 rows are decided; conditional items still depend on the gates named in them.
+The founder accepted the 12 v2 defaults on 2026-12-20. On **2026-12-21** the founder approved every changed and new decision below and reconfirmed the ₹15 lakh minimum ACV. The same day, the founder also approved the multi-goal amendment (three rows) the growing-money amendment and the all-in-one vision amendment (last two rows). All 19 rows are decided; conditional items still depend on the gates named in them.
 
 | Decision | v3 default | Status |
 |---|---|---|
@@ -357,6 +364,7 @@ The founder accepted the 12 v2 defaults on 2026-12-20. On **2026-12-21** the fou
 | Match scope | All goals, through total account growth above H, same ₹500 cap per cycle | New, approved 2026-12-21 |
 | High-water reset | At each programme-year renewal, H resets to the adjusted balance at the previous year's last accepted cutoff | New, approved 2026-12-21 |
 | Growing money | Teach (growth lessons), tools (calculators that use the user's own rates) and a ready-to-grow hand-off, all in the MVP; no advice, product names, links or commissions; covenant unchanged; hand-off prompts held back in the pilot until after T_3 | New, approved 2026-12-21 |
+| All-in-one vision | The destination is an all-in-one app (aggregated balances, expenses, read-only investments, wellness score, goal timelines). Savings is the wedge; the platform is Phase 4 after Go; data via a regulated AA partner; goal timelines with on-track view in the MVP | New, approved 2026-12-21 |
 
 ---
 
@@ -392,7 +400,9 @@ Plan v3 requires support, recovery and incident runbooks to be **rehearsed befor
 4. **Runbooks marked Proposed:** to be confirmed before Phase 1 exit; the account-change and research-withdrawal runbooks also wait on G-L2, G-L3 and the ethics committee.
 5. **Calendar dates:** the plan fixes weeks only; real dates follow the Phase 0 start.
 6. **Goal jars in the Phase 1 estimate:** plan v3's work breakdown has no separate package for goal jars, user allocation, goal states and the annual H reset. The named team's person-loaded estimate (G0 condition 5) must include them, or the founders re-plan scope.
-7. **Risks 16 and 17** (multi-goal) and their triggers: Proposed; the founders confirm.
+7. **Risks 17 and 18** (multi-goal) and their triggers: Proposed; the founders confirm.
 8. **Growth build week:** about 1 week and ₹3 lakh, assumed to fit in the 20% contingency; the named team's estimate (G0 condition 5) must include it.
 9. **Ready-to-grow unlock rule:** Proposed (product founder and G-L1). It unlocks when the latest verified AB (AB at the last accepted cutoff) covers 1 month of the Emergency jar's essential costs, never on the unverified jar split.
 10. **Later roadmap, not decided:** fee-only, SEBI-registered investment advice after the pilot. **Proposed (not yet decided)** and exploratory only; it would need its own registration, regulatory gate and a founder decision, and the covenant (no commissions) would still apply.
+11. **AA balances for verification (not decided):** if an AA partner can be contracted by G-V, verified AA balances could replace statement uploads for consenting pilot users, which would remove most of the forgery risk. The founders decide at G-V; counsel and the statistician must agree. Only regulated financial-information users can receive AA data **[assumption — verify]**.
+12. **Phase 4 scope, budget and a licence of our own** (for example SEBI investment-adviser registration): not decided; see [09-vision-and-platform.md](09-vision-and-platform.md).

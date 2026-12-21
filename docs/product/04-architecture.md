@@ -2,9 +2,9 @@
 
 Purpose: describe how Finance 101 (working name), a goal-based savings builder that helps employees save for every goal, then learn to grow it, with their employer adding to their savings, is built: its structure, modules, data, interfaces, jobs, environments and the decisions behind them.
 
-Source: plan v3 multi-goal and growing-money amendments (2026-12-21), §2c "Growing money" row, §4 (architecture outline), §2a (money flow, routes and states), §2b (verification and reward basis), §2d (procurement pack: data-flow map, audit log, backups), §3 (MVP spec), §1 (Phase 1 work breakdown); exploration summary §6 and §8.
+Source: plan v3 multi-goal, growing-money and all-in-one vision amendments (2026-12-21), §2c "Growing money", "Investment display" and "Wellness score" rows, §4 (architecture outline), §2a (money flow, routes and states), §2b (verification and reward basis), §2d (procurement pack: data-flow map, audit log, backups), §3 (MVP spec), §1 (Phase 1 work breakdown); exploration summary §6 and §8.
 
-Related documents: [01-product-overview.md](01-product-overview.md), [02-features.md](02-features.md), [03-user-journeys.md](03-user-journeys.md), [05-security-privacy.md](05-security-privacy.md), [06-money-flow-and-ledger.md](06-money-flow-and-ledger.md), [07-pilot-and-analytics.md](07-pilot-and-analytics.md), [08-delivery-roadmap.md](08-delivery-roadmap.md).
+Related documents: [01-product-overview.md](01-product-overview.md), [02-features.md](02-features.md), [03-user-journeys.md](03-user-journeys.md), [05-security-privacy.md](05-security-privacy.md), [06-money-flow-and-ledger.md](06-money-flow-and-ledger.md), [07-pilot-and-analytics.md](07-pilot-and-analytics.md), [08-delivery-roadmap.md](08-delivery-roadmap.md), [09-vision-and-platform.md](09-vision-and-platform.md).
 
 **How to read this document.** Plan v3 §4 is an outline. It fixes the shape (a cross-platform app, a modular monolith, managed PostgreSQL, encrypted object storage, a separate research schema, write-once audit storage, a server-rendered employer portal, managed containers in an Indian cloud region) and the security baseline. Everything more detailed than that, such as entity fields, endpoint paths, job schedules and service names, is marked **Proposed (not yet decided)**. The named Phase 1 team will confirm or replace those proposals in its person-loaded estimate (plan v3 §1, G0 condition 5). No vendor or cloud provider has been chosen.
 
@@ -322,6 +322,7 @@ All of this module is **Proposed (not yet decided)** in its detail; the rules co
 - **Goal reached.** When the user marks a goal as reached (for example after buying the phone), the app celebrates it. This is user-declared, never questioned, and never claws back a match. The balance drop is a withdrawal like any other: it never lowers H within the programme year.
 - **Privacy.** Goal names are free text written by the user and are personal data. They are kept out of analytics, never sent to the employer, never sent to any model, never shown on the lock screen, and deleted with the account. Analytics events carry the goal type only (`goal_created`, `goal_reached`, `goal_archived`), with no names and no amounts. Employer reports may show counts of goals reached only as suppressed totals under the fixed schema (§4.7).
 - **Research.** The primary outcome stays total AB growth in the nominated account (plan v3 §2f). Goal-level data is exploratory only.
+- **Goal timelines and on-track view (MVP; plan v3 §3 item 2, vision amendment).** Each goal may have a target date. The app shows "on track", "behind" or "ahead", worked out from the user's own recent saving: the amount still needed (target minus the goal's declared allocation) against the user's recent saving rate projected to the target date. This is arithmetic on the user's own inputs (green in the §2c matrix). It shows in the app only, never as an alert or notification, and never feeds the award engine. The exact window for "recent saving" (for example the change in verified AB over the last accepted cutoffs, or the user's plan amount when there is too little history) is Proposed (not yet decided).
 
 ### 4.10 Growth
 
@@ -914,7 +915,60 @@ Logs and metrics use pseudonymous IDs and never contain amounts (plan v3 §4). C
 
 ---
 
-## 13. Architecture decision records
+## 13. Phase 4 architecture direction (Proposed)
+
+Finance 101's long-term vision is an all-in-one personal-finance app. Savings is the wedge: Phases 0–3 are unchanged, and the platform is **Phase 4**, built only after Phase 3 says Go (plan v3 all-in-one vision amendment). Phase 4 has no fixed scope or budget. Everything in this section is **Proposed (not yet decided)**. The full product picture is in [09-vision-and-platform.md](09-vision-and-platform.md).
+
+**Data source.** Account Aggregator (AA) data through a regulated partner acting as, or for, a financial-information user (FIU), with the user's consent. Only regulated FIUs can receive AA data **[assumption — verify]**. No SMS reading and no screen scraping. A licence of our own is a later option, not decided.
+
+**New modules (inside the same modular monolith unless load says otherwise):**
+- **Aggregation:** manages AA consents, fetches, linked accounts and balances; stores consent artefacts and fetch logs.
+- **Expenses:** categorises transactions with deterministic rules; no free-form AI and no transaction data sent to any model.
+- **Investments view:** a read-only display of the user's own holdings with factual labels; never names, ranks or recommends a holding, fund or platform (§2c "Investment display" row).
+- **Wellness score:** a transparent 0–100 score from a published formula (months of emergency cover, savings rate, debt-to-income, goal progress, protection basics); generic ways to raise it; never presented as a credit score; no product recommendations (§2c "Wellness score" row).
+- **Goals (extended):** on-track plans across all linked accounts.
+
+**Data stores.** A separate encrypted aggregated-data store in India for linked accounts, balances, transactions and holdings, with its own keys; a consent store for AA consent records; and a derived-metrics store for categories and score inputs. None of these is visible to any employer role, to analytics or to any model.
+
+```mermaid
+flowchart LR
+    USER["User consent in app"]
+    PARTNER["Regulated AA partner (FIU)"]
+    FIP["Banks and other financial information providers"]
+    subgraph P4["Finance 101 Phase 4 modules, India region"]
+        AGG["Aggregation"]
+        EXP["Expenses (rules-based categories)"]
+        INV["Investments view (read-only)"]
+        WEL["Wellness score (published formula)"]
+        GOLX["Goals on-track across accounts"]
+    end
+    subgraph STORES["Phase 4 data stores, India region"]
+        AGGDB[("Aggregated data store, own keys")]
+        CONS[("AA consent records")]
+        MET[("Derived metrics")]
+    end
+    WALL["Employer roles, analytics and models: no access"]
+
+    USER -->|"consent"| PARTNER
+    FIP -->|"financial information"| PARTNER
+    PARTNER -->|"consented data"| AGG
+    AGG --> AGGDB
+    AGG --> CONS
+    AGGDB --> EXP
+    AGGDB --> INV
+    EXP --> MET
+    MET --> WEL
+    MET --> GOLX
+    AGGDB -.->|"blocked"| WALL
+```
+
+**Early option, not decided: AA for verification.** If an AA partner can be contracted by G-V, verified AA balances could replace statement uploads for consenting pilot users. The founders decide at G-V, with counsel and the statistician. The evidence module would then accept an AA balance as an evidence source alongside statements.
+
+**Phase 4 gates** (plan v3): an AA partner contract and regulatory opinion; a DPIA for aggregated data; a security uplift (re-run VAPT, review encryption scope); consumer-tier pricing; G-L1 sign-off on the investment display and wellness score. Security and privacy detail is in [05-security-privacy.md](05-security-privacy.md) §12a.
+
+---
+
+## 14. Architecture decision records
 
 Short ADRs. "Status: Accepted" means plan v3 decides it; "Proposed" means this document suggests it.
 
@@ -938,10 +992,11 @@ Short ADRs. "Status: Accepted" means plan v3 decides it; "Proposed" means this d
 | ADR-16 | Eligibility by signed per-person token or minimal employer file; legal name from that record | Proposed; G-L3 and contract decide | No full staff list; a self-entered name never passes the name match |
 | ADR-17 | Goals are user-declared labels over one nominated account; the award engine reads account-level AB and H only, with H reset each programme year | Accepted rule (plan v3 multi-goal amendment, §2b); model Proposed | One statement a month still covers everything; allocation can't be gamed for money because it never affects awards |
 | ADR-18 | Growth calculators run on the device only, and growth features contain no external links | Accepted rule (plan v3 growing-money amendment, §2c); implementation Proposed | Calculator inputs and rates never reach us, so there is nothing to leak or analyse. No links, referrals or platform names anywhere, which keeps the hand-off conflict-free under the covenant and inside the §2c "Growing money" row |
+| ADR-19 | MVP modules must not block Phase 4 aggregation | Proposed | The account model keeps a nominated account as one role of a general linked-account record, so a participant can later hold several linked accounts without a schema rewrite; evidence keeps a pluggable source type (statement now, AA balance later); goals reference accounts by ID rather than assuming one; the award engine keeps reading only the nominated account's AB and H, so aggregated accounts can never change awards |
 
 ---
 
-## 14. Open decisions
+## 15. Open decisions
 
 - **Account-change payout policy** (05 §7.1): Proposed, pending G-L2 and G-L3.
 - **Eligibility mechanism, legal-name source and beneficiary disclosure** (§4.1, §4.2): Proposed; G-L3 and the contract decide.
@@ -954,5 +1009,7 @@ Short ADRs. "Status: Accepted" means plan v3 decides it; "Proposed" means this d
 - **Quiet-hour times, NFR targets, job scheduler choice, cloud provider:** not decided.
 - **Goals (Proposed):** the Goal and GoalAllocation fields, whether allocations may exceed the balance (shown as over-allocated) or are capped at it, whether an Emergency jar can be deleted or only archived, and the limit on the number of goals.
 - **Growth (Proposed):** the unlock rule (AB at the last accepted cutoff covering 1 month of the Emergency jar's essential costs; the product founder and G-L1 decide), whether the unlock can be lost if a later accepted AB drops below that, and when after T_3 the hold-back clears (the next day or after the data lock). G-L1 must confirm the growth content stays outside SEBI's investment-adviser and research-analyst rules **[assumption — verify]**; the statistician confirms the hold-back at G-S.
+- **Goal on-track window (Proposed):** what "recent saving" means for the on-track view and what it shows with too little history.
+- **Phase 4 (Proposed, no fixed scope or budget):** AA partner and FIU route **[assumption — verify]**; whether aggregated data lives in a separate database; categorisation rules; wellness-score formula and weights (G-L1); whether to use AA for pilot verification (founders at G-V, with counsel and the statistician). See [09-vision-and-platform.md](09-vision-and-platform.md).
 - **Programme-year boundary:** how "the last accepted cutoff of the previous year" is determined when a renewal is late or the payroll calendar changes, and what happens if the participant had no accepted cutoff late in that year.
 - **Expected net figure:** how payroll supplies an authoritative calculation (plan v3 §2a) is not defined.

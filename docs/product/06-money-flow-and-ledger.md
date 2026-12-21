@@ -173,6 +173,10 @@ The new year's first cutoff is then scored as normal against that reset H, so gr
 
 **One account, all goals.** The participant keeps one nominated account and splits its balance across goal jars in the app (an Emergency jar by default, plus any cash savings goals they name). The split is declared by the user and never verified. **The match is paid on total account growth above H, for all goals together, with the same ₹500 cap per cycle. It is never split by goal.** The employer funds saving, not specific purchases. Everything in this document (AB, H, evidence, files) works at account level; goals never appear in payroll files, status files or the ledger. See [02-features.md](02-features.md) for goal jars.
 
+**Phase 4 aggregation doesn't touch the match (all-in-one vision amendment).** From Phase 4, which is built only after a Phase 3 Go, the app may show balances, expenses and read-only investments from other accounts through a regulated Account Aggregator (AA) partner (Proposed; see [09-vision-and-platform.md](09-vision-and-platform.md)). That data is **display only**. It never changes the match rule: the match still uses the nominated account's AB, H and the rules in this section.
+
+**Undecided option: AA balances for verification.** If an AA partner can be contracted by G-V, verified AA balances could replace statement uploads for consenting pilot users. The founders decide at G-V, and counsel and the statistician must agree. If it is adopted, only the **evidence source** changes, from an uploaded bank-generated statement to an AA-verified balance of the nominated account. The H rule, the formulas and every worked example stay the same.
+
 **Award types.** The commercial package is match-only. The pilot has three award types, each its own liability:
 - **match**: arms B and C, cap ₹500 a cycle;
 - **starter**: arm C only, ₹500 in the first payroll after enrolment;
@@ -614,3 +618,4 @@ All amounts are secured under the mechanism.
 8. **Whether any route needs RBI authorisation, and the funding mechanism**: G-L1 **[assumption — verify]**.
 9. **Annual reset when year 1's last cutoff has no accepted evidence:** the rule uses the last *accepted* cutoff, which may be earlier in the year. Whether that is intended, or a fresh baseline statement is required at renewal, is open; the founders decide.
 10. **What "programme year" means per employer** (renewal date versus each participant's enrolment anniversary): to be fixed in the order form.
+11. **AA balances instead of statements for verification:** founders decide at G-V, with counsel and the statistician. If adopted, the evidence source and its controls (§5) change; the award rule doesn't. Only regulated financial-information users can receive AA data **[assumption — verify]**.

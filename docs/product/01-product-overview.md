@@ -2,13 +2,15 @@
 
 Purpose: explain what Finance 101 (working name) is, who it serves, how it makes money, how rewards work, and what it will never do.
 
-Source: plan v3 multi-goal amendment (2026-12-21), §0.1, §1 (Phase 0–3), §2a, §2b, §2c, §2e, §2f, §3, §6; exploration summary §1, §3, §4, §5, §7, §8 (§8 overrides earlier sections; plan v3 wins on any conflict).
+Source: plan v3 multi-goal, growing-money and all-in-one vision amendments (2026-12-21), §0.1, §1 (Phase 0–3), §2a, §2b, §2c, §2e, §2f, §3, §6; exploration summary §1, §3, §4, §5, §7, §8 (§8 overrides earlier sections; plan v3 wins on any conflict).
 
 ---
 
 ## 1. Vision and problem
 
-**Vision.** "Save for every goal, then learn to grow it, with your employer adding to your savings." Every young salaried worker in India saves for the things that matter to them (a safety buffer, a phone, fees, travel, a festival, a wedding) in their own bank account, one payday at a time. Once their buffer is in place, they learn how to grow their money and choose a regulated platform themselves, from a coach with nothing to sell. The emergency buffer is the sensible first goal, not the only one (plan v3, multi-goal and growing-money amendments, 2026-12-21).
+**Vision.** Finance 101 becomes each user's **all-in-one personal-finance app**: every bank balance in one place, expenses, their own investments shown read-only, a transparent wellness score with ways to raise it, goals with timelines and an on-track view, and plain-language guidance so they don't have to piece it together from the internet. All of it comes with nothing to sell (plan v3 all-in-one vision amendment, 2026-12-21).
+
+**The wedge.** We get there one step at a time. The first product is the savings wedge: "Save for every goal, then learn to grow it, with your employer adding to your savings." Young salaried workers save for the things that matter to them (a safety buffer, a phone, fees, travel, a festival, a wedding) in their own bank account, one payday at a time, with goal timelines that show whether they're on track. Once their buffer is in place, they learn how to grow their money and choose a regulated platform themselves. The emergency buffer is the sensible first goal, not the only one. The all-in-one platform is **Phase 4**, built only after Phase 3 says Go (§7a; plan v3 multi-goal, growing-money and all-in-one vision amendments).
 
 **The problem.** People in their first job are paid once a month, and the money is gone before the month ends. UPI makes small spending effortless. Many also send money home. So two things go wrong:
 - **Planned costs become debt.** A new phone, a course fee, a trip home for a festival or a family wedding gets paid with a credit card, a buy-now-pay-later plan or an instant loan, because nothing was put aside.
@@ -33,7 +35,7 @@ Finance 101 is one app with two ways in (exploration summary §7). Round 2 set t
 
 1. **Employer-first.** Three P-Bank efficacy employers plus a reserve fourth supply the first users. All must be signed (the reserve signed or with a dated decision) before any build starts (G0, plan v3 §1).
 2. **Consumer app invite-only.** The consumer side stays invite-only and cheap to run until employer revenue, retention and cost to serve are known. Public consumer sign-up is out of the MVP (plan v3 §3).
-3. **Paid consumer tier as a fallback only**, under the revenue covenant (service fees only). Plan v3 tests it only if the match model stops and retention supports it (plan v3 §1, Phase 3).
+3. **Paid consumer tier**, under the revenue covenant (service fees only). It has two possible routes. It is a fallback if the match model stops and retention supports it (plan v3 §1, Phase 3). It is also an optional consumer subscription for the all-in-one platform in Phase 4 (plan v3, all-in-one vision amendment; see [09-vision-and-platform.md](09-vision-and-platform.md)).
 
 Invitees who do not qualify get a polite decline and can join a waiting list for a later consumer launch. They do not get a free app in the MVP (plan v3 §2f, §6). Leavers are different: someone who leaves their employer keeps their account free; only the match stops, and the employer link is removed 90 days later (plan v3 §2a).
 
@@ -107,6 +109,13 @@ mindmap
       Match["Employer match on total growth"]
       Lessons["Short reviewed lessons"]
       Grow["Learn to grow, then choose a platform yourself"]
+      Timeline["Goal timelines with an on-track view"]
+    Future["Where this is going, Phase 4 after Go"]
+      AllBal["All bank balances in one place via a regulated AA partner"]
+      Spend["Expenses from categorised transactions"]
+      Invest["Own investments, read-only"]
+      Score["Transparent wellness score, 0 to 100"]
+      Guide["Plain-language guidance"]
     Trust["Why they trust it"]
       Own["Money stays in their own account"]
       Wall["HR sees totals, payroll sees only what it pays"]
@@ -114,7 +123,7 @@ mindmap
       Script["Scripted coach, no free-form AI"]
     Money["How we earn"]
       Fee["Transparent employer service fee"]
-      Fallback["Paid consumer tier as a fallback only"]
+      Fallback["Optional consumer subscription, fallback or Phase 4"]
     Not["What we avoid"]
       NoChance["No chance-based rewards"]
       NoGuilt["No guilt or loss alerts"]
@@ -154,7 +163,7 @@ Everything below follows from it. Brand-funded vouchers and adviser referrals ar
 | Service fee (annual contract) | Employer | Us | Yes |
 | Pilot fee | Employer | Us | Yes |
 | Match, starter, participation payments, tax and on-cost | Employer | Straight to the participant's nominated account under P-Bank, or through payroll | **No.** It never passes through our accounts (plan v3 §2e) |
-| Paid consumer tier (fallback only) | Consumer | Us | Yes, if ever launched |
+| Paid consumer tier (fallback, or optional Phase 4 subscription) | Consumer | Us | Yes, if launched |
 
 Before enrolment, every employer obligation to participants must be secured by a mechanism that regulatory and tax counsel approve, without the money passing through the company (plan v3 §2e). The company never pays participant amounts from its own funds. See [06-money-flow-and-ledger.md](06-money-flow-and-ledger.md).
 
@@ -228,7 +237,7 @@ Arm C tests the regressive-match concern raised in round 2: lower earners may be
 ### 5.4 Non-cash progress
 
 - **Emergency jar milestones** at 1 month and 3 months of the user's essential costs. The coach suggests a 1-month buffer before other goals, but never blocks them.
-- **Goal progress and "goal reached".** Each jar shows progress towards its target and optional date, from the user's own allocation. When a user marks a goal as reached after spending its money, the app celebrates it as a completed goal. This is user-declared, never questioned, and never claws back a match.
+- **Goal progress, timelines and "goal reached".** Each jar shows progress towards its target, from the user's own allocation. A goal with a target date shows "on track", "behind" or "ahead", worked out from the user's own recent saving. It shows in the app only, never as an alert (plan v3 §3 item 2, vision amendment). When a user marks a goal as reached after spending its money, the app celebrates it as a completed goal. This is user-declared, never questioned, and never claws back a match.
 - **A monthly payday streak** with one flex month every six months and no loss alerts (plan v3 §3). Plan v3 changes the exploration's weekly streak to monthly, to match monthly payroll. Proposed (not yet decided; product founder decides before build): this is a self-reported *habit streak* in the app, updated on the "Done" tap. It is separate from the *verified contribution* metric in §6, which uses accepted evidence only.
 - A withdrawal gets "This is what it's for".
 
@@ -305,7 +314,7 @@ We do not track "non-emergency" withdrawals, because that would mean asking why 
 These are product commitments, drawn from plan v3 and the exploration summary. Several are also legal positions that counsel must confirm at the opinion gates.
 
 1. **Never hold user money.** Employer money never enters our accounts. We never see a bank or UPI PIN or OTP (plan v3 §2a).
-2. **Never earn from what users buy or borrow.** No lending, investment, insurance, adviser-referral or spending-linked commission. Never sell user data or attention (the covenant, plan v3 step 0.1).
+2. **Never earn from what users buy or borrow.** No lending, investment, insurance, adviser-referral or spending-linked commission. Never sell user data or attention, and no ads (the covenant, plan v3 step 0.1, unchanged by the all-in-one vision). Never read SMS or scrape screens: aggregated data, from Phase 4, comes only through a regulated AA partner with the user's consent (plan v3 vision amendment).
 3. **Never give investment advice.** No product picks, no naming or ranking a bank, fund, platform or scheme, no recommended allocation, no risk profiling, no return promises, and no investment, insurance or loan goals: goals are cash savings goals only (plan v3 §2c Goal types and Growing money rows). Growth help is teaching and tools only: we never link, refer or place a product, and never track investments held elsewhere (plan v3 growing-money amendment). Off-script questions get a fixed reply pointing to a SEBI-registered adviser, with no referral (plan v3 §2c).
 4. **Never run free-form AI in the MVP.** No free text reaches any model (plan v3 §2c).
 5. **Never use chance.** No lotteries, spins, prize draws or variable prizes (exploration summary §4; plan v3 §2c).
@@ -317,6 +326,19 @@ These are product commitments, drawn from plan v3 and the exploration summary. S
 11. **Never let an earned award lapse by default.** An award may lapse only if tax and employment counsel explicitly permit it for that award type, and only after the alternate-account and final-settlement routes are exhausted (plan v3 §2a).
 12. **Never stop the pilot early because the match appears to be working** (plan v3 §2f).
 
+## 7a. Where this is going
+
+The savings wedge is how we earn trust, data and revenue first. The destination is the all-in-one app. Everything in this section is **Proposed** for Phase 4; the full picture is in [09-vision-and-platform.md](09-vision-and-platform.md).
+
+- **When:** Phase 4, built only after Phase 3 says Go. Phases 0–3 are unchanged. Phase 4 has no fixed scope or budget yet.
+- **What it adds:** aggregated bank balances; expense tracking from categorised transactions; a read-only view of the user's own investments; a transparent wellness score from 0 to 100; goal timelines and on-track plans across all of the user's accounts. Goal timelines on the nominated account already ship in the MVP.
+- **Data:** the Account Aggregator (AA) network through a regulated partner, with the user's consent. Only regulated financial-information users can receive AA data **[assumption — verify]**. No SMS reading and no screen scraping. A licence of our own is a later option, not decided.
+- **Wellness score:** a published formula; inputs are months of emergency cover, savings rate, debt-to-income, goal progress and protection basics; generic ways to raise it. Never called or presented as a credit score, and never tied to a product recommendation.
+- **Investments:** shown read-only. Naming, ranking or recommending a holding stays red; G-L1 must confirm this before Phase 4 **[assumption — verify]**.
+- **Money:** the covenant is unchanged. Employer fees plus, from Phase 4, an optional consumer subscription. No data sales, commissions or ads.
+- **Gates:** an AA partner contract and regulatory opinion; a DPIA for aggregated data; a security uplift (re-run the VAPT and review encryption scope); consumer-tier pricing; G-L1 sign-off on the investment display and the wellness score. Risk 16 in plan v3: aggregation multiplies privacy and breach impact; if a gate fails, we stay on the wedge product.
+- **Early option, not decided:** if an AA partner can be contracted by G-V, verified AA balances could replace statement uploads for consenting pilot users. The founders decide at G-V, with counsel and the statistician.
+
 ## 8. Where to read next
 
 - Feature specs and acceptance criteria: [02-features.md](02-features.md)
@@ -326,6 +348,7 @@ These are product commitments, drawn from plan v3 and the exploration summary. S
 - Payout routes, award states and reconciliation: [06-money-flow-and-ledger.md](06-money-flow-and-ledger.md)
 - Pilot design, outcomes and decision rule: [07-pilot-and-analytics.md](07-pilot-and-analytics.md)
 - Phases, gates and timeline: [08-delivery-roadmap.md](08-delivery-roadmap.md)
+- The all-in-one vision and Phase 4 platform: [09-vision-and-platform.md](09-vision-and-platform.md)
 
 ## Open decisions
 
@@ -340,4 +363,8 @@ These are product commitments, drawn from plan v3 and the exploration summary. S
 - **Growth content boundary:** G-L1 confirms the lessons, calculators and hand-off stay outside SEBI's adviser and research-analyst rules **[assumption — verify]**; amber items (labelled example rates, amount suggestions) need its approval (§5a).
 - **Ready-to-grow hold-back in the pilot:** the statistician confirms it at G-S, and the registration discloses it (§5a).
 - **Fee-only advice after the pilot:** Proposed only, not decided; see the roadmap in [02-features.md](02-features.md).
+- **Phase 4 scope, budget and gates:** Proposed; no fixed scope or budget; decided after Phase 3 Go (§7a, [09-vision-and-platform.md](09-vision-and-platform.md)).
+- **AA for pilot verification:** an early option; founders decide at G-V with counsel and the statistician (§7a).
+- **Own licence (for example SEBI investment-adviser registration):** a later option, not decided (§7a).
+- **Wellness score formula and the investment display:** G-L1 sign-off before Phase 4 (§7a).
 - **Unverified market and regulatory claims** tagged **[assumption — verify]** must be checked before use in a pitch (§1, §3.2).

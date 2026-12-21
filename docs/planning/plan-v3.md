@@ -21,6 +21,30 @@ The research outcome (§2f) is unchanged: it measures total adjusted-balance gro
 5. **Regulatory gate.** G-L1 must confirm the growth content, calculators and hand-off stay outside SEBI's investment-adviser and research-analyst rules, and comply with any rules on associating with unregistered entities **[assumption — verify]**. The new "Growing money" row in the §2c matrix sets the boundary.
 6. **Build.** This adds about 1 build week, mainly the calculators and the ready-to-grow flow, plus counsel review of the growth lessons. That is about ₹3 lakh, covered by the 20% contingency. The named team's Phase 1 estimate must include it (G0 condition 5).
 
+**Amendment 2026-12-21 (all-in-one vision).** The founder's long-term vision: Finance 101 becomes each user's all-in-one personal-finance app. It will bring together:
+- every bank balance in one place;
+- expenses;
+- investments, shown read-only;
+- a future stability (wellness) rating with ways to raise it;
+- goals with timelines and an on-track view;
+- plain-language guidance, so users don't have to piece it together from the internet.
+
+Decisions:
+1. **Savings is the wedge.** Phases 0–3 are unchanged: an employer-first launch with goals, the match and the growth help, all tested by the pilot. The all-in-one platform is **Phase 4**, built only after Phase 3 says Go.
+2. **Data comes through the Account Aggregator (AA) network via a regulated partner,** with the user's consent. Only regulated financial-information users can receive AA data **[assumption — verify]**. No SMS reading and no screen scraping. A licence of our own (for example SEBI investment-adviser registration) is a later option, not decided.
+3. **The future stability rating is a transparent wellness score from 0 to 100.** Its formula is published. Inputs: months of emergency cover, savings rate, debt-to-income, goal progress and protection basics. Ways to raise it are generic. It is never called or presented as a credit score, and it carries no product recommendations. Personalised investment actions stay red in the §2c matrix.
+4. **Investments are a read-only display of the user's own holdings** from AA data. Showing holdings isn't advice, but naming, ranking or recommending stays red. G-L1 must confirm this before Phase 4 **[assumption — verify]**.
+5. **Goal timelines and the on-track view come forward into the MVP.** Each goal may have a target date. The app shows "on track", "behind" or "ahead" from the user's own saving rate, in the app only, with no alerts (§3 item 2). This is arithmetic on the user's own inputs, so it is green.
+6. **Covenant unchanged.** No data sales, no commissions, no ads. The platform is paid for by employer fees and, from Phase 4, an optional consumer subscription (the paid tier from ES §8).
+7. **An early option, not decided: AA for verification.** If an AA partner can be contracted by G-V, verified AA balances could replace statement uploads for consenting pilot users. That would remove most of the forgery risk. Founders decide at G-V, and counsel and the statistician must agree.
+8. **Phase 4 gates.** Phase 4 needs all of these:
+   - an AA partner contract and regulatory opinion;
+   - a DPIA for aggregated data;
+   - a security uplift: re-run the VAPT and review encryption scope;
+   - pricing for the consumer tier;
+   - G-L1 sign-off on investment display and the wellness score.
+   Phase 4 has no fixed scope or budget in this plan.
+
 **Basis.** This plan revises plan v2 (v2 §n) after Sol's second review (R2 #n), following the orchestrator's binding triage (`prompts/revise-v3-head.md`). The orchestrator wrote it in-session on 2026-12-21 because the Kiro Planner was throttled. No new web checks were made. The six sources verified on 2026-12-19 are carried forward in §2g. Every other outside claim is tagged **[assumption — verify]** or listed in §2g with an owner and a recheck trigger. All money figures are modelling assumptions. The arithmetic was checked by script.
 
 **Status.** Planning is incomplete on purpose. Signed opinions, the evidence test and the VAPT report cannot exist before the work runs. Two kinds of gate stop us acting early:
@@ -365,7 +389,9 @@ Each opinion must be written, dated and route-specific. Before G-P, each one mus
 |---|---|---|---|
 | Fund target | Arithmetic on costs the user picks; "guides often suggest 3–6 months" | A target based on the user's situation | Any product link |
 | Goal types | Any user-named cash savings goal (phone, fees, travel, festival, wedding); "many people build a 1-month buffer first" | Suggesting an order across the user's own goals from their inputs | Investment, insurance or loan goals; any product or scheme named for a goal |
-| Growing money (growth amendment) | Factual lessons on inflation, interest, compounding, FDs, RDs, mutual funds and SIPs; calculators that use the rates the user enters; generic category explainers; "use a SEBI-registered platform or adviser of your choice" and how to check registration | Example return rates shown as labelled illustrations; suggesting how much to invest based on the user's own data | Naming or ranking any fund, bank, platform or scheme; recommending an allocation; links, referrals or commissions; tracking external investments |
+| Investment display (vision amendment) | From Phase 4 only: a read-only view of the user's own holdings from AA data, with factual labels | Summaries such as "x% of your investments are in equity" | Naming, ranking or recommending a holding, fund or platform; buy or sell suggestions |
+| Wellness score (vision amendment) | A published formula; generic ways to raise it (build cover, cut high-cost debt, fund goals) | Weighting the score from the user's own risk data | Calling it a credit score; any product recommendation tied to the score |
+| Growing money (growth amendment) | Factual lessons on inflation, interest, compounding, FDs, RDs, mutual funds and SIPs; calculators that use the rates the user enters; generic category explainers; "use a SEBI-registered platform or adviser of your choice" and how to check registration | Example return rates shown as labelled illustrations; suggesting how much to invest based on the user's own data | Naming or ranking any fund, bank, platform or scheme; recommending an allocation; links, referrals or commissions; tracking external investments before Phase 4 (see the Investment display row) |
 | Payday amount | The user's own amount, half of it, or skip | An amount the app proposes from salary | Splitting money across products |
 | Where to keep it | "A savings account in your name you can use any time" | A neutral explainer of account categories | Naming a bank, fund or scheme |
 | Lessons | Factual, reviewed and dated | Explaining the tax regimes | Tax-saving product picks or insurance |
@@ -707,7 +733,7 @@ Carried forward from v2 unchanged. The orchestrator verified these sources, acce
 
 **Employee app:**
 1. **Invite and sign-up:** an employer link and code; phone login with an auto-filled code; an 18+ check and a work-email check; the experience self-attestation; a layered notice; four separate consents (terms, sponsorship sharing, research, notifications). A "What your employer sees and never sees" screen comes before enrolment. Ineligible invitees get a polite decline and can join the consumer waiting list.
-2. **Goal jars:** an Emergency jar is created by default; the user can add other cash savings goals, each with a name, target amount and optional date, and no photo. The user allocates the nominated account's balance across jars (user-declared; unallocated money is shown as such). For the Emergency jar, essential costs come from presets and targets for 1 and 3 months are worked out on the device. The coach suggests a 1-month buffer before other goals but never blocks them. Marking a goal as reached after spending its money is celebrated and never affects matches already earned. The payday (P_k) is the employer's payroll date, fixed at onboarding; the user can't change it. The user picks their plan amount from presets and may choose a reminder day and time (amended 2026-12-21).
+2. **Goal jars:** an Emergency jar is created by default; the user can add other cash savings goals, each with a name, target amount and optional target date, and no photo. A goal with a date shows "on track", "behind" or "ahead" from the user's own recent saving, in the app only and never as an alert (vision amendment). The user allocates the nominated account's balance across jars (user-declared; unallocated money is shown as such). For the Emergency jar, essential costs come from presets and targets for 1 and 3 months are worked out on the device. The coach suggests a 1-month buffer before other goals but never blocks them. Marking a goal as reached after spending its money is celebrated and never affects matches already earned. The payday (P_k) is the employer's payroll date, fixed at onboarding; the user can't change it. The user picks their plan amount from presets and may choose a reminder day and time (amended 2026-12-21).
 3. **Nominate an account:** a savings account in the user's own name that is not the salary account, checked by name match and bound as in §2b.
 4. **Baseline statement check,** then randomisation, then the plan screen for the user's arm, then the first save as the last onboarding step (ES §1).
 5. **Payday nudge:**
@@ -790,6 +816,7 @@ Carried forward from v2 unchanged. The orchestrator verified these sources, acce
 | 13 | Ethics rejects the design late | L | H | Pre-review before G0 | Fix and re-review before enrolment |
 | 14 | Fixed cost ramps faster than employers arrive | M | H | Employer-count P&L; automate review before about 25 employers | Contribution below F(n) for 3 months after the first crossing |
 | 15 | Growth content read as advice, or users move their buffer into risky investments and blame us for losses | M | H | §2c Growing money row; buffer-first unlock; G-L1 review; neutral copy | Any red item found live: remove within 24 hours; review the copy |
+| 16 | Phase 4 aggregation multiplies privacy and breach impact, or the AA partner terms change | M | Critical | DPIA; security uplift; AA via a regulated partner only; covenant | Phase 4 gate fails: stay on the wedge product |
 
 ## 6. Founder decisions
 
@@ -812,6 +839,7 @@ Carried forward from v2 unchanged. The orchestrator verified these sources, acce
 | Participant-funding mechanism | New: G0 requires a counsel-approved mechanism securing every participant amount without the money passing through the company | New, approved 2026-12-21 | Commitments on paper weren't secured (R2 #3) |
 | Goals (multi-goal amendment) | One nominated account with many user-named goal jars; an Emergency jar by default with a 1-month-buffer suggestion; goal spending celebrated | New, approved 2026-12-21 | The product builds savings for every goal, not only an emergency fund |
 | Match scope | All goals, through total account growth above H, same ₹500 cap per cycle | New, approved 2026-12-21 | The employer funds saving, not purchases; allocation can't be verified per goal |
+| All-in-one vision | The destination is an all-in-one app (aggregated balances, expenses, read-only investments, wellness score, goal timelines). Savings is the wedge; the platform is Phase 4 after Go; data via a regulated AA partner; goal timelines with on-track view in the MVP | New, approved 2026-12-21 | The founder's long-term product vision |
 | Growing money | Teach (growth lessons), tools (calculators that use the user's own rates) and a ready-to-grow hand-off, all in the MVP; no advice, product names, links or commissions; covenant unchanged; hand-off prompts held back in the pilot until after T_3 | New, approved 2026-12-21 | Users should grow their money, not only hold it, without conflicts |
 | High-water reset | At each programme-year renewal, H resets to the adjusted balance at the previous year's last accepted cutoff | New, approved 2026-12-21 | Otherwise spending one goal blocks matches on the next |
 | Ineligible invitees | New: a polite decline and a consumer waiting list; no free app in the MVP | New, approved 2026-12-21 | The free app was unscoped and uncosted (R2 #11) |

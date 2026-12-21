@@ -1,6 +1,6 @@
 {
   "task": {
-    "title": "Finance 101: multi-goal reframe of product docs",
+    "title": "Finance 101: all-in-one vision",
     "slug": "finance-101",
     "branch": null,
     "base": null
@@ -68,7 +68,7 @@
   "agents": {
     "orchestrator": {
       "status": "done",
-      "current": "Multi-goal reframe committed",
+      "current": "Vision committed",
       "note": null
     },
     "exp-market": {
@@ -368,6 +368,11 @@
       "t": 1797801435.545197,
       "agent": "orchestrator",
       "msg": "Multi-goal reframe committed (23 diagrams parse)"
+    },
+    {
+      "t": 1797825624.182358,
+      "agent": "orchestrator",
+      "msg": "Growth + all-in-one vision committed (29 diagrams parse)"
     }
   ],
   "updated": 1797801353.5935118

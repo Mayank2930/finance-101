@@ -4,7 +4,7 @@
 
 **Source:** plan v3 "Amendment 2026-12-21 (multi-goal)", §3 (MVP spec), §2a (flow, timing, award states), §2b (evidence, high-water mark, binding), §2d (data map, payroll files, recovery design), §2f (eligibility, arms, windows, stopping rules). UX principles come from exploration-summary §1 and §8 and exploration-product §3. Plan v3 wins on any conflict.
 
-Related documents: [01-product-overview.md](01-product-overview.md), [02-features.md](02-features.md), [04-architecture.md](04-architecture.md), [05-security-privacy.md](05-security-privacy.md), [06-money-flow-and-ledger.md](06-money-flow-and-ledger.md), [07-pilot-and-analytics.md](07-pilot-and-analytics.md), [08-delivery-roadmap.md](08-delivery-roadmap.md).
+Related documents: [01-product-overview.md](01-product-overview.md), [02-features.md](02-features.md), [04-architecture.md](04-architecture.md), [05-security-privacy.md](05-security-privacy.md), [06-money-flow-and-ledger.md](06-money-flow-and-ledger.md), [07-pilot-and-analytics.md](07-pilot-and-analytics.md), [08-delivery-roadmap.md](08-delivery-roadmap.md), [09-vision-and-platform.md](09-vision-and-platform.md).
 
 ## Ground rules for every journey
 
@@ -208,7 +208,8 @@ These journeys apply in every arm. Goals change what the employee sees and plans
 
 ### G1. Creating, editing and allocating goals
 
-1. **Goals screen → Add goal.** The employee names a cash savings goal (a phone, fees, travel, a festival, a wedding), sets a target amount and, optionally, a date. No photo.
+1. **Goals screen → Add goal.** The employee names a cash savings goal (a phone, fees, travel, a festival, a wedding), sets a target amount and, optionally, a target date. No photo.
+   - **Timeline status.** A goal with a target date shows "on track", "behind" or "ahead", worked out on the device from the user's own recent saving into that goal and its target. It appears in the app only, never as an alert or notification, and never with a nudge to save more. This is arithmetic on the user's own inputs, so it is green in the matrix. *Proposed (not yet decided; product founder):* "recent saving" means the average declared allocation to the goal over the last 3 cycles; with fewer than 2 cycles of history the goal shows "not enough data yet".
 2. **Coach suggestion.** If the Emergency jar is below a 1-month buffer, the coach says once, for example: "Many people build a 1-month buffer first. Want to keep some going there too?" [Yes, split it] [Not now]. It never blocks the new goal.
 3. **Edit.** Name, target and date can change at any time. Archiving a goal returns its allocation to "unallocated".
 4. **Allocate.** The employee moves amounts between goals on a simple split screen. Anything left over shows as "unallocated". *Proposed (not yet decided; product founder):* the split can't exceed the last verified balance plus self-reported saves since then.
@@ -263,6 +264,7 @@ Without the reset, this employee would earn nothing until their balance passed �
 ### G4. What the progress screen shows
 
 - Each goal's declared amount against its target, the "unallocated" amount, and the verified account total from the last accepted statement.
+- For goals with a target date, the status "on track", "behind" or "ahead", with the date and the monthly amount the user's own arithmetic says is needed. In the app only; never pushed as an alert. "Behind" is stated neutrally, with options to change the date or amount, and no loss or guilt language.
 - For the Emergency jar, milestones at 1 and 3 months of essential costs.
 - For arms B and C, one line on where the match starts again: "Matching starts again above ₹X" (the current H), and the date of the next programme-year reset if one applies.
 
@@ -523,6 +525,20 @@ More than 2% of award lines wrong in a cycle triggers a pause (stopping rule). S
 
 ---
 
+## Coming in Phase 4 (Proposed)
+
+Finance 101's long-term vision is each user's all-in-one personal-finance app. Savings is the wedge: Phases 0–3 are unchanged, and the platform is Phase 4, built only after Phase 3 says Go. Phase 4 has no fixed scope or budget yet. It needs an Account Aggregator (AA) partner contract and a regulatory opinion, a DPIA for the aggregated data, a security uplift, consumer-tier pricing, and G-L1 sign-off on the investment display and the wellness score. Full detail is in [09-vision-and-platform.md](09-vision-and-platform.md). The journeys below are an outline only, all *Proposed (not yet decided)*.
+
+- **Connect bank accounts through AA consent.** The user grants consent in the AA flow, through a regulated partner; only regulated financial-information users can receive AA data **[assumption — verify]**. We never read SMS or scrape screens. The user can see and revoke each consent.
+- **View all balances.** Every connected account's balance in one place, alongside goals with timelines and on-track plans across all accounts.
+- **Review expenses.** Categorised transactions from AA data, which the user can recategorise. No spending nudges or guilt.
+- **View investments, read-only.** The user's own holdings from AA data. No naming, ranking or recommending of any holding (red in the matrix); G-L1 must confirm before Phase 4 **[assumption — verify]**.
+- **See the wellness score and how to raise it.** A transparent score from 0 to 100 with a published formula. Its inputs are months of emergency cover, savings rate, debt-to-income, goal progress and protection basics. Ways to raise it are generic, with no product recommendations, and it is never called or shown as a credit score.
+
+The covenant is unchanged: no data sales, no commissions, no ads. From Phase 4 an optional consumer subscription may sit alongside employer fees.
+
+---
+
 ## Screen inventory
 
 | Screen | Purpose | Arm differences |
@@ -535,7 +551,7 @@ More than 2% of award lines wrong in a cycle triggers a pause (stopping rule). S
 | Layered notice and four consents | Separate, versioned consents | None (randomisation explained in research consent) |
 | What your employer sees | Access statement (HR: totals only; payroll: award lines), before enrolment | None |
 | Your goals (onboarding) | Emergency jar by default (costs, 1- and 3-month targets), 1-month buffer suggestion, optional other goals, employer payday (read-only), plan amount, reminder preference | None |
-| Goals list and goal detail | Create, edit, archive goals; declared amount vs target; "unallocated" | None |
+| Goals list and goal detail | Create, edit, archive goals; declared amount vs target; optional target date with "on track", "behind" or "ahead" (in-app only, no alerts); "unallocated" | None |
 | Allocate split | Split a save or the balance across goals (user-declared) | None |
 | Goal reached | Celebrate a user-declared completed goal | B and C add "matches already earned are yours" |
 | Programme-year explainer | Where the match starts again and when H resets | B and C only |
@@ -575,6 +591,7 @@ More than 2% of award lines wrong in a cycle triggers a pause (stopping rule). S
 - **Habit streak.** *Proposed (not yet decided; product founder):* a monthly, self-reported habit streak updated on [Done], with one flex month every six months and no daily streaks. It is never shown as verified saving; the verified contribution metric lives in analytics only.
 - **Anti-phishing copy, word for word:** "Finance 101 asks for its own login code only inside the app. Our support never asks for it, and we never ask for a bank or UPI OTP, PIN or password." We never call. Repeated in Settings and on recovery and support screens.
 - **Withdrawals are never questioned or classified.** No metric or prompt asks why money was taken out.
+- **Goal timelines are quiet.** "On track", "behind" or "ahead" appear only inside the app, never as an alert or notification, and "behind" never carries loss or guilt language.
 - **Growth copy rules:** never "you should invest" or "best fund"; no return promises; "Past returns don't guarantee future returns" wherever returns appear; "Check the platform is SEBI-registered" on every hand-off; example rates are labelled "Illustration only, not a forecast"; never name, rank or link any fund, bank, platform or scheme, and never recommend an allocation.
 - **Teach, give tools, hand off.** "Save for every goal, then learn to grow it, with your employer adding to your savings." The help is conflict-free because we earn nothing from any platform.
 - **Gross, not net,** unless payroll supplies the net figure.
@@ -599,3 +616,6 @@ More than 2% of award lines wrong in a cycle triggers a pause (stopping rule). S
 13. **What counts as "1-month buffer exists"** for the ready-to-grow unlock (GR3): product founder.
 14. **Calculator inputs kept on the device only** (GR2): G-L3.
 15. **Ready-to-grow hold-back until after T_3** for research participants: statistician at G-S, disclosed in the registration.
+16. **How "on track" is worked out** (the saving window and the minimum history, G1): product founder.
+17. **AA balances instead of statement uploads** for consenting pilot users, an early option: founders at G-V, with counsel and the statistician. If adopted, the baseline and cycle statement steps in journeys 1 and 2 change.
+18. **Phase 4 scope and journeys:** after a Phase 3 Go, subject to the Phase 4 gates (see [09-vision-and-platform.md](09-vision-and-platform.md)).

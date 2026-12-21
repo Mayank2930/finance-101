@@ -243,6 +243,7 @@ Definitions below turn the exploration-summary metrics into measurable terms. Wh
 | Change in high-cost debt | Tracked separately, by survey only | Exploration §5 |
 | Goals reached per participant | Goals marked reached (user-declared, never verified or questioned) ÷ active participants, per period. Counts only, no amounts | Proposed (multi-goal amendment) |
 | Goal take-up | Share of participants with at least one goal beyond the default Emergency jar; share who reach a 1-month Emergency buffer before another goal | Proposed, exploratory |
+| Goals on track | Share of active dated goals shown as "on track" or "ahead" (versus "behind") at month end. The status is worked out on the user's own recent saving and shown in the app only, never as an alert. Counts only | Proposed (all-in-one vision amendment; MVP) |
 | Ready-to-grow reach | Share of eligible active participants (latest verified AB, at the last accepted cutoff, covers 1 month of the Emergency jar's essential costs, never judged on the unverified jar split; for research participants, only after T_3) who unlock the ready-to-grow path, and share who view its checklist. Counts only; we never learn whether or where anyone invests | Proposed (growing-money amendment) |
 | Growth learning | Growth lessons completed per active participant; calculator uses by type | Proposed, exploratory |
 | Lesson → action within 7 days | Share of lesson completions followed by a save or plan change within 7 days | Exploration §5 |
@@ -267,6 +268,8 @@ The exploration-era "early withdrawals that weren't emergencies" metric is **dro
 - **Eligibility events** carry only eligible or ineligible, with no reason detail (Proposed).
 - Pay band is not sent with product events (Proposed); pay-band analysis uses the research store.
 - No ad SDKs. Analytics data is personal data and follows the retention schedule.
+
+**Phase 4 data stays out.** From Phase 4 (after a Phase 3 Go; see [09-vision-and-platform.md](09-vision-and-platform.md)), aggregated balances, transactions, expense categories and investment holdings from Account Aggregator data **never enter product analytics**, not even as counts derived per person. Any Phase 4 analytics need their own DPIA and G-L3 decision (Proposed).
 
 **Data flows (Proposed; G-L3 decides; mirrored in [05-security-privacy.md](05-security-privacy.md)):**
 
@@ -303,6 +306,9 @@ The exploration-era "early withdrawals that weren't emergencies" metric is **dro
 | `goal_created` | User creates a goal jar (the default Emergency jar counts) | goal_type (emergency, custom). Never the name, target or date |
 | `goal_reached` | User marks a goal reached, for example after spending it on its purpose | goal_type |
 | `goal_archived` | User archives a goal without reaching it | goal_type |
+| `goal_timeline_set` | User adds, changes or removes a goal's target date | goal_type, action (added, changed, removed). Never the date or target |
+| `goal_status_changed` | A dated goal's on-track status changes in the app | goal_type, from_status, to_status (on_track, behind, ahead). Never dates or amounts |
+| `on_track_view_opened` | User opens a goal's on-track plan | goal_type |
 | `allocation_updated` | User changes how the balance is split across jars | jar_count. No amounts (Proposed) |
 | `growth_lesson_completed` | User finishes a growth lesson (inflation, compounding, FDs and RDs, mutual funds and SIPs, risk, checking SEBI registration) | lesson_id, language |
 | `calculator_used` | User runs an on-device calculator | calculator_type (inflation, compounding_sip, goal_need). Never inputs, rates or results; calculator inputs stay on the device (Proposed) |
@@ -358,3 +364,5 @@ If HR ever needs an individual enrolment list, that is a new decision for G-L3 a
 11. **Ready-to-grow hold-back** (§1.2): disclosed in the registration; the statistician confirms it at G-S. The growth KPIs and events (§2.2–2.3) are Proposed; G-L3 confirms that keeping calculator inputs on the device and recording type-only events is enough.
 12. **Ready-to-grow unlock rule:** Proposed; the product founder and G-L1 decide (latest verified AB covers 1 month of the Emergency jar's essential costs).
 13. **Growth content boundary:** G-L1 confirms that lessons, calculators and the hand-off stay outside SEBI's investment-adviser and research-analyst rules **[assumption — verify]**.
+14. **AA balances for verification (not decided):** if an AA partner is contracted by G-V, verified AA balances could replace statement uploads for consenting pilot users. The founders decide at G-V. The statistician must agree, and in particular must decide whether mixing AA-verified and statement-verified participants needs stratification or a sensitivity analysis, and whether it changes evidence-submission rates between arms (the differential-submission rule). Counsel must also agree. The primary outcome itself (AB growth) doesn't change.
+15. **Goal-timeline KPI and events** (§2.2–2.3): Proposed; G-L3 confirms.

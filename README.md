@@ -1,6 +1,6 @@
 # Finance 101 savings coach
 
-An India-first "Personal Finance 101" coach that helps people save for every goal, then learn to grow their money. Each user has one personal account. Employers sponsor their staff with a subscription and a fixed savings match paid into the employee's own bank account. We launch employer-first, and the consumer app stays invite-only at first.
+An India-first personal-finance app. The long-term aim is an all-in-one view of balances, expenses, investments, a wellness score and goals. It starts as an employer-sponsored coach that helps people save for every goal and then learn to grow their money. Each user has one personal account. Employers sponsor their staff with a subscription and a fixed savings match paid into the employee's own bank account. We launch employer-first, and the consumer app stays invite-only at first.
 
 ## Status
 

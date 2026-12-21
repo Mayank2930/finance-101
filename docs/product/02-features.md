@@ -2,7 +2,7 @@
 
 Purpose: define every MVP feature by surface, with its behaviour and testable acceptance criteria, plus the coaching limits, copy rules, scope boundaries and the deferred roadmap.
 
-Source: plan v3 multi-goal and growing-money amendments (2026-12-21), §3 (MVP spec, items 8, 8a, 8b), §2a (money flow and states), §2b (verification and reward basis), §2c (SEBI coaching matrix), §2d (privacy, payroll files, recovery), §2f (eligibility, arms, allocation); exploration summary §1, §2, §4, §8.
+Source: plan v3 multi-goal, growing-money and all-in-one vision amendments (2026-12-21), §3 (MVP spec, items 8, 8a, 8b), §2a (money flow and states), §2b (verification and reward basis), §2c (SEBI coaching matrix), §2d (privacy, payroll files, recovery), §2f (eligibility, arms, allocation); exploration summary §1, §2, §4, §8.
 
 ---
 
@@ -20,7 +20,7 @@ Source: plan v3 multi-goal and growing-money amendments (2026-12-21), §3 (MVP s
 flowchart TB
   subgraph App["Employee app"]
     E1["E1 Invite and sign-up"]
-    E2["E2 Goal jars: create, allocate, reach, archive"]
+    E2["E2 Goal jars: create, timeline, allocate, reach, archive"]
     E3["E3 Nominate an account"]
     E4["E4 Baseline check and arm reveal"]
     E5["E5 Payday nudge"]
@@ -125,6 +125,20 @@ Goal names are free text written by the user. They are personal data: kept out o
 4. No image upload control exists anywhere in the flow.
 5. Goal-type presets and copy offer only cash savings goals; no screen offers, names or links an investment, insurance or loan product for a goal.
 6. Goal names never appear in analytics events, push payloads, employer reports, support exports or any model input.
+
+#### E2e. Goal timeline and on-track view (MVP)
+
+**Behaviour** (plan v3 §3 item 2, all-in-one vision amendment). Each goal may have an optional target date. A goal with a date shows "on track", "behind" or "ahead", worked out from the user's own recent saving. This is arithmetic on the user's own inputs, so it is green in the matrix. It shows in the app only, never as an alert. The cross-account version of this view is Phase 4 (§9).
+
+Proposed (not yet decided; product founder decides before build): "recent saving" is the average positive ΔAB over the last 3 accepted cutoffs, or fewer if fewer exist; the goal's share is the user's own allocation pattern; "on track" means that pace reaches the remaining target by the date, with a small tolerance band for "ahead" and "behind".
+
+**Acceptance criteria:**
+1. A goal without a target date shows no status. A goal with one shows exactly one of "on track", "behind" or "ahead".
+2. The status is computed only from the user's own recent saving and their own target, date and allocation; it never uses salary, other users' data or an app-proposed amount.
+3. The status appears in the app only. No push, SMS, email, badge or lock-screen message is ever triggered by it, including when a goal moves to "behind".
+4. "Behind" copy is neutral and offers the user's own options (move the date, change the target, or keep going), with no guilt or urgency framing.
+5. The status never affects the match, H, award lines or the research outcome.
+6. Until the first accepted cutoff after the goal was created, the view shows "not enough saving yet to tell" instead of a status. Proposed (not yet decided).
 
 #### E2b. Allocate the balance
 
@@ -469,7 +483,9 @@ All coach scripts, lessons and support replies follow this draft matrix, which G
 | Payday amount | The user's own amount, half of it, or skip | An amount the app proposes from salary | Splitting money across products |
 | Where to keep it | "A savings account in your name you can use any time" | A neutral explainer of account categories | Naming a bank, fund or scheme |
 | Lessons | Factual, reviewed and dated | Explaining the tax regimes | Tax-saving product picks or insurance |
-| Growing money (growth amendment) | Factual lessons on inflation, interest, compounding, FDs, RDs, mutual funds and SIPs; calculators that use the rates the user enters; generic category explainers; "use a SEBI-registered platform or adviser of your choice" and how to check registration | Example return rates shown as labelled illustrations; suggesting how much to invest based on the user's own data | Naming or ranking any fund, bank, platform or scheme; recommending an allocation; links, referrals or commissions; tracking external investments |
+| Investment display (vision amendment) | From Phase 4 only: a read-only view of the user's own holdings from AA data, with factual labels | Summaries such as "x% of your investments are in equity" | Naming, ranking or recommending a holding, fund or platform; buy or sell suggestions |
+| Wellness score (vision amendment) | A published formula; generic ways to raise it (build cover, cut high-cost debt, fund goals) | Weighting the score from the user's own risk data | Calling it a credit score; any product recommendation tied to the score |
+| Growing money (growth amendment) | Factual lessons on inflation, interest, compounding, FDs, RDs, mutual funds and SIPs; calculators that use the rates the user enters; generic category explainers; "use a SEBI-registered platform or adviser of your choice" and how to check registration | Example return rates shown as labelled illustrations; suggesting how much to invest based on the user's own data | Naming or ranking any fund, bank, platform or scheme; recommending an allocation; links, referrals or commissions; tracking external investments before Phase 4 (see the Investment display row) |
 | Off-script questions | "We don't advise on investments, loans or insurance. A SEBI-registered adviser can. We don't refer you or earn fees" | Human support applying this matrix | Free-form AI or risk profiling |
 
 If a red item is found live, it is removed within 24 hours (plan v3 §5, risk 8).
@@ -523,12 +539,12 @@ Each item stays deferred until its gate or evidence exists. None of these is sch
 | Feature | Why deferred | Gate or evidence that would unlock it |
 |---|---|---|
 | Statement PDF parsing, then bank digital-signature checks | Manual review is cheaper to build first | Phase 3 Go; the plan's automation path, targeted before about 25 employers (plan v3 §2b, §2e). Signature checks only where banks provide them **[assumption — verify]** |
-| Account Aggregator data | Data goes only to regulated entities **[assumption — verify]** | A regulated partner contract and counsel sign-off (plan v3 §2g) |
+| AA balances for pilot verification (early option, not decided) | Data goes only to regulated entities **[assumption — verify]** | An AA partner contracted by G-V; founders decide at G-V with counsel and the statistician agreeing; consenting pilot users only (plan v3 vision amendment item 7) |
 | P-Provider payouts | Out of MVP | A Go result, an authorised provider, and G-L1 and G-L2 opinions on that route |
 | P-Slip operational pilots | Cannot separate employer money from the employee's | Only if G-R fails for P-Bank, priced as operational, with no efficacy claims (plan v3 §2a) |
 | Match carry-forward | Keeps employer cost predictable | Founder decision (plan v3 §2b) |
 | Public consumer sign-up and free tier | Cost and focus | Employer revenue, retention and cost to serve known (exploration summary §8) |
-| Paid consumer tier | Fallback | Match model stopped and retention supports it (plan v3 Phase 3) |
+| Paid consumer tier | Fallback, or an optional subscription from Phase 4 | Match model stopped and retention supports it (plan v3 Phase 3), or Phase 4 consumer-tier pricing (vision amendment) |
 | "Ask my employer" button | Needs a consumer base | Public consumer launch |
 | Status tiers (Shuru → Pakka → Surakshit → Azaad) | Out of MVP scope | Proposed (not yet decided): retention data from the pilot shows progress feedback matters |
 | Save More Tomorrow pledge, optional goal locks | Not in MVP; locks must never block emergency access | Proposed (not yet decided): counsel review and evidence from pilot behaviour |
@@ -539,6 +555,23 @@ Each item stays deferred until its gate or evidence exists. None of these is sch
 | Gig-worker payout autopilot | Needs a gig platform and bank partner | A platform sponsor signed the same way as an employer (exploration summary §7) |
 | Debt-to-buffer coaching | Sensitive data and advice risk | Counsel opinion on the advice boundary |
 | HR and payroll integrations; other markets | Manual is fine at pilot scale; India first | Repeatable demand after Go (exploration summary §7) |
+
+### 9.1 Phase 4: the all-in-one platform (Proposed)
+
+The destination is an all-in-one personal-finance app; savings is the wedge. Phase 4 is built only after Phase 3 says Go, and has no fixed scope or budget yet. The full picture is in [09-vision-and-platform.md](09-vision-and-platform.md). Data comes through the AA network via a regulated partner, with the user's consent; no SMS reading and no screen scraping (plan v3 all-in-one vision amendment).
+
+**Phase 4 gates, all required:** an AA partner contract and regulatory opinion; a DPIA for aggregated data; a security uplift (re-run the VAPT and review encryption scope); consumer-tier pricing; G-L1 sign-off on the investment display and the wellness score. If a gate fails, we stay on the wedge product (plan v3 risk 16).
+
+| Phase 4 capability | What it is | Extra gate or condition beyond the Phase 4 gates |
+|---|---|---|
+| Aggregated bank balances | Every bank balance in one place, from consented AA data | AA partner contract; only regulated financial-information users receive AA data **[assumption — verify]** |
+| Expense tracking | Categorised transactions from AA data | DPIA covers transaction data and third-party counterparty data |
+| Read-only investments | The user's own holdings, with factual labels; no naming, ranking or recommending (matrix: Investment display row) | G-L1 confirms display isn't advice **[assumption — verify]** |
+| Wellness score, 0 to 100 | Published formula; inputs: months of emergency cover, savings rate, debt-to-income, goal progress and protection basics; generic ways to raise it; never a credit score; no product recommendations (matrix: Wellness score row) | G-L1 sign-off on the formula and copy |
+| Cross-account goal timelines and on-track plans | Extends E2e from the nominated account to all consented accounts | AA data and DPIA |
+| Plain-language guidance | Scripted, reviewed explanations of the user's own picture, within the §6 matrix | Counsel review of the copy library |
+| Optional consumer subscription | Pays for the platform alongside employer fees; covenant unchanged, no data sales, commissions or ads | Consumer-tier pricing |
+| Own licence (for example SEBI investment-adviser registration) | A later option, not decided | Founder decision and counsel advice |
 
 **Permanently off the roadmap:** brand vouchers, adviser referrals, coins with cash value, prize-linked or chance-based rewards, and any commission revenue. Bringing any back would need an explicit founder decision and must fit the covenant (exploration summary §4, §8; plan v3 step 0.1).
 
@@ -562,6 +595,10 @@ Each item stays deferred until its gate or evidence exists. None of these is sch
 - **Ready-to-grow pilot hold-back** (§3a): the statistician confirms it at G-S; the registration discloses it.
 - **Growth analytics events** (§3a): Proposed.
 - **Fee-only advice after the pilot** (§9): Proposed only, not decided.
+- **On-track calculation** (E2e): the "recent saving" window, tolerance band and early-state copy are Proposed; product founder decides before build.
+- **AA for pilot verification** (§9): an early option; founders decide at G-V with counsel and the statistician.
+- **Phase 4 scope, budget and capabilities** (§9.1): Proposed; no fixed scope or budget; built only after Phase 3 Go and all Phase 4 gates.
+- **Wellness score formula and investment display** (§6, §9.1): G-L1 sign-off before Phase 4; weighting from the user's risk data and holdings summaries are amber.
 - **Baseline review time and resumable onboarding** (E1): Proposed, up to 1 business day.
 - **Final employer-report controls** (P4): G-L3 requirement; schema fixed before build.
 - **Any HR need to see an enrolment list** (P1): not allowed today; would need G-L3 and the contract.
