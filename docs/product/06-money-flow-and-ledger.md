@@ -184,7 +184,7 @@ Arm A gets no match. See §11 for both budget cases and [07-pilot-and-analytics.
 
 - **H only rises within a programme year.** Money that was withdrawn and put back can never earn twice in that year.
 - **H resets once a year.** At each annual renewal, H resets to the adjusted balance at the previous programme year's last accepted cutoff (plan §2b, multi-goal amendment). Growth from there to the new year's first cutoff earns a match as normal, so someone who spent a goal's money can earn again on new saving. This re-rewards at most one year's growth once, and the per-cycle cap still bounds the cost. The 3-cycle pilot falls inside one programme year, so it is unaffected, and all the plan's worked examples stay valid.
-- **Withdrawals are never questioned**, never reverse an earned award, and never lower H. Spending a goal's money and marking the goal reached is celebrated as a completed goal (user-declared) and never claws back a match.
+- **Withdrawals are never questioned**, never reverse an earned award, and never lower H. Spending a goal's money and marking the goal reached is celebrated as a completed goal (user-declared) and never claws back a match. Moving money out to invest is treated the same way: an ordinary withdrawal that earns nothing and claws back nothing (§10).
 - **No carry-forward.** Growth above the cap in one cycle doesn't carry into later cycles, which keeps the employer's cost predictable. Carry-forward is an option the founders can add later.
 - **The research outcome is separate.** The primary outcome is AB at T_3 minus AB at baseline, at least ₹1,500. It doesn't use H, so the payment rule can't distort it. The two can diverge in withdraw-and-rebuild cases, and the analysis reports how often.
 
@@ -558,6 +558,7 @@ An uploaded status file is matched by its hash; uploading the same file again ch
 |---|---|
 | **Duplicates** | At most one liability per employee, cycle and award type. Global evidence dedupe and one participant per account hash stop the same money or account earning twice. Repeated file generation or status uploads are idempotent (§7.2) |
 | **Account change** | Open lines follow the state-by-state policy in §6.2 (Proposed) |
+| **Money moved out to invest** | An ordinary withdrawal (plan v3 growing-money amendment). No rule change: it is never questioned, never claws back a match, never lowers H, and earns nothing. Investing sits outside the match, and we don't track holdings outside the nominated account |
 | **Leavers** | Earned awards and any participation payment due are paid in final settlement (`paid_in_final_settlement`). Leaving the employer is not withdrawal from the research. No new awards for cycles that close after the last working day. The account continues free, and the employer link is removed 90 days later |
 | **Disputes** | Answered in-app within 5 business days. We own calculation, payroll owns payment execution, and the banks own UPI failures. A calculation error is fixed by a correction (§7) |
 | **Failed transfer** | First failure or return: `failed_retry_due`, one retry in the next run. On a return after credit, Credits_t falls by the returned amount, so AB is unchanged |

@@ -13,7 +13,7 @@ Related: [01-product-overview.md](01-product-overview.md), [02-features.md](02-f
 | Phase | Length | Purpose | Ends with |
 |---|---|---|---|
 | **0. Gates and demand test** | 22–40 weeks; no production build | Close legal, verification, route, statistics and pricing gates; sign three P-Bank pilots | **G0** |
-| **1. Build** | Build planned at 14 weeks (10 build + 2 VAPT + 2 remediation and retest), after staffing. Store submission only after the retest passes (weeks 15–16). Store review, final ethics approval and payroll dry runs depend on vendors (about weeks 14–16) | Build the MVP, freeze, test, fix, submit | Phase 1 exit (the pre-enrolment gate), however long that takes |
+| **1. Build** | Build planned at 14 weeks (10 build + 2 VAPT + 2 remediation and retest), after staffing, plus about 1 build week for the growth features (growing-money amendment). Store submission only after the retest passes (weeks 15–16). Store review, final ethics approval and payroll dry runs depend on vendors (about weeks 14–16) | Build the MVP, freeze, test, fix, submit | Phase 1 exit (the pre-enrolment gate), however long that takes |
 | **2. Pilot run** | About 18 weeks | Enrol, run three cycles, measure, pay, report | Phase 2 exit |
 | **3. Decide** | — | Apply the Phase 3 table top to bottom | Safety hold, Go, Inconclusive, Margin hold, or Stop |
 
@@ -49,7 +49,7 @@ Weeks count from the start of Phase 0. A late gate delays pricing and signatures
 
 | Gate | Due | Closes when | If it fails |
 |---|---|---|---|
-| G-L1 Regulatory | W10 | Written opinion meets the acceptance criteria, including the participant-funding mechanism | Redesign the affected flows; re-gate |
+| G-L1 Regulatory | W10 | Written opinion meets the acceptance criteria, including the participant-funding mechanism and the growth content: lessons, calculators and the ready-to-grow hand-off stay outside SEBI's investment-adviser and research-analyst rules and any rules on associating with unregistered entities **[assumption — verify]** | Redesign the affected flows; re-gate |
 | G-L2 Tax and employment | W10 | Route-specific opinion, including unpayable earned amounts and leavers | No approved route means no contracts |
 | G-L3 Privacy | W10 | Opinion; role table and DPA template approved. Tester protocol approved earlier, by W4 | Fix the data flows; re-gate |
 | G-V Verification | W12 | One evidence method passes; high-water rule and destination binding pass their tests | No cash conditioned on evidence and no "verified" claims. Founders choose a flat employer contribution, waiting for Account Aggregator access through a regulated partner, or stopping |
@@ -163,7 +163,7 @@ Advisers and tester protocol (W1–4) → opinions (W10) → evidence test and r
 
 ## 5. Phase 1: build
 
-The build is planned at 14 weeks: **10 build weeks, then 2 weeks of final VAPT, then 2 weeks of remediation and retest.** Final ethics approval and the payroll dry runs depend on vendors and run alongside the VAPT and retest (weeks 12–15); store review follows submission. **No store submission happens before the retest passes** (weeks 15–16). Enrolment waits for the full Phase 1 exit below, however long that takes. It assumes 3 engineers and a half-time designer. The 14 weeks are an estimate, to be replaced by the named team's person-loaded schedule (G0 condition 5). Critical items are marked \*.
+The build is planned at 14 weeks: **10 build weeks, then 2 weeks of final VAPT, then 2 weeks of remediation and retest.** Final ethics approval and the payroll dry runs depend on vendors and run alongside the VAPT and retest (weeks 12–15); store review follows submission. **No store submission happens before the retest passes** (weeks 15–16). Enrolment waits for the full Phase 1 exit below, however long that takes. The growing-money amendment adds **about 1 build week** (mainly the calculators and the ready-to-grow flow, plus counsel review of the growth lessons), **about ₹3 lakh, covered by the 20% contingency** in the cash model. It assumes 3 engineers and a half-time designer. The 14 weeks plus the growth week are an estimate, to be replaced by the named team's person-loaded schedule (G0 condition 5). Critical items are marked \*.
 
 | Package | Wks | Depends on | Effort | Owner | Risk |
 |---|---|---|---|---|---|
@@ -174,6 +174,7 @@ The build is planned at 14 weeks: **10 build weeks, then 2 weeks of final VAPT, 
 | \*Randomisation service with concealed allocation | 5–7 | G-S | S | code | Low |
 | \*Match and status files; portal with two roles and MFA | 6–9 | Ledger | M | code | Scope |
 | Lessons and scripts; counsel copy review | 1–10 | G-L1 | M | process, vendor | Review delay |
+| Growth lessons, three on-device calculators, ready-to-grow checklist and unlock (Proposed rule: the latest verified AB covers 1 month of the Emergency jar's essential costs), pilot hold-back until after T_3; counsel review of growth lessons | About 1 extra build week; placement within the build is Proposed | G-L1 | S | code, process, vendor | Copy read as advice (risk 15) |
 | Monthly payday streak and progress screens (goal jars and allocation not separately estimated; see Open decisions) | 7–9 | Ledger | S | code | Low |
 | Hosting, KMS, backups, restore test | 1–3, 10 | — | S | infra | Low |
 | \*Code freeze, then final VAPT | 11–12 | Build | M | vendor | Late findings |
@@ -324,16 +325,17 @@ The practical target is to automate review before about 25 employers, for a dura
 | 12 | A VAPT finding needs a redesign | M | M | Code freeze; 2 weeks of reserved remediation; second retest | Enrolment waits; pilot fees refundable only for a launch failure on our side |
 | 13 | Ethics rejects the design late | L | H | Pre-review before G0 | Fix and re-review before enrolment |
 | 14 | Fixed cost ramps faster than employers arrive | M | H | Employer-count P&L; automate review before about 25 employers | Contribution below F(n) for 3 months after the first crossing |
-| 15 | Participants split money across goal jars, then are confused or feel cheated when the match follows total account growth (for example no match after spending one goal while H is still high) | M | M | Plain copy that the match is on the whole account, for all goals, with one cap; annual H reset; worked example in counsel-reviewed help text | Disputes or tickets about goal matching above an agreed level (Proposed) |
-| 16 | Goal-based framing draws coaching towards product advice (investment, insurance or loan goals) | L–M | H | Cash savings goals only; "Goal types" row in the SEBI coaching matrix; locked copy | A red goal type or product suggestion found live: remove it within 24 hours |
+| 15 | Growth content read as advice, or users move their buffer into risky investments and blame us for losses | M | H | §2c Growing money row; buffer-first unlock; G-L1 review; neutral copy | Any red item found live: remove within 24 hours; review the copy |
+| 16 | Participants split money across goal jars, then are confused or feel cheated when the match follows total account growth (for example no match after spending one goal while H is still high) | M | M | Plain copy that the match is on the whole account, for all goals, with one cap; annual H reset; worked example in counsel-reviewed help text | Disputes or tickets about goal matching above an agreed level (Proposed) |
+| 17 | Goal-based framing draws coaching towards product advice (investment, insurance or loan goals) | L–M | H | Cash savings goals only; "Goal types" row in the SEBI coaching matrix; locked copy | A red goal type or product suggestion found live: remove it within 24 hours |
 
-Risks 15 and 16 are added for the multi-goal amendment (2026-12-21) and are not in plan v3 §5; they are **Proposed**.
+Risk 15 is plan v3's (growing-money amendment). Risks 16 and 17 are added for the multi-goal amendment and are not in plan v3 §5; they are **Proposed**.
 
 ---
 
 ## 10. Decision log
 
-The founder accepted the 12 v2 defaults on 2026-12-20. On **2026-12-21** the founder approved every changed and new decision below and reconfirmed the ₹15 lakh minimum ACV. The same day, the founder also approved the multi-goal amendment (last three rows). All 17 rows are decided; conditional items still depend on the gates named in them.
+The founder accepted the 12 v2 defaults on 2026-12-20. On **2026-12-21** the founder approved every changed and new decision below and reconfirmed the ₹15 lakh minimum ACV. The same day, the founder also approved the multi-goal amendment (three rows) and the growing-money amendment (last row). All 18 rows are decided; conditional items still depend on the gates named in them.
 
 | Decision | v3 default | Status |
 |---|---|---|
@@ -354,6 +356,7 @@ The founder accepted the 12 v2 defaults on 2026-12-20. On **2026-12-21** the fou
 | Goals (multi-goal amendment) | One nominated account with many user-named goal jars; an Emergency jar by default with a 1-month-buffer suggestion; goal spending celebrated | New, approved 2026-12-21 |
 | Match scope | All goals, through total account growth above H, same ₹500 cap per cycle | New, approved 2026-12-21 |
 | High-water reset | At each programme-year renewal, H resets to the adjusted balance at the previous year's last accepted cutoff | New, approved 2026-12-21 |
+| Growing money | Teach (growth lessons), tools (calculators that use the user's own rates) and a ready-to-grow hand-off, all in the MVP; no advice, product names, links or commissions; covenant unchanged; hand-off prompts held back in the pilot until after T_3 | New, approved 2026-12-21 |
 
 ---
 
@@ -366,6 +369,7 @@ Plan v3 requires support, recovery and incident runbooks to be **rehearsed befor
 | **Support** | In-app tickets only; never phone. Copy: "Finance 101 asks for its own login code only inside the app. Our support never asks for it, and we never ask for a bank or UPI OTP, PIN or password"; dispute answers within 5 business days; ownership split (we own calculation, payroll owns payment execution, banks own UPI failures) | Required (Phase 1 exit) |
 | **Recovery** | Lost device with same number (72-hour read-only, 7-day account and VPA freeze, notices); new number via old device or web form with email code and fresh statement; scripted checklist, every step logged | Required (Phase 1 exit) |
 | **Incident** | Severity levels 1–3; technical founder leads, commercial founder communicates; triage within 1 hour; CERT-In, Data Protection Board, users and employers notified as required **[assumption — verify]**; severity 1 pauses matches; post-incident review within 10 business days | Required (Phase 1 exit) |
+| **Growth-content review** | Counsel review and dating of every growth lesson, calculator label and ready-to-grow screen against the §2c "Growing money" row; checks for no product, fund, bank or platform names, no links, no return promises, "past returns don't guarantee future returns" and "check the platform is SEBI-registered"; any red item found live removed within 24 hours (risk 15) | Proposed |
 | **Evidence review** | Queue handling, standard checks, second-reviewer flags, seeded submissions monthly, blinding to arm | Proposed |
 | **Payroll cycle and reconciliation** | File generation and approval before C_{k+1}, status-file upload and parsing, the three reconciliation invariants, a gap blocks the next file, follow-up with payroll | Proposed |
 | **Failed transfer and alternate account** | `failed_retry_due` retry, `alt_account_required` outreach and verification, final-settlement escalation | Proposed |
@@ -388,4 +392,7 @@ Plan v3 requires support, recovery and incident runbooks to be **rehearsed befor
 4. **Runbooks marked Proposed:** to be confirmed before Phase 1 exit; the account-change and research-withdrawal runbooks also wait on G-L2, G-L3 and the ethics committee.
 5. **Calendar dates:** the plan fixes weeks only; real dates follow the Phase 0 start.
 6. **Goal jars in the Phase 1 estimate:** plan v3's work breakdown has no separate package for goal jars, user allocation, goal states and the annual H reset. The named team's person-loaded estimate (G0 condition 5) must include them, or the founders re-plan scope.
-7. **Risks 15 and 16** (multi-goal) and their triggers: Proposed; the founders confirm.
+7. **Risks 16 and 17** (multi-goal) and their triggers: Proposed; the founders confirm.
+8. **Growth build week:** about 1 week and ₹3 lakh, assumed to fit in the 20% contingency; the named team's estimate (G0 condition 5) must include it.
+9. **Ready-to-grow unlock rule:** Proposed (product founder and G-L1). It unlocks when the latest verified AB (AB at the last accepted cutoff) covers 1 month of the Emergency jar's essential costs, never on the unverified jar split.
+10. **Later roadmap, not decided:** fee-only, SEBI-registered investment advice after the pilot. **Proposed (not yet decided)** and exploratory only; it would need its own registration, regulatory gate and a founder decision, and the covenant (no commissions) would still apply.

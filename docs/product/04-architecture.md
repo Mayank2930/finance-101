@@ -1,14 +1,16 @@
 # 04. Architecture
 
-Purpose: describe how Finance 101 (working name), a goal-based savings builder that helps employees save for every goal with their employer adding to it, is built: its structure, modules, data, interfaces, jobs, environments and the decisions behind them.
+Purpose: describe how Finance 101 (working name), a goal-based savings builder that helps employees save for every goal, then learn to grow it, with their employer adding to their savings, is built: its structure, modules, data, interfaces, jobs, environments and the decisions behind them.
 
-Source: plan v3 multi-goal amendment (2026-12-21), §4 (architecture outline), §2a (money flow, routes and states), §2b (verification and reward basis), §2d (procurement pack: data-flow map, audit log, backups), §3 (MVP spec), §1 (Phase 1 work breakdown); exploration summary §6 and §8.
+Source: plan v3 multi-goal and growing-money amendments (2026-12-21), §2c "Growing money" row, §4 (architecture outline), §2a (money flow, routes and states), §2b (verification and reward basis), §2d (procurement pack: data-flow map, audit log, backups), §3 (MVP spec), §1 (Phase 1 work breakdown); exploration summary §6 and §8.
 
 Related documents: [01-product-overview.md](01-product-overview.md), [02-features.md](02-features.md), [03-user-journeys.md](03-user-journeys.md), [05-security-privacy.md](05-security-privacy.md), [06-money-flow-and-ledger.md](06-money-flow-and-ledger.md), [07-pilot-and-analytics.md](07-pilot-and-analytics.md), [08-delivery-roadmap.md](08-delivery-roadmap.md).
 
 **How to read this document.** Plan v3 §4 is an outline. It fixes the shape (a cross-platform app, a modular monolith, managed PostgreSQL, encrypted object storage, a separate research schema, write-once audit storage, a server-rendered employer portal, managed containers in an Indian cloud region) and the security baseline. Everything more detailed than that, such as entity fields, endpoint paths, job schedules and service names, is marked **Proposed (not yet decided)**. The named Phase 1 team will confirm or replace those proposals in its person-loaded estimate (plan v3 §1, G0 condition 5). No vendor or cloud provider has been chosen.
 
 **Product shape in one paragraph.** Each participant nominates one savings account and keeps many goal jars in the app: an Emergency jar created by default, plus any cash savings goals they name (a phone, fees, travel, a festival, a wedding). Goals are labels; the user declares how the account balance is split across them, and that split is never verified. The match is paid on total account growth above H, with the same ₹500 cap per cycle, across all goals; it is never split by goal. One bank statement a month still covers everything (plan v3 multi-goal amendment).
+
+Finance 101 also helps users grow their money: it teaches (growth lessons), gives tools (calculators that run on the device with rates the user enters) and hands off (a "ready to grow" checklist). It never advises, sells, links to, refers to or names a fund, bank or platform, and earns nothing from investing. Money moved out to invest is an ordinary withdrawal: never questioned, never clawing back a match, and earning nothing (plan v3 growing-money amendment).
 
 ---
 
@@ -182,7 +184,7 @@ Research data sits in a separate schema with its own credentials and no row-leve
 
 ## 4. Backend modules
 
-The backend is split into ten modules. Each owns its tables; other modules call it through an internal interface, never by reading its tables directly. This keeps a later split possible and makes the privacy wall checkable.
+The backend is split into eleven modules. The calculators are not a backend module: they run only in the app. Each owns its tables; other modules call it through an internal interface, never by reading its tables directly. This keeps a later split possible and makes the privacy wall checkable.
 
 ```mermaid
 flowchart TB
@@ -196,15 +198,22 @@ flowchart TB
         RPT["Reporting with suppression"]
         NTF["Notifications and coach content"]
         GOL["Goals (user-declared, outside the award engine)"]
+        GRW["Growth (lessons, unlock state, hold-back flag)"]
         AUDM["Audit"]
     end
 
+    CALC["On-device calculators (inputs never sent)"]
     APIG["App API"] --> IDN
     APIG --> NOM
     APIG --> EVD
     APIG --> NTF
     APIG --> GOL
+    APIG --> GRW
     GOL -->|"goal reached counts only"| RPT
+    LED -->|"AB at last accepted cutoff"| GRW
+    GOL -->|"Emergency-jar essential costs only"| GRW
+    RND -->|"research participant until after T_3"| GRW
+    NTF -->|"growth lesson content"| GRW
     WEBG["Portal and console"] --> EVD
     WEBG --> LED
     WEBG --> PRF
@@ -314,7 +323,17 @@ All of this module is **Proposed (not yet decided)** in its detail; the rules co
 - **Privacy.** Goal names are free text written by the user and are personal data. They are kept out of analytics, never sent to the employer, never sent to any model, never shown on the lock screen, and deleted with the account. Analytics events carry the goal type only (`goal_created`, `goal_reached`, `goal_archived`), with no names and no amounts. Employer reports may show counts of goals reached only as suppressed totals under the fixed schema (§4.7).
 - **Research.** The primary outcome stays total AB growth in the nominated account (plan v3 §2f). Goal-level data is exploratory only.
 
-### 4.10 Audit
+### 4.10 Growth
+
+The rules come from the plan v3 growing-money amendment, the §2c "Growing money" row and §3 items 8, 8a and 8b. Details are **Proposed (not yet decided)**.
+- **Growth lessons.** Served from the locked copy library (§4.8), like other lessons: inflation, interest, compounding, FDs and RDs, mutual funds and SIPs, risk and time horizon, and how to check that a platform or adviser is SEBI-registered. They are factual, dated and counsel-reviewed, and name no product, fund, bank or platform. Where returns appear, the copy says "past returns don't guarantee future returns" and "check the platform is SEBI-registered". There are no return promises and never "you should invest" or "best fund".
+- **Calculators run on the device only.** There are three: what inflation does to a sum; compounding and SIP growth; how much a goal needs by its date. The user enters the rates, and any example rate is labelled as an illustration, not a forecast. **Calculator inputs and results are never sent to the backend**; analytics records only `calculator_used` with the calculator type.
+- **Ready-to-grow unlock (Proposed (not yet decided); the product founder and G-L1 decide).** Derived on the server from the latest verified account adjusted balance, that is AB at the last accepted cutoff. It unlocks when that balance covers 1 month of the Emergency jar's essential costs (from the jar's presets). It is never derived from goal allocations: those are user-declared and never verified, so they never gate anything. The checklist covers buffer in place, goals funded, risk understood, and choosing a regulated platform yourself. There are no links, referrals or platform names.
+- **Pilot hold-back.** Each participant carries a hold-back flag. For research participants it is set at randomisation and cleared after T_3; while it is set, no ready-to-grow prompt or unlock is shown. Every arm gets the lessons and calculators equally. The registration discloses this, and the statistician confirms it at G-S.
+- **Read-only ledger link.** The Growth module reads only the participant's AB at the last accepted cutoff, for the unlock, and never writes to the ledger. Investing is outside the match, and external holdings are never tracked.
+- **Analytics.** `growth_lesson_completed`, `calculator_used` (type only), `ready_to_grow_unlocked` and `ready_to_grow_viewed`, with no amounts or rates.
+
+### 4.11 Audit
 
 - Receives events from every module; writes them to write-once storage with the fields in plan v3 §2d, including the hash of the previous event so the chain can be checked.
 - No direct identifiers in events. The audit-log specification is in [05-security-privacy.md](05-security-privacy.md).
@@ -636,6 +655,7 @@ All endpoints below are **Proposed (not yet decided)**. They show resource group
 | Waiting list | `POST /waitlist` (email or phone, consent), `DELETE /waitlist/me` | App | Deleted on request or 24 months after last contact |
 | Consents | `GET /consents`, `POST /consents/{type}`, `DELETE /consents/{type}` | App | Four separate types; each version stored; research withdrawal follows §4.1 |
 | Plan | `PUT /plan` (amount preset), `PUT /reminder-pref` (day and time), `GET /pay-calendar` (read-only P_k) | App | The user can't change payday |
+| Growth | `GET /growth/lessons`, `POST /growth/lessons/{id}/complete`, `GET /growth/ready` (unlock state from AB at the last accepted cutoff against 1 month of Emergency-jar essential costs, never from allocations; checklist; hidden while the pilot hold-back is set), `POST /growth/ready/viewed` | App | No calculator endpoint exists: calculators run on the device and their inputs are never sent; no links or platform names in any response |
 | Goals | `GET /goals`, `POST /goals` (name, type, target, optional date), `PATCH /goals/{id}` (rename, target, date), `POST /goals/{id}/reached`, `POST /goals/{id}/archive`, `PUT /goals/allocations` (declared amounts per goal) | App | Emergency jar created by default; cash goals only; Emergency targets for 1 and 3 months computed on the device; allocation is never read by the ledger; goal names never go to analytics, the employer or any model |
 | Nomination | `POST /accounts`, `POST /accounts/{id}/binding`, `POST /accounts/{id}/change` | App | Change starts a 7-day hold |
 | Evidence | `POST /evidence/uploads` (signed upload), `GET /evidence/status` | App | Metadata stripped before upload |
@@ -744,6 +764,7 @@ All schedules are **Proposed (not yet decided)** unless the plan fixes the deadl
 | Employer access report | Monthly | Produces each employer's own access report from audit events | §2d |
 | Research export | At defined points | Writes pseudonymised outcome data to the research store; skips participants who withdrew from research | §2d, §2f |
 | Research withdrawal | On withdrawal of research consent | Stops future collection; deletes prior data and has the steward destroy the link unless consent and ethics approval allow retention (Proposed default, uncertain) | Triage #11 |
+| Growth hold-back release | After T_3 for each research participant | Clears the ready-to-grow hold-back flag; the unlock then follows the verified-AB rule (AB at the last accepted cutoff covers 1 month of Emergency-jar essential costs) | Growing-money amendment |
 | Participation payment due | At T_3 | Creates the participation-payment liability for eligible arms (arm A by default) for participants still randomised and not withdrawn | §2f |
 | Eligibility record expiry | Daily | Deletes expired or used eligibility records per the agreed retention rule | Proposed |
 | Analytics and waiting-list retention | Daily | Deletes analytics events after 13 months or with the account; waiting-list entries on request or 24 months after last contact | Proposed |
@@ -916,6 +937,7 @@ Short ADRs. "Status: Accepted" means plan v3 decides it; "Proposed" means this d
 | ADR-15 | The employer pay calendar alone defines P_k, T_k, files and research windows | Accepted (plan v3 §3 item 2, as amended) | The user sets only a reminder preference |
 | ADR-16 | Eligibility by signed per-person token or minimal employer file; legal name from that record | Proposed; G-L3 and contract decide | No full staff list; a self-entered name never passes the name match |
 | ADR-17 | Goals are user-declared labels over one nominated account; the award engine reads account-level AB and H only, with H reset each programme year | Accepted rule (plan v3 multi-goal amendment, §2b); model Proposed | One statement a month still covers everything; allocation can't be gamed for money because it never affects awards |
+| ADR-18 | Growth calculators run on the device only, and growth features contain no external links | Accepted rule (plan v3 growing-money amendment, §2c); implementation Proposed | Calculator inputs and rates never reach us, so there is nothing to leak or analyse. No links, referrals or platform names anywhere, which keeps the hand-off conflict-free under the covenant and inside the §2c "Growing money" row |
 
 ---
 
@@ -931,5 +953,6 @@ Short ADRs. "Status: Accepted" means plan v3 decides it; "Proposed" means this d
 - **Whether HR may ever see an enrolment list:** not allowed in this design; any such need is an open decision for G-L3 and the contract.
 - **Quiet-hour times, NFR targets, job scheduler choice, cloud provider:** not decided.
 - **Goals (Proposed):** the Goal and GoalAllocation fields, whether allocations may exceed the balance (shown as over-allocated) or are capped at it, whether an Emergency jar can be deleted or only archived, and the limit on the number of goals.
+- **Growth (Proposed):** the unlock rule (AB at the last accepted cutoff covering 1 month of the Emergency jar's essential costs; the product founder and G-L1 decide), whether the unlock can be lost if a later accepted AB drops below that, and when after T_3 the hold-back clears (the next day or after the data lock). G-L1 must confirm the growth content stays outside SEBI's investment-adviser and research-analyst rules **[assumption — verify]**; the statistician confirms the hold-back at G-S.
 - **Programme-year boundary:** how "the last accepted cutoff of the previous year" is determined when a renewal is late or the payroll calendar changes, and what happens if the participant had no accepted cutoff late in that year.
 - **Expected net figure:** how payroll supplies an authoritative calculation (plan v3 §2a) is not defined.

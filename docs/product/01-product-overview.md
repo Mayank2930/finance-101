@@ -8,7 +8,7 @@ Source: plan v3 multi-goal amendment (2026-12-21), §0.1, §1 (Phase 0–3), §2
 
 ## 1. Vision and problem
 
-**Vision.** "Save for every goal, with your employer adding to it." Every young salaried worker in India saves for the things that matter to them (a safety buffer, a phone, fees, travel, a festival, a wedding) in their own bank account, one payday at a time. The emergency buffer is the sensible first goal, not the only one (plan v3, multi-goal amendment 2026-12-21).
+**Vision.** "Save for every goal, then learn to grow it, with your employer adding to your savings." Every young salaried worker in India saves for the things that matter to them (a safety buffer, a phone, fees, travel, a festival, a wedding) in their own bank account, one payday at a time. Once their buffer is in place, they learn how to grow their money and choose a regulated platform themselves, from a coach with nothing to sell. The emergency buffer is the sensible first goal, not the only one (plan v3, multi-goal and growing-money amendments, 2026-12-21).
 
 **The problem.** People in their first job are paid once a month, and the money is gone before the month ends. UPI makes small spending effortless. Many also send money home. So two things go wrong:
 - **Planned costs become debt.** A new phone, a course fee, a trip home for a festival or a family wedding gets paid with a credit card, a buy-now-pay-later plan or an instant loan, because nothing was put aside.
@@ -54,10 +54,11 @@ The second-account rule is a research rule only. The pilot reports the share of 
 These personas are illustrative. The employee persona is adapted from the exploration (exploration-product §1). The two employer personas follow the roles in plan v3 §2a and §3.
 
 **Riya, 23, Employee.** Eight months into her first job at a 1,500-person IT services firm. Take-home of about ₹35,000, of which she sends ₹8,000 home. She hits zero by the 25th most months. She has a second savings account from college that she barely uses.
-- *Jobs to be done:* stop running out before payday; have something put aside for a surprise; save for a new phone by Diwali and for her sister's wedding next year without a card or loan.
+- *Jobs to be done:* stop running out before payday; have something put aside for a surprise; save for a new phone by Diwali and for her sister's wedding next year without a card or loan; and, once that's done, stop her savings losing value to inflation without being sold something.
 - *Fears:* that HR will see her finances or her goals; that the app will push loans or investments; that saving money means she can't touch it.
 - *Moment of truth:* the 48 hours after salary lands.
 - *What Finance 101 gives her:* a payday nudge with three buttons; an Emergency jar with a suggested 1-month buffer, plus "Phone" and "Didi's wedding" jars she named herself; a match from her employer on real growth of the whole account; a celebration when she buys the phone; and a clear screen saying what her employer sees and never sees.
+- *Later, once her 1-month buffer exists:* growth lessons on inflation, FDs and RDs, mutual funds and SIPs; calculators where she enters the rates; and a "ready to grow" checklist that ends with her choosing a SEBI-registered platform herself. Nobody gets paid if she picks one. If she moves money out to invest, it counts as an ordinary withdrawal: never questioned, no clawback.
 
 **Priya, 34, Programme owner (HR).** Benefits lead at the same firm. Owns the wellness budget and the employee-experience survey. Attrition among first-year staff is a known problem.
 - *Job to be done:* offer a benefit that new joiners notice and value, that builds financial resilience (an emergency buffer first), with a clean privacy story and no admin burden on her team.
@@ -86,6 +87,7 @@ What makes it different:
    - **Payroll approver (authorised payroll roles only):** each participant's name, employee ID, award type, gross amount and beneficiary reference in files, plus a one-time account number and IFSC at beneficiary set-up.
    - **No employer role, ever:** balances, transactions, withdrawals, statements, debts, goal names or types per person, or individual app usage or engagement.
 6. **A coach that can't overstep.** The MVP coach is scripted flows with fixed buttons. No free text reaches any model, so it cannot drift into investment advice (plan v3 §2c).
+7. **Conflict-free help to grow.** Lessons, on-device calculators and a "ready to grow" hand-off teach users to grow their money, with no product names, links, referrals or commissions. Because we earn nothing from where they invest, the help is neutral, and that is part of the pitch (plan v3 growing-money amendment; §5a below).
 
 ### 3.1 Positioning
 
@@ -104,10 +106,11 @@ mindmap
       Reached["Goals reached are celebrated"]
       Match["Employer match on total growth"]
       Lessons["Short reviewed lessons"]
+      Grow["Learn to grow, then choose a platform yourself"]
     Trust["Why they trust it"]
       Own["Money stays in their own account"]
       Wall["HR sees totals, payroll sees only what it pays"]
-      NoSell["Nothing to sell, no commissions"]
+      NoSell["Nothing to sell, no commissions, conflict-free growth help"]
       Script["Scripted coach, no free-form AI"]
     Money["How we earn"]
       Fee["Transparent employer service fee"]
@@ -231,6 +234,30 @@ Arm C tests the regressive-match concern raised in round 2: lower earners may be
 
 Tiers, coins, vouchers and referrals are out of the MVP (plan v3 §3). See the deferred roadmap in [02-features.md](02-features.md#9-later-roadmap-deferred-features).
 
+## 5a. Growing money: teach, tools, hand-off
+
+Source: plan v3 growing-money amendment (2026-12-21), §2c "Growing money" row, §3 item 8a, §6.
+
+Saving in jars protects money; it doesn't grow it. Finance 101 helps users take the next step without ever advising or selling. All three parts ship in the MVP:
+
+| Part | What it is | The line we hold |
+|---|---|---|
+| **Teach** (growth lessons) | Inflation, interest, compounding, FDs and RDs, mutual funds and SIPs, risk and time horizon, and how to check that a platform or adviser is SEBI-registered | Factual, dated and counsel-reviewed. No product, fund, bank or platform names |
+| **Tools** (calculators, on the device) | What inflation does to a sum; compounding and SIP growth; how much a goal needs by its date | The user enters the rates. Any example rate is a labelled illustration, not a forecast |
+| **Hand-off** ("ready to grow") | Unlocks once the user's own 1-month buffer exists. Proposed (product founder and G-L1 decide): verified AB at the last accepted cutoff covers 1 month of the Emergency jar's essential costs, never the unverified jar split. A checklist: buffer in place, goals funded, risk understood, choose a regulated platform yourself | We never link to, refer to or name a platform. The user invests where they choose |
+
+**Conflict-free.** The covenant is unchanged: no commissions, referrals or product placement. We earn the same whether a user invests, saves or does nothing.
+
+**Outside the match.** Money moved out of the nominated account to invest counts as an ordinary withdrawal. It is never questioned, never claws back a match and earns nothing. Investment goals stay red in the matrix, and we don't track holdings held elsewhere.
+
+**Pilot protection.** Every arm gets the lessons and calculators equally. The "ready to grow" prompts stay off for research participants until after T_3, so moving money out to invest doesn't depress the measured outcome. The registration discloses this, and the statistician confirms it at G-S.
+
+**Regulatory gate.** G-L1 must confirm the growth content, calculators and hand-off stay outside SEBI's investment-adviser and research-analyst rules, and comply with any rules on associating with unregistered entities **[assumption — verify]**. Risk 15 in plan v3 covers growth content read as advice, or users moving their buffer into risky investments; the buffer-first unlock and neutral copy are the main mitigations.
+
+**Cost.** About 1 extra build week, roughly ₹3 lakh, covered by the 20% contingency; the named team's Phase 1 estimate must include it (plan v3 amendment item 6).
+
+Feature detail is in [02-features.md](02-features.md) (G-Learn, G-Calc, G-Ready).
+
 ## 6. North star and key metrics
 
 ### 6.1 North star
@@ -279,7 +306,7 @@ These are product commitments, drawn from plan v3 and the exploration summary. S
 
 1. **Never hold user money.** Employer money never enters our accounts. We never see a bank or UPI PIN or OTP (plan v3 §2a).
 2. **Never earn from what users buy or borrow.** No lending, investment, insurance, adviser-referral or spending-linked commission. Never sell user data or attention (the covenant, plan v3 step 0.1).
-3. **Never give investment advice.** No product picks, no naming a bank, fund or scheme, no risk profiling, and no investment, insurance or loan goals: goals are cash savings goals only (plan v3 §2c Goal types row). Off-script questions get a fixed reply pointing to a SEBI-registered adviser, with no referral (plan v3 §2c).
+3. **Never give investment advice.** No product picks, no naming or ranking a bank, fund, platform or scheme, no recommended allocation, no risk profiling, no return promises, and no investment, insurance or loan goals: goals are cash savings goals only (plan v3 §2c Goal types and Growing money rows). Growth help is teaching and tools only: we never link, refer or place a product, and never track investments held elsewhere (plan v3 growing-money amendment). Off-script questions get a fixed reply pointing to a SEBI-registered adviser, with no referral (plan v3 §2c).
 4. **Never run free-form AI in the MVP.** No free text reaches any model (plan v3 §2c).
 5. **Never use chance.** No lotteries, spins, prize draws or variable prizes (exploration summary §4; plan v3 §2c).
 6. **Never use vouchers, referrals or coins** (plan v3 §3).
@@ -310,4 +337,7 @@ These are product commitments, drawn from plan v3 and the exploration summary. S
 - **Any HR need to see an enrolment list:** not allowed today; would need G-L3 and the contract (§3).
 - **Goals-reached KPI and goal events:** Proposed; product founder decides before build (§6.3).
 - **Whether employer reports show goals-reached counts at all:** allowed only as suppressed totals; G-L3 confirms (§3).
+- **Growth content boundary:** G-L1 confirms the lessons, calculators and hand-off stay outside SEBI's adviser and research-analyst rules **[assumption — verify]**; amber items (labelled example rates, amount suggestions) need its approval (§5a).
+- **Ready-to-grow hold-back in the pilot:** the statistician confirms it at G-S, and the registration discloses it (§5a).
+- **Fee-only advice after the pilot:** Proposed only, not decided; see the roadmap in [02-features.md](02-features.md).
 - **Unverified market and regulatory claims** tagged **[assumption — verify]** must be checked before use in a pitch (§1, §3.2).

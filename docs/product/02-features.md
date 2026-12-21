@@ -2,7 +2,7 @@
 
 Purpose: define every MVP feature by surface, with its behaviour and testable acceptance criteria, plus the coaching limits, copy rules, scope boundaries and the deferred roadmap.
 
-Source: plan v3 multi-goal amendment (2026-12-21), §3 (MVP spec), §2a (money flow and states), §2b (verification and reward basis), §2c (SEBI coaching matrix), §2d (privacy, payroll files, recovery), §2f (eligibility, arms, allocation); exploration summary §1, §2, §4, §8.
+Source: plan v3 multi-goal and growing-money amendments (2026-12-21), §3 (MVP spec, items 8, 8a, 8b), §2a (money flow and states), §2b (verification and reward basis), §2c (SEBI coaching matrix), §2d (privacy, payroll files, recovery), §2f (eligibility, arms, allocation); exploration summary §1, §2, §4, §8.
 
 ---
 
@@ -28,6 +28,11 @@ flowchart TB
     E7["E7 Progress and streak"]
     E8["E8 Lessons and scripted coach"]
     E9["E9 Settings, privacy and recovery"]
+  end
+  subgraph Grow["Grow your money, in the employee app"]
+    GL["G-Learn growth lessons"]
+    GC["G-Calc on-device calculators"]
+    GR["G-Ready ready-to-grow checklist"]
   end
   subgraph Portal["Employer portal"]
     P1["P1 Access, MFA and two roles"]
@@ -55,6 +60,11 @@ flowchart TB
   E2 -->|"Goals-reached counts, suppressed"| P4
   O2 --> P4
   O3 --> E1
+  E8 --> GL
+  GL --> GC
+  E7 -->|"Unlocks after a 1-month buffer"| GR
+  GC --> GR
+  GR -->|"User chooses a regulated platform alone"| Ext["Outside Finance 101, no link"]
   E9 --> O5
 ```
 
@@ -249,8 +259,8 @@ The recovery rule that payouts keep going to the verified account (E9) covers de
 **Purpose.** Teach the basics at the right moment, and coach without ever giving advice.
 
 **Behaviour** (plan v3 §3 item 8, §2c):
-- 8–12 reviewed 2-minute lessons, in English and Hinglish. Each is factual, reviewed and dated.
-- The coach is scripted flows with fixed buttons. No free text reaches any model.
+- 8–12 reviewed 2-minute lessons, in English and Hinglish, plus the growth lessons (G-Learn). Each is factual, reviewed and dated.
+- The coach (plan v3 §3 item 8b) is scripted flows with fixed buttons. No free text reaches any model.
 - At most 3 nudges a week, respecting quiet hours.
 - A scripted goal flow helps the user name goals and set targets. It suggests a 1-month emergency buffer first (green: "many people build a 1-month buffer first"), but never blocks other goals. Suggesting an order across the user's own goals from their inputs is amber and needs G-L1 approval.
 - Off-script questions get the fixed reply: "We don't advise on investments, loans or insurance. A SEBI-registered adviser can. We don't refer you or earn fees".
@@ -282,6 +292,67 @@ The recovery rule that payouts keep going to the verified account (E9) covers de
 2. A deletion request erases account data within 30 days; audit and research records follow the retention rules in [05-security-privacy.md](05-security-privacy.md).
 3. The anti-phishing note is visible on the settings and support screens at all times.
 4. During the 72-hour read-only period, no setting, account or VPA change is possible.
+
+## 3a. Grow your money (G-Learn, G-Calc, G-Ready)
+
+Source: plan v3 growing-money amendment (2026-12-21), §2c "Growing money" row, §3 item 8a. The principle: teach, give tools and hand off; never advise or sell. All three ship in the MVP. Details below the plan's decisions are Proposed (not yet decided). G-L1 must confirm all of it stays outside SEBI's investment-adviser and research-analyst rules **[assumption — verify]**.
+
+**Shared rules for all three:**
+- No product, fund, bank or platform is named, ranked, linked or referred to. No commissions (the covenant is unchanged).
+- Money moved out of the nominated account to invest is an ordinary withdrawal: never questioned, no clawback, earns nothing. No ledger rule changes.
+- We never track holdings held elsewhere.
+- **Pilot hold-back.** Every arm gets G-Learn and G-Calc equally. G-Ready prompts stay off for research participants until after T_3. The registration discloses this; the statistician confirms it at G-S.
+- **Analytics** (Proposed): `growth_lesson_completed`, `calculator_used` (calculator type only) and `ready_to_grow_unlocked` / `ready_to_grow_viewed`, with no amounts or rates. In the pilot, these are exploratory outcomes only.
+
+### G-Learn. Growth lessons
+
+**Purpose.** Teach how money grows, factually and without selling.
+
+**Behaviour.** Short reviewed lessons on inflation, interest, compounding, FDs and RDs, mutual funds and SIPs, risk and time horizon, and how to check that a platform or adviser is SEBI-registered. English and Hinglish, like other lessons. Available to every user and every arm.
+
+**Acceptance criteria:**
+1. Every growth lesson shows its review date and is published only with counsel sign-off.
+2. No lesson names or ranks any fund, bank, platform or scheme, or links to one; generic category explainers only (green in the matrix).
+3. Any lesson that shows returns carries "past returns don't guarantee future returns".
+4. The SEBI-registration lesson explains how to check registration and ends with "check the platform is SEBI-registered", without naming any platform.
+5. In the pilot, all arms see the same lessons at the same times.
+
+### G-Calc. On-device calculators
+
+**Purpose.** Let users see what inflation, compounding and time do to their own numbers.
+
+**Behaviour.** Three calculators, worked out on the device:
+- what inflation does to a sum;
+- compounding and SIP growth;
+- how much a goal needs by its date.
+
+The user enters the rates. Any example rate is labelled as an illustration, not a forecast (amber in the matrix, so it needs G-L1 approval).
+
+**Acceptance criteria:**
+1. Every calculation runs on the device. Proposed (not yet decided): calculator inputs and results are never sent to our servers.
+2. Rate fields start empty, or with an example rate labelled "Illustration, not a forecast" if G-L1 approves example rates.
+3. Results never name a product and never say "you should invest" or "you will earn".
+4. Where a result shows growth from returns, the screen carries "past returns don't guarantee future returns".
+5. `calculator_used` analytics carries the calculator type only, never inputs, rates or results.
+6. The goal-date calculator can read a goal's target and date from E2 on the device, but never sends the goal name anywhere.
+
+### G-Ready. Ready-to-grow checklist and hand-off
+
+**Purpose.** Hand a user who is ready over to investing on their own terms, safely and conflict-free.
+
+**Behaviour.**
+- **Unlock** (Proposed, not yet decided; the product founder and G-L1 decide): G-Ready unlocks when the latest verified account adjusted balance (AB at the last accepted cutoff) covers 1 month of the Emergency jar's essential costs. It never depends on the user's unverified jar split.
+- **Checklist:** buffer in place; goals funded; risk understood; choose a regulated platform yourself.
+- **Hand-off:** the last step explains how to check SEBI registration and tells the user to choose a SEBI-registered platform or adviser of their own choice. The app has no link, no referral and no named platform. The user invests outside Finance 101.
+
+**Acceptance criteria:**
+1. G-Ready stays locked until AB at the last accepted cutoff is at least 1× the Emergency jar's monthly essential costs. Changing jar allocations never locks or unlocks it.
+2. If a later accepted cutoff shows AB below that level, G-Ready shows the checklist's "buffer in place" step as not met, without any alert. Proposed (not yet decided).
+3. For research participants, G-Ready prompts and the unlock stay off until after T_3, in every arm.
+4. No screen in the flow contains a URL, deep link, platform name or logo, or any referral code.
+5. The flow never suggests an allocation or ranks options (red in the matrix). Proposed (not yet decided): it never suggests how much to invest; that is amber and needs G-L1 approval.
+6. Ticking "risk understood" requires completing the risk-and-time-horizon lesson first.
+7. If the user later withdraws money to invest, the app treats it like any withdrawal ("This is what it's for"); no prompt asks where the money went.
 
 ## 4. Employer portal
 
@@ -398,6 +469,7 @@ All coach scripts, lessons and support replies follow this draft matrix, which G
 | Payday amount | The user's own amount, half of it, or skip | An amount the app proposes from salary | Splitting money across products |
 | Where to keep it | "A savings account in your name you can use any time" | A neutral explainer of account categories | Naming a bank, fund or scheme |
 | Lessons | Factual, reviewed and dated | Explaining the tax regimes | Tax-saving product picks or insurance |
+| Growing money (growth amendment) | Factual lessons on inflation, interest, compounding, FDs, RDs, mutual funds and SIPs; calculators that use the rates the user enters; generic category explainers; "use a SEBI-registered platform or adviser of your choice" and how to check registration | Example return rates shown as labelled illustrations; suggesting how much to invest based on the user's own data | Naming or ranking any fund, bank, platform or scheme; recommending an allocation; links, referrals or commissions; tracking external investments |
 | Off-script questions | "We don't advise on investments, loans or insurance. A SEBI-registered adviser can. We don't refer you or earn fees" | Human support applying this matrix | Free-form AI or risk profiling |
 
 If a red item is found live, it is removed within 24 hours (plan v3 §5, risk 8).
@@ -405,6 +477,14 @@ If a red item is found live, it is removed within 24 hours (plan v3 §5, risk 8)
 ## 7. Notification and copy rules
 
 **Notifications:** push and lock-screen text is generic, with no amounts, names or employer; SMS only for login codes; at most 3 proactive nudges a week; quiet hours (times to be decided); no WhatsApp (plan v3 §2d, §3).
+
+**Growth copy rules** (growth brief; binding):
+- Never "you should invest", "best fund" or any ranking.
+- No return promises, and no "you will earn".
+- Wherever returns appear: "past returns don't guarantee future returns".
+- Wherever a platform or adviser is mentioned: "check the platform is SEBI-registered".
+- Example rates are always labelled "Illustration, not a forecast".
+- Proposed (not yet decided): growth notifications are generic ("A new lesson is ready"), count towards the 3-a-week limit, and never urge users to move their buffer.
 
 **Goal notifications** (multi-goal brief; specifics Proposed, not yet decided):
 - Never put a goal name, goal type, target or amount on the lock screen or in a push payload. "You reached a goal" is fine; "Phone fund: ₹12,000 reached" is not.
@@ -453,6 +533,7 @@ Each item stays deferred until its gate or evidence exists. None of these is sch
 | Status tiers (Shuru → Pakka → Surakshit → Azaad) | Out of MVP scope | Proposed (not yet decided): retention data from the pilot shows progress feedback matters |
 | Save More Tomorrow pledge, optional goal locks | Not in MVP; locks must never block emergency access | Proposed (not yet decided): counsel review and evidence from pilot behaviour |
 | Free-form AI coach | Advice boundary and cost | Proven advice controls and costs (exploration summary §8); counsel sign-off |
+| Fee-only investment advice (Proposed, not decided) | Needs SEBI registration **[assumption — verify]**; outside the MVP's teach-tools-hand-off line | Exploratory only, after the pilot: a founder decision, SEBI registration and counsel advice, with fees paid by the user or employer and still no commissions (covenant unchanged) |
 | WhatsApp reminders (opt-in only, no AI bot) | Platform bars general AI assistants (plan v3 §2g, S6) | Recheck WhatsApp terms before any use |
 | Hindi interface and voice | Scope | Proposed (not yet decided): demand from pilot users |
 | Gig-worker payout autopilot | Needs a gig platform and bank partner | A platform sponsor signed the same way as an employer (exploration summary §7) |
@@ -475,6 +556,12 @@ Each item stays deferred until its gate or evidence exists. None of these is sch
 - **Goal-order suggestions from user inputs** (E8): amber; needs G-L1 approval before it ships.
 - **Goals-reached counts in employer reports** (P4): suppressed totals only; G-L3 confirms.
 - **Goal notification specifics** (§7): Proposed; counsel reviews them against the dark-patterns guidelines at G-L1.
+- **Growth boundary** (§3a): G-L1 confirms G-Learn, G-Calc and G-Ready stay outside SEBI's adviser and research-analyst rules **[assumption — verify]**; labelled example rates and amount suggestions are amber.
+- **G-Ready unlock rule** (§3a): Proposed; the product founder and G-L1 decide. It uses verified AB at the last accepted cutoff against 1 month of essential costs, never the jar split.
+- **Calculator inputs stay on the device** (§3a): Proposed.
+- **Ready-to-grow pilot hold-back** (§3a): the statistician confirms it at G-S; the registration discloses it.
+- **Growth analytics events** (§3a): Proposed.
+- **Fee-only advice after the pilot** (§9): Proposed only, not decided.
 - **Baseline review time and resumable onboarding** (E1): Proposed, up to 1 business day.
 - **Final employer-report controls** (P4): G-L3 requirement; schema fixed before build.
 - **Any HR need to see an enrolment list** (P1): not allowed today; would need G-L3 and the contract.

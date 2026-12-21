@@ -47,6 +47,8 @@ Paying **arm A only is the default pending G-S and final registration**; paying 
 
 **Award types.** The commercial package is match-only. The pilot has three award types: match (arms B and C), starter (arm C) and participation payment (arm A by default). Leavers are paid what they are owed in final settlement.
 
+**Growth features in the pilot (plan v3 growing-money amendment).** Every arm gets the growth lessons and the calculators equally, so they don't differ between arms. The ready-to-grow path unlocks, under a Proposed rule (product founder and G-L1), when the latest verified AB (at the last accepted cutoff) covers 1 month of the Emergency jar's essential costs. It never depends on the unverified jar split. The **"ready to grow" prompts stay off for research participants until after T_3**, so moving money out to invest can't depress the measured outcome. The registration discloses this hold-back, and the statistician confirms it at G-S. Money moved out to invest is an ordinary withdrawal ([06-money-flow-and-ledger.md](06-money-flow-and-ledger.md) §10).
+
 ### 1.3 Allocation
 
 - The independent statistician generates **permuted blocks of 5 and 10 within each stratum** before enrolment.
@@ -144,7 +146,8 @@ If B and A evidence-submission rates differ by **more than 10 points**, Go also 
 - how often the payment rule and the outcome measure diverge;
 - estimates for each employer;
 - survey items on borrowing in order to save and on feeling pressured;
-- goal behaviour, using user-declared data only (Proposed, to be added to the registration as exploratory): goals created by type (emergency or custom), goals reached, and whether people build an Emergency jar first when it is suggested but not required.
+- goal behaviour, using user-declared data only (Proposed, to be added to the registration as exploratory): goals created by type (emergency or custom), goals reached, and whether people build an Emergency jar first when it is suggested but not required;
+- growth engagement (Proposed, to be added to the registration as exploratory): growth lessons completed and calculators used by type, compared across arms. Ready-to-grow events are only possible after T_3, so they are reported descriptively after the primary analysis and never feed it.
 
 ### 1.11 Power and invitations
 
@@ -240,6 +243,8 @@ Definitions below turn the exploration-summary metrics into measurable terms. Wh
 | Change in high-cost debt | Tracked separately, by survey only | Exploration §5 |
 | Goals reached per participant | Goals marked reached (user-declared, never verified or questioned) ÷ active participants, per period. Counts only, no amounts | Proposed (multi-goal amendment) |
 | Goal take-up | Share of participants with at least one goal beyond the default Emergency jar; share who reach a 1-month Emergency buffer before another goal | Proposed, exploratory |
+| Ready-to-grow reach | Share of eligible active participants (latest verified AB, at the last accepted cutoff, covers 1 month of the Emergency jar's essential costs, never judged on the unverified jar split; for research participants, only after T_3) who unlock the ready-to-grow path, and share who view its checklist. Counts only; we never learn whether or where anyone invests | Proposed (growing-money amendment) |
+| Growth learning | Growth lessons completed per active participant; calculator uses by type | Proposed, exploratory |
 | Lesson → action within 7 days | Share of lesson completions followed by a save or plan change within 7 days | Exploration §5 |
 | Invite-to-randomised conversion | Randomised ÷ invited, per employer | Plan §2f |
 | Evidence submission rate | Cycles with accepted evidence ÷ cycles due, per arm | Plan §2f |
@@ -299,6 +304,10 @@ The exploration-era "early withdrawals that weren't emergencies" metric is **dro
 | `goal_reached` | User marks a goal reached, for example after spending it on its purpose | goal_type |
 | `goal_archived` | User archives a goal without reaching it | goal_type |
 | `allocation_updated` | User changes how the balance is split across jars | jar_count. No amounts (Proposed) |
+| `growth_lesson_completed` | User finishes a growth lesson (inflation, compounding, FDs and RDs, mutual funds and SIPs, risk, checking SEBI registration) | lesson_id, language |
+| `calculator_used` | User runs an on-device calculator | calculator_type (inflation, compounding_sip, goal_need). Never inputs, rates or results; calculator inputs stay on the device (Proposed) |
+| `ready_to_grow_unlocked` | The latest verified AB (at the last accepted cutoff) covers 1 month of the Emergency jar's essential costs and the path unlocks (for research participants, only after T_3). Never based on the jar split | — |
+| `ready_to_grow_viewed` | User opens the ready-to-grow checklist | — |
 | `habit_streak_updated` | Self-reported habit streak extended, flexed or reset | status |
 | `verified_contribution_recorded` | Evidence accepted showing ΔAB > 0 | cycle |
 | `drawdown_detected` | AB falls between cycles | cycle |
@@ -346,3 +355,6 @@ If HR ever needs an individual enrolment list, that is a new decision for G-L3 a
 8. **Monotonicity assumption** for the Lee-bound rule: the statistician confirms.
 9. **Goal analytics** (`goal_*` events, goals-reached KPI, goal counts in employer reports): Proposed; G-L3 confirms that goal types and counts may be processed, and the statistician decides whether goal measures go into the registration as exploratory.
 10. **North-star stages under multi-goal:** whether "buffer created" should stay tied to the Emergency jar or become "first goal reached"; the founders decide.
+11. **Ready-to-grow hold-back** (§1.2): disclosed in the registration; the statistician confirms it at G-S. The growth KPIs and events (§2.2–2.3) are Proposed; G-L3 confirms that keeping calculator inputs on the device and recording type-only events is enough.
+12. **Ready-to-grow unlock rule:** Proposed; the product founder and G-L1 decide (latest verified AB covers 1 month of the Emergency jar's essential costs).
+13. **Growth content boundary:** G-L1 confirms that lessons, calculators and the hand-off stay outside SEBI's investment-adviser and research-analyst rules **[assumption — verify]**.

@@ -10,6 +10,17 @@
 
 The research outcome (§2f) is unchanged: it measures total adjusted-balance growth in the nominated account.
 
+**Amendment 2026-12-21 (growing money).** The founder wants Finance 101 to help users grow their money, not only hold it. Decisions:
+1. **Teach, give tools and hand off; never advise or sell.** All three ship in the MVP:
+   - **Growth lessons:** inflation, interest, compounding, FDs and RDs, mutual funds and SIPs, risk and time horizon, and how to check that a platform or adviser is SEBI-registered. Factual, dated and counsel-reviewed, with no product, fund, bank or platform names.
+   - **Calculators,** worked out on the device: what inflation does to a sum, compounding and SIP growth, and how much a goal needs by its date. The user enters the rates. Any example rate is a labelled illustration, not a forecast.
+   - **A "ready to grow" path.** It unlocks once the user's own 1-month buffer exists, and walks through a checklist: buffer in place, goals funded, risk understood, choose a regulated platform yourself. Users invest on a platform of their own choosing. We never link to one, refer to one, or name one.
+2. **The covenant is unchanged.** No commissions, referrals or product placement. Growth help is conflict-free, and that is part of the pitch.
+3. **Investing is outside the match.** Money moved out of the nominated account to invest counts as a withdrawal: it is never questioned, never claws back a match, and earns nothing. Investment goals stay red in the §2c matrix; we don't track external holdings.
+4. **Pilot protection.** Every arm gets the lessons and calculators equally. The "ready to grow" prompts stay off for research participants until after T_3, so moving money out to invest doesn't depress the measured outcome. The registration discloses this, and the statistician confirms it at G-S.
+5. **Regulatory gate.** G-L1 must confirm the growth content, calculators and hand-off stay outside SEBI's investment-adviser and research-analyst rules, and comply with any rules on associating with unregistered entities **[assumption — verify]**. The new "Growing money" row in the §2c matrix sets the boundary.
+6. **Build.** This adds about 1 build week, mainly the calculators and the ready-to-grow flow, plus counsel review of the growth lessons. That is about ₹3 lakh, covered by the 20% contingency. The named team's Phase 1 estimate must include it (G0 condition 5).
+
 **Basis.** This plan revises plan v2 (v2 §n) after Sol's second review (R2 #n), following the orchestrator's binding triage (`prompts/revise-v3-head.md`). The orchestrator wrote it in-session on 2026-12-21 because the Kiro Planner was throttled. No new web checks were made. The six sources verified on 2026-12-19 are carried forward in §2g. Every other outside claim is tagged **[assumption — verify]** or listed in §2g with an owner and a recheck trigger. All money figures are modelling assumptions. The arithmetic was checked by script.
 
 **Status.** Planning is incomplete on purpose. Signed opinions, the evidence test and the VAPT report cannot exist before the work runs. Two kinds of gate stop us acting early:
@@ -354,6 +365,7 @@ Each opinion must be written, dated and route-specific. Before G-P, each one mus
 |---|---|---|---|
 | Fund target | Arithmetic on costs the user picks; "guides often suggest 3–6 months" | A target based on the user's situation | Any product link |
 | Goal types | Any user-named cash savings goal (phone, fees, travel, festival, wedding); "many people build a 1-month buffer first" | Suggesting an order across the user's own goals from their inputs | Investment, insurance or loan goals; any product or scheme named for a goal |
+| Growing money (growth amendment) | Factual lessons on inflation, interest, compounding, FDs, RDs, mutual funds and SIPs; calculators that use the rates the user enters; generic category explainers; "use a SEBI-registered platform or adviser of your choice" and how to check registration | Example return rates shown as labelled illustrations; suggesting how much to invest based on the user's own data | Naming or ranking any fund, bank, platform or scheme; recommending an allocation; links, referrals or commissions; tracking external investments |
 | Payday amount | The user's own amount, half of it, or skip | An amount the app proposes from salary | Splitting money across products |
 | Where to keep it | "A savings account in your name you can use any time" | A neutral explainer of account categories | Naming a bank, fund or scheme |
 | Lessons | Factual, reviewed and dated | Explaining the tax regimes | Tax-saving product picks or insurance |
@@ -708,7 +720,9 @@ Carried forward from v2 unchanged. The orchestrator verified these sources, acce
    - fund growth and milestones at 1 and 3 months of costs;
    - a monthly payday streak with one flex month every six months and no loss alerts;
    - a withdrawal gets "This is what it's for". The app explains plainly that money put back after a withdrawal isn't matched again until the fund passes its previous high.
-8. **Lessons and coach:** 8–12 reviewed 2-minute lessons in English and Hinglish. The coach is scripted flows with fixed buttons, sends at most 3 nudges a week and respects quiet hours.
+8. **Lessons and coach:** 8–12 reviewed 2-minute lessons in English and Hinglish, plus the growth lessons (growth amendment).
+8a. **Grow your money (growth amendment):** inflation, compounding/SIP and goal-date calculators worked out on the device, using rates the user enters; a "ready to grow" checklist that unlocks after the user's 1-month buffer (held back for research participants until after T_3); no product names, links or referrals.
+8b. **Coach:** The coach is scripted flows with fixed buttons, sends at most 3 nudges a week and respects quiet hours.
 9. **Settings:** notifications, language, consent withdrawal, data download, deletion, support and recovery. A permanent note says we never ask for an OTP, PIN or password. The account continues free after the user leaves the employer.
 
 **Employer and internal tools.**
@@ -775,6 +789,7 @@ Carried forward from v2 unchanged. The orchestrator verified these sources, acce
 | 12 | A VAPT finding needs a redesign | M | M | Code freeze; 2 weeks of reserved remediation; second retest | Enrolment waits; pilot fees refundable only for a launch failure on our side |
 | 13 | Ethics rejects the design late | L | H | Pre-review before G0 | Fix and re-review before enrolment |
 | 14 | Fixed cost ramps faster than employers arrive | M | H | Employer-count P&L; automate review before about 25 employers | Contribution below F(n) for 3 months after the first crossing |
+| 15 | Growth content read as advice, or users move their buffer into risky investments and blame us for losses | M | H | §2c Growing money row; buffer-first unlock; G-L1 review; neutral copy | Any red item found live: remove within 24 hours; review the copy |
 
 ## 6. Founder decisions
 
@@ -797,5 +812,6 @@ Carried forward from v2 unchanged. The orchestrator verified these sources, acce
 | Participant-funding mechanism | New: G0 requires a counsel-approved mechanism securing every participant amount without the money passing through the company | New, approved 2026-12-21 | Commitments on paper weren't secured (R2 #3) |
 | Goals (multi-goal amendment) | One nominated account with many user-named goal jars; an Emergency jar by default with a 1-month-buffer suggestion; goal spending celebrated | New, approved 2026-12-21 | The product builds savings for every goal, not only an emergency fund |
 | Match scope | All goals, through total account growth above H, same ₹500 cap per cycle | New, approved 2026-12-21 | The employer funds saving, not purchases; allocation can't be verified per goal |
+| Growing money | Teach (growth lessons), tools (calculators that use the user's own rates) and a ready-to-grow hand-off, all in the MVP; no advice, product names, links or commissions; covenant unchanged; hand-off prompts held back in the pilot until after T_3 | New, approved 2026-12-21 | Users should grow their money, not only hold it, without conflicts |
 | High-water reset | At each programme-year renewal, H resets to the adjusted balance at the previous year's last accepted cutoff | New, approved 2026-12-21 | Otherwise spending one goal blocks matches on the next |
 | Ineligible invitees | New: a polite decline and a consumer waiting list; no free app in the MVP | New, approved 2026-12-21 | The free app was unscoped and uncosted (R2 #11) |

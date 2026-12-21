@@ -268,11 +268,71 @@ Without the reset, this employee would earn nothing until their balance passed �
 
 ---
 
+## Grow your money: learn, calculate, hand off
+
+**Source:** plan v3 "Amendment 2026-12-21 (growing money)", the "Growing money" row of the §2c matrix, and §3 items 8 and 8a. Finance 101 teaches, gives tools and hands off. It never advises or sells. The covenant is unchanged: no commissions, referrals or product placement, so this help has no conflict of interest. G-L1 must confirm that the content, calculators and hand-off stay outside SEBI's investment-adviser and research-analyst rules, and comply with any rules on associating with unregistered entities **[assumption — verify]**.
+
+### GR1. Growth lessons
+
+1. **Lessons → Grow your money.** Short, reviewed, dated lessons in English and Hinglish on inflation, interest, compounding, FDs and RDs, mutual funds and SIPs, risk and time horizon, and how to check that a platform or adviser is SEBI-registered.
+2. Each lesson states facts and carries an "as of" date. It names no product, fund, bank or platform.
+3. Lessons end with one fixed button, such as [Try the calculator] or [Back to my goals]. Off-script questions get the fixed boundary answer.
+4. Available to every arm equally, from the start.
+
+### GR2. The three calculators
+
+1. **Grow your money → Calculators.** Three calculators, all worked out on the device:
+   - **Inflation:** what inflation does to a sum over a number of years;
+   - **Compounding and SIP:** how a lump sum or a monthly amount could grow;
+   - **Goal by date:** how much a goal needs each month to reach its target by its date.
+2. **The user enters the rates.** If a field shows an example rate, it is labelled "Illustration only, not a forecast". Any screen that shows returns also says "Past returns don't guarantee future returns".
+3. **Inputs stay on the device.** *Proposed (not yet decided; G-L3):* calculator inputs and results are never sent to us. Analytics records only `calculator_used` with the calculator type, never amounts or rates.
+4. **Goal by date** may read a goal's target and date from the user's own goals on the device, and its result is a suggestion the user can accept as their plan amount, or not. *Proposed (not yet decided; G-L1):* this is shown as the user's own arithmetic, not a recommendation, because suggesting how much to invest from the user's data is amber.
+5. Available to every arm equally, from the start.
+
+### GR3. "Ready to grow": unlock, checklist and hand-off
+
+1. **Unlock.** The path unlocks once the user's own 1-month buffer exists. *Proposed (not yet decided; product founder):* "exists" means the verified account total at the last accepted cutoff covers 1 month of the essential costs set on the Emergency jar, since goal splits are never verified.
+2. **Pilot hold-back.** For research participants the ready-to-grow prompts stay off until after T_3, so moving money out to invest doesn't depress the measured outcome. Lessons and calculators are not held back. The registration discloses this, and the statistician confirms it at G-S.
+3. **Checklist.** The user ticks through four items, each with a short lesson link:
+   - my 1-month buffer is in place;
+   - my goals are funded the way I want;
+   - I understand the risk and my time horizon;
+   - I'll choose a regulated platform myself and check it is SEBI-registered.
+4. **Hand-off.** The last screen says: "Invest on a SEBI-registered platform or with an adviser of your own choice. Check the platform is SEBI-registered. We don't recommend, link to or earn from any platform." No links, names, rankings or allocations.
+5. **Analytics:** `ready_to_grow_unlocked` and `ready_to_grow_viewed` only, with no amounts.
+
+### GR4. Moving money out to invest
+
+1. The user moves money from the nominated account to a platform they chose, outside the app.
+2. It is an ordinary withdrawal: never questioned, never claws back a match, and earns nothing. It doesn't lower H within the programme year (3a, G3).
+3. We don't track holdings held elsewhere, and investment goals stay red: there is no "investment" goal type.
+4. *Proposed (not yet decided; product founder):* if the user marks a goal reached because they invested it, the app celebrates it like any other goal reached (G2).
+
+### Ready-to-grow flow
+
+```mermaid
+flowchart TD
+    Learn["Growth lessons and calculators - all arms, from the start"] --> Research{"Research participant before T_3?"}
+    Research -->|"Yes"| Hold["Ready-to-grow prompts held back until after T_3"]
+    Hold --> Learn
+    Research -->|"No"| Buffer{"Verified 1-month buffer in place?"}
+    Buffer -->|"No"| Save["Keep saving - buffer suggestion only"]
+    Save --> Learn
+    Buffer -->|"Yes"| Unlock["Ready to grow unlocked"]
+    Unlock --> List["Checklist - buffer, goals funded, risk understood, choose a regulated platform"]
+    List --> Handoff["Hand-off - invest on a SEBI-registered platform of your own choice, no links or names"]
+    Handoff --> Out["User moves money out to invest"]
+    Out --> Withdrawal["Treated as an ordinary withdrawal - no question, no clawback, no match"]
+```
+
+---
+
 ## 3. Employee: life events
 
 ### 3a. Withdrawal and rebuild
 
-1. The employee takes money out of the account. The app learns this only from the next statement; we never question it. If it was for a goal, the employee can mark that goal reached (G2).
+1. The employee takes money out of the account, for any reason, including to invest elsewhere (GR4). The app learns this only from the next statement; we never question it. If it was for a goal, the employee can mark that goal reached (G2).
 2. The app replies: "This is what it's for."
 3. The progress screen explains the high-water mark in plain words. *Proposed copy:* "Your employer matches new growth across all your goals. Your savings' highest point so far this year is ₹X. When you put money back, it rebuilds your goals, but the match starts again once you pass ₹X. Nothing you've already earned is taken back."
 4. Withdrawals never reverse an earned award and never lower H within a programme year. Money withdrawn and put back can't earn twice.
@@ -490,7 +550,11 @@ More than 2% of award lines wrong in a cycle triggers a pause (stopping rule). S
 | Cycle statement upload | Evidence for T_k | None |
 | Award detail | Gross amount, date, state, tax caveat | B and C only (A sees its payment after T_3; C also sees the starter) |
 | Withdrawal reply and high-water explainer | "This is what it's for" | Explainer copy for B and C. *Proposed:* A gets the reply without match wording |
-| Lessons | 8–12 reviewed 2-minute lessons, English and Hinglish | None |
+| Lessons | 8–12 reviewed 2-minute lessons, English and Hinglish, plus growth lessons | None |
+| Grow your money hub | Entry to growth lessons, calculators and ready to grow | None for lessons and calculators |
+| Calculators (inflation, compounding and SIP, goal by date) | On-device arithmetic with user-entered rates and illustration labels | None |
+| Ready-to-grow checklist | Unlocks after a 1-month buffer; four-item checklist | Held back for research participants until after T_3 (all arms alike) |
+| Hand-off | "Choose a SEBI-registered platform yourself"; no links or names | As above |
 | Coach | Scripted flows, fixed buttons | None |
 | Settings | Notifications, language, consents, download, deletion, support, recovery, account change | None |
 | Recovery web form | New-number recovery | None |
@@ -511,6 +575,8 @@ More than 2% of award lines wrong in a cycle triggers a pause (stopping rule). S
 - **Habit streak.** *Proposed (not yet decided; product founder):* a monthly, self-reported habit streak updated on [Done], with one flex month every six months and no daily streaks. It is never shown as verified saving; the verified contribution metric lives in analytics only.
 - **Anti-phishing copy, word for word:** "Finance 101 asks for its own login code only inside the app. Our support never asks for it, and we never ask for a bank or UPI OTP, PIN or password." We never call. Repeated in Settings and on recovery and support screens.
 - **Withdrawals are never questioned or classified.** No metric or prompt asks why money was taken out.
+- **Growth copy rules:** never "you should invest" or "best fund"; no return promises; "Past returns don't guarantee future returns" wherever returns appear; "Check the platform is SEBI-registered" on every hand-off; example rates are labelled "Illustration only, not a forecast"; never name, rank or link any fund, bank, platform or scheme, and never recommend an allocation.
+- **Teach, give tools, hand off.** "Save for every goal, then learn to grow it, with your employer adding to your savings." The help is conflict-free because we earn nothing from any platform.
 - **Gross, not net,** unless payroll supplies the net figure.
 - **Coach tone:** a calm older sibling; one idea and one button per message; lakh and crore; English or Hinglish.
 - **Education, not advice:** never name a bank, fund or scheme.
@@ -529,3 +595,7 @@ More than 2% of award lines wrong in a cycle triggers a pause (stopping rule). S
 9. **Goal allocation rules:** default split, whether the split may exceed the last verified balance, and the neutral prompt when the verified total falls below it (G1): product founder.
 10. **Goal data in deletion and data download** (goal names are personal data): G-L3.
 11. **Whether the coach may suggest an order across the user's own goals** (amber in the matrix): G-L1.
+12. **Growth content, calculators and hand-off outside SEBI adviser and research-analyst rules**, including whether labelled example rates and the goal-by-date amount (both amber) may be shown: G-L1.
+13. **What counts as "1-month buffer exists"** for the ready-to-grow unlock (GR3): product founder.
+14. **Calculator inputs kept on the device only** (GR2): G-L3.
+15. **Ready-to-grow hold-back until after T_3** for research participants: statistician at G-S, disclosed in the registration.
