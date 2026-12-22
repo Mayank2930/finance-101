@@ -126,7 +126,7 @@ Any Go result has an upper bound above 7, so it can't also be ruled out.
 
 At the planned sample the point-estimate condition doesn't bind. Clearing zero already needs an estimate above about 9.5–10 points (1.96 × SE, with SE about 4.8–5.1 points). The condition starts to matter only above about 257 per arm. It exists so that a larger extension cohort can't turn a commercially small effect into a Go.
 
-**This is the efficacy rule only.** It feeds the Phase 3 decision, which also weighs safety, renewals and gross margin. The Phase 3 table is applied top to bottom and the first matching row decides: Safety hold (checked first), Go, Inconclusive, Margin hold (Proposed default; founder to confirm), Stop. An efficacy Go with an unresolved stop event, or with margin below 60%, is not a Phase 3 Go. See [08-delivery-roadmap.md](08-delivery-roadmap.md) §7.
+**This is the efficacy rule only.** It feeds the Phase 3 decision, which also weighs safety, renewals and gross margin. The Phase 3 table is applied top to bottom and the first matching row decides: Safety hold (checked first), Go, Inconclusive, Margin hold, Stop. An efficacy Go with an unresolved stop event, or with margin below 60%, is not a Phase 3 Go. See [08-delivery-roadmap.md](08-delivery-roadmap.md) §7.
 
 ### 1.9 Differential-submission rule
 

@@ -168,7 +168,7 @@ All of these are **[assumption — verify]** against the AA network's live data 
 
 ### 3.6 Revocation
 
-The user can revoke any consent from Settings at any time, or from the AA's own app **[assumption — verify]**. On revocation, fetches stop at once. **Proposed:** fetched raw data is deleted within 30 days, matching the plan's account-erasure window (plan v3 §2d), and derived figures (categories, score) are deleted with it. The score falls back to user-declared inputs and says so.
+The user can revoke any consent from Settings at any time, or from the AA's own app **[assumption — verify]**. On revocation, fetches stop at once. **Proposed:** fetched raw data is deleted within 30 days, matching the plan's account-erasure window (plan v3 §2d), and derived figures (categories, score) are deleted with it. The score falls back to user-declared inputs and says so; if cover, savings or debt is then unknown, no total is shown (§6.3).
 
 ### 3.7 What we never do
 
@@ -222,19 +222,30 @@ A **transparent wellness score from 0 to 100** that answers "how steady is my mo
 - It carries **no product recommendations**. No action names a bank, fund, insurer or platform.
 - It is **not shared with the employer**, individually or in aggregate **(Proposed)**.
 
-### 6.3 Proposed formula
+### 6.3 Formula
 
-**Proposed (not yet decided); G-L1 must sign off.** The same weights apply to everyone. Weighting by a user's own risk data is amber, so we avoid it.
+**Decided by the founder, 2026-12-22; G-L1 must sign off before Phase 4.** The same weights apply to everyone. Weighting by a user's own risk data is amber, so we avoid it.
 
 | Component | Weight | Definition | Full points at | Zero at | Data source |
 |---|---|---|---|---|---|
-| Emergency cover | 30 | Accessible balances ÷ monthly essential costs, in months | 6 months | 0 months | AA deposits the user marks accessible; essential costs from the Emergency jar presets |
+| Emergency cover | 30 | Accessible balances ÷ monthly essential costs, in months; stepped, see below | 6 months | 0 months | AA deposits the user marks accessible; essential costs from the Emergency jar presets |
 | Savings rate | 20 | (Inflows − outflows) ÷ inflows, averaged over 3 months | 20% | 0% or less | AA transactions; transfers between the user's own accounts excluded |
 | Debt-to-income | 20 | Monthly EMIs and card minimums ÷ monthly take-home | 0% | 40% or more | AA loan and card data if available, else user-declared |
 | Goal progress | 20 | Share of dated goals "on track" or "ahead"; goals without a date count as on track if growing | 100% | 0% | Goal jars and timelines (§7) |
 | Protection basics | 10 | Three yes/no checks: health cover in place; life cover if anyone depends on the user's income; nominees set on accounts | 3 of 3 | 0 of 3 | User-declared; AA insurance data if available **[assumption — verify]** |
 
-Each component scores linearly between its zero and full points; the total is rounded. Thresholds are illustrative design choices, not financial standards. A component with no data shows as "not yet known", and the other weights are rescaled, with a note saying so.
+**Emergency cover rewards the first month most.** Points rise in a straight line between these steps:
+
+| Months of cover | 0 | 1 | 3 | 6 or more |
+|---|---|---|---|---|
+| Points (of 30) | 0 | 15 | 25 | 30 |
+
+Every other component scores linearly between its zero and full points. The total is rounded. Thresholds are illustrative design choices, not financial standards.
+
+**Missing data never raises the score.** Weights are never rescaled.
+
+- **Emergency cover, savings rate and debt-to-income must all be known,** from AA data or declared by the user. Until then the app shows no total and no band, only the parts it knows and what is missing.
+- **Goal progress and protection basics** score 0 while they are missing or unanswered. They show as "not yet known", with the points still available.
 
 ### 6.4 Score bands (Proposed)
 
@@ -274,7 +285,9 @@ flowchart LR
     C4["Goal progress, 20"]
     C5["Protection basics, 10"]
   end
+  K{"Cover, savings and debt all known?"}
   Score["Wellness score 0-100 and band"]
+  NoTotal["No total: show known parts and what is missing"]
   subgraph Actions["Generic ways to raise it"]
     X1["Build cover"]
     X2["Save on payday first"]
@@ -288,11 +301,13 @@ flowchart LR
   I4 --> C3
   I5 --> C4
   I6 --> C5
-  C1 --> Score
-  C2 --> Score
-  C3 --> Score
-  C4 --> Score
-  C5 --> Score
+  C1 --> K
+  C2 --> K
+  C3 --> K
+  C4 --> K
+  C5 --> K
+  K -->|"Yes"| Score
+  K -->|"No"| NoTotal
   Score --> X1
   Score --> X2
   Score --> X3
@@ -310,14 +325,14 @@ A user takes home ₹40,000 a month. Their essential costs are ₹20,000 a month
 
 | Component | Inputs | Calculation | Points |
 |---|---|---|---|
-| Emergency cover | ₹30,000 accessible | 30,000 ÷ 20,000 = 1.5 months; 1.5 ÷ 6 × 30 | 7.5 |
+| Emergency cover | ₹30,000 accessible | 30,000 ÷ 20,000 = 1.5 months; 15 for the first month + 0.5 ÷ 2 × 10 | 17.5 |
 | Savings rate | Saves ₹4,000 a month | 4,000 ÷ 40,000 = 10%; 10 ÷ 20 × 20 | 10.0 |
 | Debt-to-income | ₹6,000 EMI | 6,000 ÷ 40,000 = 15%; (1 − 15 ÷ 40) × 20 | 12.5 |
 | Goal progress | 2 dated goals: one on track, one behind | 50% × 20 | 10.0 |
 | Protection basics | Health cover yes, nominees yes, no dependants so life cover counts as met | 3 of 3 × 10 | 10.0 |
-| **Total** | | | **50 (Building)** |
+| **Total** | | | **60 (Steady)** |
 
-The largest gap is emergency cover (22.5 points left), so the app's first suggestion is "Build cover: add to your Emergency jar until it covers one month, then three." Reaching 3 months (₹60,000) would add 7.5 points, taking the score to 57.5, which rounds to 58.
+The largest gap is emergency cover (12.5 points left), so the app's first suggestion is "Build cover: add to your Emergency jar until it covers one month, then three." Reaching 3 months (₹60,000) would add 7.5 points, taking the score to 67.5, which rounds to 68.
 
 ---
 
@@ -458,7 +473,7 @@ flowchart LR
 | 2 | How Finance 101 may receive AA data: through the FIU partner's systems, as its service provider, or otherwise **[assumption — verify]** | Regulatory counsel | G-V for pilot verification; Phase 4 gate for aggregation |
 | 3 | AA partner selection and contract terms, including exit | Founders | Phase 4 gate |
 | 4 | Consent defaults: history range, duration, fetch frequency (§3.3, §3.5) | Product founder, privacy counsel | Phase 4 DPIA |
-| 5 | Wellness score weights, thresholds and bands (§6.3, §6.4) | Product founder; G-L1 | Before Phase 4 build |
+| 5 | Wellness score bands (§6.4), including whether "Steady" should also need 3 months of cover; G-L1 sign-off on the decided formula (§6.3) | Product founder; G-L1 | Before Phase 4 build |
 | 6 | Whether protection basics may use AA insurance data, or stay user-declared only | Counsel (G-L1, G-L3) | Phase 4 |
 | 7 | Whether the amber investment summary ("x% in equity") is allowed | G-L1 | Phase 4 |
 | 8 | On-track tolerance band (10% Proposed) and the "recent saving" window | Product founder | Before MVP build |

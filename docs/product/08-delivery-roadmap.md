@@ -153,7 +153,11 @@ flowchart TD
     GOQ -->|"No"| INCQ{"Row 3 check: efficacy Inconclusive and at least 2 renewals at minimum ACV?"}
     INCQ -->|"Yes"| INC["Inconclusive: one registered extension cohort"]
     INCQ -->|"No"| MHQ{"Row 4 check: efficacy Go and at least 2 renewals, margin below 60%?"}
-    MHQ -->|"Yes"| MH["Margin hold (Proposed): up to 2 quarters cutting cost to serve, then re-measure"]
+    MHQ -->|"Yes"| RWQ{"At least 12 months of runway?"}
+    RWQ -->|"Yes"| MH["Margin hold: up to 2 quarters cutting cost to serve and testing a higher price, then re-measure"]
+    RWQ -->|"No"| PRS["Founders choose: price rise or stop"]
+    MH -.->|"60% or more"| GO
+    MH -.->|"Still below 60%"| PRS
     MHQ -->|"No"| STOP["Row 5: stop the match model, paid consumer tier only if retention supports it"]
     HOLD -.->|"Not resolved"| STOP
     G0F --> STOP
@@ -230,7 +234,7 @@ The efficacy rule is in [07-pilot-and-analytics.md](07-pilot-and-analytics.md) �
 | 1 | **Safety hold** (checked first) | Any stop event is unresolved | No Go and no extension while it is open. Resolve it within 8 weeks, then apply the rest of this table. If it can't be resolved, stop the match model |
 | 2 | **Go** | Efficacy rule is Go; at least 2 of 3 employers sign renewals or expansions at or above the minimum ACV; measured gross margin at least 60% at the renewal price, counting only automation already built; no stop event unresolved | Raise the next round; run the post-results sales cycle; automate review triage and match files |
 | 3 | **Inconclusive** | Efficacy rule is Inconclusive, and at least 2 renewals at the minimum ACV | One extension only: a second registered cohort at the renewing employers, same rule, sample size fixed in advance by the statistician. No efficacy claims meanwhile. If still inconclusive, treat the effect as not shown: sell the operational product without efficacy claims or stop, and the founders decide |
-| 4 | **Margin hold** (Proposed default; founder to confirm) | Efficacy rule is Go and at least 2 renewals at the minimum ACV, but measured gross margin is below 60% | Don't raise on these results yet. Spend up to 2 quarters cutting cost to serve (review automation first), then re-measure. At 60% or more, Go. Below 60% after 2 quarters, the founders choose between a price rise and stopping |
+| 4 | **Margin hold** (confirmed by the founder 2026-12-22) | Efficacy rule is Go and at least 2 renewals at the minimum ACV, but measured gross margin is below 60% | Don't raise on these results yet. **With at least 12 months of runway:** spend up to 2 quarters cutting cost to serve (review automation first), and quote new prospects a higher price during the hold to test it; then re-measure. At 60% or more, Go. Below 60% after 2 quarters, the founders choose between a price rise and stopping, using the price-test evidence. **With less than 12 months of runway:** no hold; the founders make that choice at once, because a 2-quarter hold could itself trigger the 6-month runway stop (risk 9) |
 | 5 | **Stop** | Effect ruled out; or fewer than 2 renewals at the minimum ACV, whatever the efficacy result; or G0 failed | Stop the match model. Test the paid consumer tier only if retention supports it; otherwise stop |
 
 The post-results sales cycle is modelled in full: up to 6 months to signature plus up to 8 weeks of security review. Pitching during the pilot is upside, not a planning assumption. Ten paying employers is a financing milestone, not break-even.
@@ -394,7 +398,7 @@ Plan v3 requires support, recovery and incident runbooks to be **rehearsed befor
 
 ## Open decisions
 
-1. **Margin hold** (Phase 3 row 4): Proposed default; the founder confirms.
+1. **Margin hold** (Phase 3 row 4): confirmed 2026-12-22, with the 12-month runway condition and the price test. Still open: how much higher the test price is.
 2. **Participation payment for all arms or arm A only:** G-S and final registration. Both budgets (₹3.5 lakh or ₹5.0 lakh per employer, plus on-cost) must be fundable at G0.
 3. **Phase 1 vendor timing:** payroll dry runs (weeks 12–14) and final ethics approval (weeks 12–15) run alongside the VAPT and retest, as plan v3's table and corrected text now agree. Store review time is vendor-dependent; the named team's person-loaded schedule (G0 condition 5) replaces these estimates.
 4. **Runbooks marked Proposed:** to be confirmed before Phase 1 exit; the account-change and research-withdrawal runbooks also wait on G-L2, G-L3 and the ethics committee.

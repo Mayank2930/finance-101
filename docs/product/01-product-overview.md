@@ -287,7 +287,7 @@ Under this proposal, a "verified contribution" in a cycle means the cycle's acce
 
 ### 6.2 The research outcome
 
-The registered primary outcome is separate from the north star and unchanged by the multi-goal amendment (plan v3 §2f): **AB at T_3 minus AB at baseline is at least ₹1,500**, measured on the whole nominated account, comparing arm B with arm A as an intention-to-treat risk difference. The threshold is to be confirmed from discovery data before registration. The efficacy rule (Go, Inconclusive, Effect ruled out) is in [07-pilot-and-analytics.md](07-pilot-and-analytics.md). The Phase 3 business decision applies plan v3 §1 top to bottom, first match wins: Safety hold (checked first), Go, Inconclusive, Margin hold (Proposed default; founder to confirm), Stop. See [08-delivery-roadmap.md](08-delivery-roadmap.md).
+The registered primary outcome is separate from the north star and unchanged by the multi-goal amendment (plan v3 §2f): **AB at T_3 minus AB at baseline is at least ₹1,500**, measured on the whole nominated account, comparing arm B with arm A as an intention-to-treat risk difference. The threshold is to be confirmed from discovery data before registration. The efficacy rule (Go, Inconclusive, Effect ruled out) is in [07-pilot-and-analytics.md](07-pilot-and-analytics.md). The Phase 3 business decision applies plan v3 §1 top to bottom, first match wins: Safety hold (checked first), Go, Inconclusive, Margin hold, Stop. See [08-delivery-roadmap.md](08-delivery-roadmap.md).
 
 ### 6.3 Supporting metrics
 
@@ -305,7 +305,7 @@ The registered primary outcome is separate from the north star and unchanged by 
 
 - **Guardrails:** nudge opt-outs; complaints; any breach of the advice boundary; the share of participants who say they borrowed to save (10% or more goes to ethics review); credible reports of pressure to enrol (plan v3 §2f stopping rules).
 - **Operational:** award lines wrong in a cycle (more than 2% pauses matches); review minutes per submission; tickets per participant; employer admin hours (plan v3 Phase 2, step 2.5).
-- **Commercial:** qualified pitches to signatures; renewals at or above the minimum ACV; gross margin at the renewal price (Go requires at least 60%; below that with Go efficacy and 2 renewals, the outcome is Margin hold, plan v3 §1 Phase 3).
+- **Commercial:** qualified pitches to signatures; renewals at or above the minimum ACV; gross margin at the renewal price (Go requires at least 60%; below that with Go efficacy and 2 renewals, the outcome is Margin hold, which needs at least 12 months of runway, plan v3 §1 Phase 3).
 
 We do not track "non-emergency" withdrawals, because that would mean asking why someone withdrew. If withdrawal reasons are ever needed, they come from an optional periodic survey that is never triggered by a withdrawal (Proposed, not yet decided).
 
@@ -355,7 +355,7 @@ The savings wedge is how we earn trust, data and revenue first. The destination 
 - **North star and streak definitions:** Proposed; product founder decides before build (§5.4, §6.1).
 - **Participation payment, arm A only or all arms:** default arm A only, pending G-S and final registration (§5.3).
 - **Research withdrawal and when the participation payment is due:** Proposed default; ethics committee and G-L3 decide; uncertain (§5.3).
-- **Margin hold in Phase 3:** Proposed default; founder to confirm (§6.2).
+- **Margin hold in Phase 3:** confirmed 2026-12-22 (§6.2). Still open: the higher price to test during a hold.
 - **Post-pilot sales segment (200–2,000 staff):** Proposed; founders decide after Phase 3 (§2.2).
 - **Any HR need to see an enrolment list:** not allowed today; would need G-L3 and the contract (§3).
 - **Goals-reached KPI and goal events:** Proposed; product founder decides before build (§6.3).
@@ -366,5 +366,5 @@ The savings wedge is how we earn trust, data and revenue first. The destination 
 - **Phase 4 scope, budget and gates:** Proposed; no fixed scope or budget; decided after Phase 3 Go (§7a, [09-vision-and-platform.md](09-vision-and-platform.md)).
 - **AA for pilot verification:** decided, yes (§7a). Still open: the partner, the agreement of counsel and the statistician, and the added estimate.
 - **Own licence (for example SEBI investment-adviser registration):** a later option, not decided (§7a).
-- **Wellness score formula and the investment display:** G-L1 sign-off before Phase 4 (§7a).
+- **Wellness score formula (decided 2026-12-22, see 09 §6.3) and the investment display:** G-L1 sign-off before Phase 4 (§7a).
 - **Unverified market and regulatory claims** tagged **[assumption — verify]** must be checked before use in a pitch (§1, §3.2).
