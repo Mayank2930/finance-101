@@ -337,7 +337,7 @@ The savings wedge is how we earn trust, data and revenue first. The destination 
 - **Investments:** shown read-only. Naming, ranking or recommending a holding stays red; G-L1 must confirm this before Phase 4 **[assumption — verify]**.
 - **Money:** the covenant is unchanged. Employer fees plus, from Phase 4, an optional consumer subscription. No data sales, commissions or ads.
 - **Gates:** an AA partner contract and regulatory opinion; a DPIA for aggregated data; a security uplift (re-run the VAPT and review encryption scope); consumer-tier pricing; G-L1 sign-off on the investment display and the wellness score. Risk 16 in plan v3: aggregation multiplies privacy and breach impact; if a gate fails, we stay on the wedge product.
-- **Early option, not decided:** if an AA partner can be contracted by G-V, verified AA balances could replace statement uploads for consenting pilot users. The founders decide at G-V, with counsel and the statistician.
+- **AA for pilot verification (decided 2026-12-21):** verified AA balances replace statement uploads for consenting pilot users. It goes live only if a regulated AA partner is contracted by G-V, counsel and the statistician agree, and AA passes the G-V evidence test. Otherwise the pilot runs on statement uploads as planned.
 
 ## 8. Where to read next
 
@@ -364,7 +364,7 @@ The savings wedge is how we earn trust, data and revenue first. The destination 
 - **Ready-to-grow hold-back in the pilot:** the statistician confirms it at G-S, and the registration discloses it (§5a).
 - **Fee-only advice after the pilot:** Proposed only, not decided; see the roadmap in [02-features.md](02-features.md).
 - **Phase 4 scope, budget and gates:** Proposed; no fixed scope or budget; decided after Phase 3 Go (§7a, [09-vision-and-platform.md](09-vision-and-platform.md)).
-- **AA for pilot verification:** an early option; founders decide at G-V with counsel and the statistician (§7a).
+- **AA for pilot verification:** decided, yes (§7a). Still open: the partner, the agreement of counsel and the statistician, and the added estimate.
 - **Own licence (for example SEBI investment-adviser registration):** a later option, not decided (§7a).
 - **Wellness score formula and the investment display:** G-L1 sign-off before Phase 4 (§7a).
 - **Unverified market and regulatory claims** tagged **[assumption — verify]** must be checked before use in a pitch (§1, §3.2).

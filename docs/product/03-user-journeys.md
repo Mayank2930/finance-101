@@ -617,5 +617,5 @@ The covenant is unchanged: no data sales, no commissions, no ads. From Phase 4 a
 14. **Calculator inputs kept on the device only** (GR2): G-L3.
 15. **Ready-to-grow hold-back until after T_3** for research participants: statistician at G-S, disclosed in the registration.
 16. **How "on track" is worked out** (the saving window and the minimum history, G1): product founder.
-17. **AA balances instead of statement uploads** for consenting pilot users, an early option: founders at G-V, with counsel and the statistician. If adopted, the baseline and cycle statement steps in journeys 1 and 2 change.
+17. **AA balances instead of statement uploads** for consenting pilot users: decided, yes, if the G-V conditions are met (partner contracted, counsel and the statistician agree, AA passes the evidence test). The baseline and cycle statement steps in journeys 1 and 2 then gain an AA consent path, still to be designed; statement upload stays as the fallback.
 18. **Phase 4 scope and journeys:** after a Phase 3 Go, subject to the Phase 4 gates (see [09-vision-and-platform.md](09-vision-and-platform.md)).

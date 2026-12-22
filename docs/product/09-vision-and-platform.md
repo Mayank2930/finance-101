@@ -83,7 +83,7 @@ Boundaries come from the plan v3 §2c SEBI coaching matrix: green is allowed, am
 | Wellness score | Phase 4 | AA data plus user-declared inputs | Green: published formula, generic actions. Amber: weighting from the user's own risk data. Red: calling it a credit score; any product tied to it |
 | Goals across all accounts | Phase 4 | AA balances plus goal jars | Green **(Proposed)**: same arithmetic, wider input |
 | Personalised lesson choice | Phase 4 | Score components | Green **(Proposed)**: choosing a factual lesson, not advising |
-| AA for pilot verification | Early option, not decided | AA balance of the nominated account | Founders decide at G-V with counsel and the statistician |
+| AA for pilot verification | Pilot, if the G-V conditions are met (decided 2026-12-21) | AA balance of the nominated account | Counsel and the statistician must agree by G-V |
 | Own licence (for example SEBI investment-adviser registration) | Later option, not decided | — | Not planned |
 
 ---
@@ -98,7 +98,7 @@ All Phase 4 data comes through India's Account Aggregator (AA) network, with the
 - an **Account Aggregator**, an RBI-licensed entity, carries the user's consent and the encrypted data, and does not read it;
 - a **financial information user (FIU)** is the regulated entity that requests and receives the data.
 
-Plan v3 records that only regulated FIUs can receive AA data **[assumption — verify]**. Finance 101 is not a regulated entity today, so the **Proposed** model is that a regulated partner acts as the FIU and makes the data available to Finance 101 under a contract that G-L1 and G-L3 approve. Whether we can receive the data directly, as an agent or technology service provider of the FIU, or only through the FIU's own systems is a question for the regulatory opinion **[assumption — verify]**. We name no partner or AA here; selection is a Phase 4 gate.
+Plan v3 records that only regulated FIUs can receive AA data **[assumption — verify]**. Finance 101 is not a regulated entity today, so the **Proposed** model is that a regulated partner acts as the FIU and makes the data available to Finance 101 under a contract that G-L1 and G-L3 approve. Whether we can receive the data directly, as an agent or technology service provider of the FIU, or only through the FIU's own systems is a question for the regulatory opinion **[assumption — verify]**. We name no partner or AA here; selection is a Phase 4 gate for aggregation, and is needed by G-V for pilot verification (§3.8).
 
 ### 3.2 Consent flow
 
@@ -175,9 +175,9 @@ The user can revoke any consent from Settings at any time, or from the AA's own 
 - **No SMS reading.** Plan v3 rules it out, and it stays out in Phase 4.
 - **No screen scraping** and no collection of bank credentials.
 
-### 3.8 Early option: AA for pilot verification (not decided)
+### 3.8 AA for pilot verification (decided)
 
-If an AA partner can be contracted by G-V, verified AA balances could replace statement uploads for consenting pilot users, removing most of the forgery risk (vision amendment decision 7). The founders decide at G-V with counsel and the statistician. Neither [06-money-flow-and-ledger.md](06-money-flow-and-ledger.md) nor [05-security-privacy.md](05-security-privacy.md) assumes it.
+**Decided, yes (founder, 2026-12-21).** Verified AA balances replace statement uploads for consenting pilot users, removing most of the forgery risk (vision amendment decision 7). It goes live only if a regulated AA partner is contracted by G-V, counsel and the statistician agree, and AA passes the G-V evidence test. Otherwise the pilot runs on statement uploads as planned. This is the one use of AA data before Phase 4: it covers the nominated account's balance only, and no aggregation features come with it. See [06-money-flow-and-ledger.md](06-money-flow-and-ledger.md) and [05-security-privacy.md](05-security-privacy.md).
 
 ---
 
@@ -454,8 +454,8 @@ flowchart LR
 
 | # | Decision | Owner | When |
 |---|---|---|---|
-| 1 | Whether to use AA for pilot verification (replacing statement upload for consenting users) | Founders, with counsel and the statistician | G-V |
-| 2 | How Finance 101 may receive AA data: through the FIU partner's systems, as its service provider, or otherwise **[assumption — verify]** | Regulatory counsel | Phase 4 gate |
+| 1 | Which regulated partner supplies AA balances for pilot verification (use of AA is decided) | Founders, with counsel and the statistician | G-V |
+| 2 | How Finance 101 may receive AA data: through the FIU partner's systems, as its service provider, or otherwise **[assumption — verify]** | Regulatory counsel | G-V for pilot verification; Phase 4 gate for aggregation |
 | 3 | AA partner selection and contract terms, including exit | Founders | Phase 4 gate |
 | 4 | Consent defaults: history range, duration, fetch frequency (§3.3, §3.5) | Product founder, privacy counsel | Phase 4 DPIA |
 | 5 | Wellness score weights, thresholds and bands (§6.3, §6.4) | Product founder; G-L1 | Before Phase 4 build |

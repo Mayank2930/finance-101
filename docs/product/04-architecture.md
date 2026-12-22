@@ -962,7 +962,7 @@ flowchart LR
     AGGDB -.->|"blocked"| WALL
 ```
 
-**Early option, not decided: AA for verification.** If an AA partner can be contracted by G-V, verified AA balances could replace statement uploads for consenting pilot users. The founders decide at G-V, with counsel and the statistician. The evidence module would then accept an AA balance as an evidence source alongside statements.
+**AA for pilot verification (decided 2026-12-21).** Verified AA balances replace statement uploads for consenting pilot users. It goes live only if a regulated AA partner is contracted by G-V, counsel and the statistician agree, and AA passes the G-V evidence test. Otherwise the pilot runs on statement uploads as planned. The evidence module therefore accepts an AA balance as an evidence source alongside statements.
 
 **Phase 4 gates** (plan v3): an AA partner contract and regulatory opinion; a DPIA for aggregated data; a security uplift (re-run VAPT, review encryption scope); consumer-tier pricing; G-L1 sign-off on the investment display and wellness score. Security and privacy detail is in [05-security-privacy.md](05-security-privacy.md) §12a.
 
@@ -1010,6 +1010,6 @@ Short ADRs. "Status: Accepted" means plan v3 decides it; "Proposed" means this d
 - **Goals (Proposed):** the Goal and GoalAllocation fields, whether allocations may exceed the balance (shown as over-allocated) or are capped at it, whether an Emergency jar can be deleted or only archived, and the limit on the number of goals.
 - **Growth (Proposed):** the unlock rule (AB at the last accepted cutoff covering 1 month of the Emergency jar's essential costs; the product founder and G-L1 decide), whether the unlock can be lost if a later accepted AB drops below that, and when after T_3 the hold-back clears (the next day or after the data lock). G-L1 must confirm the growth content stays outside SEBI's investment-adviser and research-analyst rules **[assumption — verify]**; the statistician confirms the hold-back at G-S.
 - **Goal on-track window (Proposed):** what "recent saving" means for the on-track view and what it shows with too little history.
-- **Phase 4 (Proposed, no fixed scope or budget):** AA partner and FIU route **[assumption — verify]**; whether aggregated data lives in a separate database; categorisation rules; wellness-score formula and weights (G-L1); whether to use AA for pilot verification (founders at G-V, with counsel and the statistician). See [09-vision-and-platform.md](09-vision-and-platform.md).
+- **Phase 4 (Proposed, no fixed scope or budget):** AA partner and FIU route **[assumption — verify]**; whether aggregated data lives in a separate database; categorisation rules; wellness-score formula and weights (G-L1); the AA partner for pilot verification, which is needed by G-V rather than Phase 4. See [09-vision-and-platform.md](09-vision-and-platform.md).
 - **Programme-year boundary:** how "the last accepted cutoff of the previous year" is determined when a renewal is late or the payroll calendar changes, and what happens if the participant had no accepted cutoff late in that year.
 - **Expected net figure:** how payroll supplies an authoritative calculation (plan v3 §2a) is not defined.

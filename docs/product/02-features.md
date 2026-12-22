@@ -539,7 +539,7 @@ Each item stays deferred until its gate or evidence exists. None of these is sch
 | Feature | Why deferred | Gate or evidence that would unlock it |
 |---|---|---|
 | Statement PDF parsing, then bank digital-signature checks | Manual review is cheaper to build first | Phase 3 Go; the plan's automation path, targeted before about 25 employers (plan v3 §2b, §2e). Signature checks only where banks provide them **[assumption — verify]** |
-| AA balances for pilot verification (early option, not decided) | Data goes only to regulated entities **[assumption — verify]** | An AA partner contracted by G-V; founders decide at G-V with counsel and the statistician agreeing; consenting pilot users only (plan v3 vision amendment item 7) |
+| AA balances for pilot verification (decided 2026-12-21, conditional) | Data goes only to regulated entities **[assumption — verify]** | An AA partner contracted by G-V; counsel and the statistician agree; AA passes the G-V evidence test; consenting pilot users only, with statement upload as the fallback (plan v3 vision amendment item 7) |
 | P-Provider payouts | Out of MVP | A Go result, an authorised provider, and G-L1 and G-L2 opinions on that route |
 | P-Slip operational pilots | Cannot separate employer money from the employee's | Only if G-R fails for P-Bank, priced as operational, with no efficacy claims (plan v3 §2a) |
 | Match carry-forward | Keeps employer cost predictable | Founder decision (plan v3 §2b) |
@@ -596,7 +596,7 @@ The destination is an all-in-one personal-finance app; savings is the wedge. Pha
 - **Growth analytics events** (§3a): Proposed.
 - **Fee-only advice after the pilot** (§9): Proposed only, not decided.
 - **On-track calculation** (E2e): the "recent saving" window, tolerance band and early-state copy are Proposed; product founder decides before build.
-- **AA for pilot verification** (§9): an early option; founders decide at G-V with counsel and the statistician.
+- **AA for pilot verification** (§9): decided, yes. Still open: the partner, and the agreement of counsel and the statistician by G-V.
 - **Phase 4 scope, budget and capabilities** (§9.1): Proposed; no fixed scope or budget; built only after Phase 3 Go and all Phase 4 gates.
 - **Wellness score formula and investment display** (§6, §9.1): G-L1 sign-off before Phase 4; weighting from the user's risk data and holdings summaries are amber.
 - **Baseline review time and resumable onboarding** (E1): Proposed, up to 1 business day.
